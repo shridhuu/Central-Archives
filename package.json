@@ -1,0 +1,13 @@
+{
+  "name": "central-archives",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "dev": "npm run build && npm run preview"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

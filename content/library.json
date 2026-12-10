@@ -1,0 +1,23 @@
+{
+  "featured": "dao-of-the-bizarre-immortal",
+  "novels": [
+    {
+      "slug": "dao-of-the-bizarre-immortal",
+      "title": "Dao of the Bizarre Immortal",
+      "author": "Foxtail Quill",
+      "genre": "Dark fantasy",
+      "description": "Li Huowang slips between a hospital ward and a world of forbidden rituals. The more he learns about each, the harder it becomes to tell which one he can trust.",
+      "cover": "dao-of-the-bizarre-immortal.webp",
+      "source": "https://www.wuxiaworld.com/novel/dao-of-the-bizarre-immortal"
+    },
+    {
+      "slug": "swallowed-star",
+      "title": "Swallowed Star",
+      "author": "I Eat Tomatoes",
+      "genre": "Science fiction",
+      "description": "On an Earth where monsters have pushed humanity behind city walls, Luo Feng trains to become a fighter. His ambitions will take him far beyond the planet he knows.",
+      "cover": "swallowed-star.webp",
+      "source": "https://www.webnovel.com/book/swallowed-star_7213811205000505"
+    }
+  ]
+}
