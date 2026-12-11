@@ -113,7 +113,7 @@ export function libraryPage(novels, featured) {
         ${search('library-search', 'Search novels', 'Search novels')}
       </div>
       <div class="shelf-grid">
-        ${novels.map(novel => `<article class="shelf-book" data-library-book="${escape(`${novel.title} ${novel.author} ${novel.genre}`)}">
+        ${novels.map(novel => `<article class="shelf-book" data-library-book="${escape([novel.title, novel.author, novel.genre, ...(novel.aliases || [])].join(' '))}">
           <a class="shelf-cover" href="${route(novel)}">${cover(root, novel, true)}</a>
           <div class="shelf-copy">
             <h3><a href="${route(novel)}">${escape(novel.title)}</a></h3>
@@ -155,6 +155,7 @@ export function novelPage(novel) {
           <label class="range-label" hidden><span class="sr-only">Chapter range</span><select data-range></select></label>
         </div>
       </div>
+      ${novel.editionNote ? `<p class="edition-note">${escape(novel.editionNote)}</p>` : ''}
       <ol class="index-list">
         ${novel.chapters.map(chapter => `<li id="chapter-${chapter.number}" value="${chapter.number}" data-chapter-row>
           <a href="${chapterRoute(chapter)}"><span class="index-number">${chapterTitle(chapter)}</span>${chapter.title ? `<span class="index-title">${escape(chapter.title)}</span>` : ''}${icon('right')}</a>
@@ -186,7 +187,7 @@ export function chapterPage(novel, chapter, index) {
     <article class="reading-page">
       <header class="chapter-heading">
         ${chapter.title ? `<p class="chapter-label">${chapterTitle(chapter)}</p>` : ''}
-        <h1>${escape(heading)}</h1>
+        <h1${heading.length > 72 ? ' class="long-heading"' : ''}>${escape(heading)}</h1>
         ${chapter.credits.length ? `<p class="chapter-credits">${chapter.credits.map(escape).join('<br>')}</p>` : ''}
       </header>
       <div class="chapter-text" data-chapter-text>

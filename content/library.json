@@ -18,6 +18,111 @@
       "description": "On an Earth where monsters have pushed humanity behind city walls, Luo Feng trains to become a fighter. His ambitions will take him far beyond the planet he knows.",
       "cover": "swallowed-star.webp",
       "source": "https://www.webnovel.com/book/swallowed-star_7213811205000505"
+    },
+    {
+      "slug": "desolate-era",
+      "title": "Desolate Era",
+      "author": "I Eat Tomatoes",
+      "genre": "Cultivation fantasy",
+      "description": "Reborn into the Ji clan of Swallow Mountain, Ji Ning draws on the memories of his first life as he trains to protect his family and pursue immortality.",
+      "cover": "desolate-era.webp",
+      "source": "https://www.wuxiaworld.com/novel/desolate-era"
+    },
+    {
+      "slug": "swallowed-star-land-of-origin",
+      "title": "Swallowed Star 2: Land of Origin",
+      "author": "I Eat Tomatoes",
+      "genre": "Science fiction",
+      "description": "Luo Feng and his companion Morosa arrive in the Land of Origin, where the powers of the old universe offer little protection against their new rivals.",
+      "cover": "swallowed-star-land-of-origin.webp",
+      "source": "https://www.webnovel.com/book/30158712400470105"
+    },
+    {
+      "slug": "the-kings-avatar",
+      "title": "The King’s Avatar",
+      "author": "Butterfly Blue",
+      "genre": "Esports",
+      "description": "Forced off his professional team, Glory veteran Ye Xiu takes a job in an internet café and starts over on the game’s newest server.",
+      "cover": "the-kings-avatar.webp",
+      "source": "https://www.webnovel.com/book/7176992105000305"
+    },
+    {
+      "slug": "perfect-world",
+      "title": "Perfect World",
+      "author": "Chen Dong",
+      "genre": "Cultivation fantasy",
+      "editionNote": "This edition skips chapters 1,189 and 1,486.",
+      "description": "Shi Hao grows up in a remote village surrounded by beasts and ancient powers. His unusual gifts draw him into a world of rival clans and lost legacies.",
+      "cover": "perfect-world.webp",
+      "source": "https://www.webnovel.com/book/perfect-world_8094026805004405"
+    },
+    {
+      "slug": "pursuit-of-the-truth",
+      "title": "Pursuit of the Truth",
+      "author": "Er Gen",
+      "genre": "Dark fantasy",
+      "editionNote": "This edition has gaps in numbering. Repeated and empty source entries have been omitted.",
+      "description": "Raised in a small tribe, Su Ming learns to cultivate and follows the clues to a past that no one around him can fully explain.",
+      "cover": "pursuit-of-the-truth.webp",
+      "source": "https://www.webnovel.com/book/7853880705001905"
+    },
+    {
+      "slug": "coiling-dragon",
+      "title": "Coiling Dragon",
+      "author": "I Eat Tomatoes",
+      "genre": "Epic fantasy",
+      "description": "Linley Baruch hopes to restore his family’s name. An old ring he finds at home opens a path into magic, dragonblood, and wars among rival powers.",
+      "cover": "coiling-dragon.webp",
+      "source": "https://www.wuxiaworld.com/novel/coiling-dragon"
+    },
+    {
+      "slug": "i-shall-seal-the-heavens",
+      "title": "I Shall Seal the Heavens",
+      "author": "Er Gen",
+      "genre": "Cultivation fantasy",
+      "description": "A young scholar named Meng Hao is taken to the Reliance Sect, where a quick wit and a peculiar copper mirror help him survive among cultivators.",
+      "cover": "i-shall-seal-the-heavens.webp",
+      "source": "https://www.wuxiaworld.com/novel/i-shall-seal-the-heavens"
+    },
+    {
+      "slug": "the-legendary-moonlight-sculptor",
+      "title": "The Legendary Moonlight Sculptor",
+      "author": "Nam Hee-sung",
+      "genre": "Game fantasy",
+      "description": "Lee Hyun enters the virtual world of Royal Road to earn money and takes up an unlikely profession. As Weed, he turns sculpture into a way to make a living and build a reputation.",
+      "cover": "the-legendary-moonlight-sculptor.webp",
+      "source": "https://series.naver.com/novel/detail.series?productNo=1315886"
+    },
+    {
+      "slug": "tales-of-herding-gods",
+      "title": "Tales of Herding Gods",
+      "author": "Zhai Zhu",
+      "genre": "Cultivation fantasy",
+      "editionNote": "This edition skips chapter 1,248 and chapters 1,303–1,305.",
+      "description": "Qin Mu is raised by the elders of a village in the Great Ruins. Their lessons prepare him for a world where the boundaries between gods, monsters, and humans are never quite settled.",
+      "cover": "tales-of-herding-gods.webp",
+      "source": "https://www.webnovel.com/book/tales-of-herding-gods_8324027206000305"
+    },
+    {
+      "slug": "martial-universe",
+      "title": "Martial Universe",
+      "aliases": ["Wu Dong Qian Kun", "武动乾坤"],
+      "author": "Heavenly Silkworm Potato",
+      "genre": "Cultivation fantasy",
+      "editionNote": "This edition skips chapter 993 and includes six Ice Spirit Tribe side stories.",
+      "description": "A stone talisman changes Lin Dong’s prospects in a clan that has long overlooked his family. He trains to challenge its strongest heirs and uncover what the talisman can do.",
+      "cover": "martial-universe.webp",
+      "source": "https://www.wuxiaworld.com/novel/wu-dong-qian-kun"
+    },
+    {
+      "slug": "sword-snow-stride",
+      "title": "Sword Snow Stride",
+      "aliases": ["Xue Zhong Han Dao Xing", "雪中悍刀行"],
+      "author": "Feng Huo Xi Zhu Hou",
+      "genre": "Wuxia",
+      "description": "Xu Fengnian, heir to Northern Liang, travels the martial world before facing the alliances and vendettas that come with inheriting his father’s command.",
+      "cover": "sword-snow-stride.webp",
+      "source": "https://www.zongheng.com/detail/189169?tabsName=bookinfo"
     }
   ]
 }

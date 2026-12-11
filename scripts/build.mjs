@@ -42,7 +42,7 @@ for (const novel of library.novels) {
   const chapters = [];
   for (const name of files) {
     const number = Number.parseInt(name, 10);
-    if (!Number.isSafeInteger(number) || number < 1 || numbers.has(number)) {
+    if (!Number.isSafeInteger(number) || number < 0 || numbers.has(number)) {
       throw new Error(`Invalid or duplicate chapter number in ${novel.slug}/${name}`);
     }
     numbers.add(number);

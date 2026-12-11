@@ -71,7 +71,7 @@ for (const button of sizeButtons) {
 }
 
 function isChapterNumber(value) {
-  return Number.isSafeInteger(value) && value > 0;
+  return Number.isSafeInteger(value) && value >= 0;
 }
 
 function resumeUrl(slug, records) {
@@ -101,7 +101,7 @@ function updateResumeLinks() {
 updateResumeLinks();
 window.addEventListener('pageshow', updateResumeLinks);
 
-const normalize = value => value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').trim();
+const normalize = value => value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/[‘’]/g, "'").trim();
 
 const librarySearch = document.querySelector('#library-search');
 if (librarySearch) {
