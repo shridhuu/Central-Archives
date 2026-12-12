@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "check-import": "node scripts/check-import.mjs",
     "preview": "node scripts/preview.mjs",
     "dev": "npm run build && npm run preview"
   },

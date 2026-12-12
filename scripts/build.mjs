@@ -1,29 +1,14 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chapterPage, libraryPage, novelPage, notFoundPage } from './pages.mjs';
+import { chapterPage, libraryPage, novelPage, notFoundPage, shelfPage, siteUrl, updatesPage } from './pages.mjs';
+import { chapterNumber, parseChapter, volumeStarts } from './content.mjs';
+import { archiveReleases, rss } from './releases.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const content = join(root, 'content');
 const output = join(root, 'dist');
 const library = JSON.parse(await readFile(join(content, 'library.json'), 'utf8'));
-const decoder = new TextDecoder('utf-8', { fatal: true });
-
-function parseChapter(bytes, number, name) {
-  const text = decoder.decode(bytes).replace(/\r\n?/g, '\n').trim();
-  const firstBreak = text.indexOf('\n');
-  const heading = (firstBreak < 0 ? text : text.slice(0, firstBreak)).trim();
-  const match = heading.match(/^(?:chapter|ch)\s*0*(\d+)\b\s*[:.\-–—]?\s*(.*)$/i);
-  const title = match?.[2] || '';
-  const body = match ? text.slice(heading.length).trim() : text;
-  const paragraphs = body.split(/\n[^\S\n]*\n(?:[^\S\n]*\n)*/).map(paragraph => paragraph.trim()).filter(Boolean);
-  const credits = [];
-  while (/^(?:translator|editor):\s*\S/i.test(paragraphs[0] || '') && !paragraphs[0].includes('\n')) {
-    credits.push(paragraphs.shift());
-  }
-  if (!paragraphs.length) throw new Error(`Missing chapter text in ${name}`);
-  return { number, title, paragraphs, credits };
-}
 
 const slugs = new Set();
 const novels = [];
@@ -41,7 +26,7 @@ for (const novel of library.novels) {
   const numbers = new Set();
   const chapters = [];
   for (const name of files) {
-    const number = Number.parseInt(name, 10);
+    const number = chapterNumber(name);
     if (!Number.isSafeInteger(number) || number < 0 || numbers.has(number)) {
       throw new Error(`Invalid or duplicate chapter number in ${novel.slug}/${name}`);
     }
@@ -50,22 +35,49 @@ for (const novel of library.novels) {
   }
   if (!chapters.length) throw new Error(`No numbered chapter files in ${folder}`);
   chapters.sort((left, right) => left.number - right.number);
-  novels.push({ ...novel, chapters });
+  novels.push({ ...novel, chapters, volumes: volumeStarts(chapters), related: [] });
 }
 
 const featured = novels.find(novel => novel.slug === library.featured);
 if (!featured) throw new Error('Set featured to a novel slug from content/library.json');
+for (const novel of novels) {
+  if (!novel.sequel) continue;
+  const sequel = novels.find(book => book.slug === novel.sequel);
+  if (!sequel || sequel === novel) throw new Error(`Unknown sequel for ${novel.slug}`);
+  novel.related.push({ slug: sequel.slug, label: `Sequel: ${sequel.title}`, next: true });
+  sequel.related.push({ slug: novel.slug, label: `Previous novel: ${novel.title}` });
+}
+const releases = archiveReleases(root, novels);
 
 await rm(output, { recursive: true, force: true });
 await cp(join(root, 'site'), output, { recursive: true });
 await writeFile(join(output, '.nojekyll'), '');
 await writeFile(join(output, 'index.html'), libraryPage(novels, featured));
 await writeFile(join(output, '404.html'), notFoundPage(process.env.PAGES_BASE_PATH));
+await mkdir(join(output, 'my-shelf'));
+await writeFile(join(output, 'my-shelf', 'index.html'), shelfPage());
+await mkdir(join(output, 'updates'));
+await writeFile(join(output, 'updates', 'index.html'), updatesPage(releases));
+await writeFile(join(output, 'feed.xml'), rss(releases, siteUrl));
+await writeFile(join(output, 'catalog.json'), JSON.stringify(novels.map(({ slug, title, author, cover, chapters }) => ({
+  slug, title, author, cover, count: chapters.length, first: chapters[0].number, chapters: chapters.map(ch => ch.number),
+}))));
 
 for (const novel of novels) {
   const folder = join(output, 'novels', novel.slug);
   await mkdir(folder, { recursive: true });
   await writeFile(join(folder, 'index.html'), novelPage(novel));
+  const searchFolder = join(folder, 'search');
+  await mkdir(searchFolder);
+  const shards = [];
+  for (let i = 0; i < novel.chapters.length; i += 24) {
+    const chapters = novel.chapters.slice(i, i + 24);
+    // Fetch small batches only when a reader searches this novel.
+    const file = `${shards.length}.json`;
+    shards.push({ file, chapters: chapters.map(ch => ch.number) });
+    await writeFile(join(searchFolder, file), JSON.stringify(chapters.map(({ number, title, paragraphs }) => [number, title, paragraphs.join('\n\n')])));
+  }
+  await writeFile(join(searchFolder, 'index.json'), JSON.stringify(shards));
   for (const [index, chapter] of novel.chapters.entries()) {
     const chapterFolder = join(folder, `chapter-${chapter.number}`);
     await mkdir(chapterFolder, { recursive: true });

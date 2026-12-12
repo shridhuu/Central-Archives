@@ -5,6 +5,7 @@ const route = novel => `novels/${novel.slug}/`;
 const chapterRoute = chapter => `chapter-${chapter.number}/`;
 const chapterTitle = chapter => `Chapter ${chapter.number}`;
 const siteName = 'Central Archives';
+export const siteUrl = 'https://shridhuu.github.io/Central-Archives/';
 
 const icons = {
   mark: '<path d="M12 6.4c-3-2.7-6.2-3.1-9-2v13c3-1 6-.6 9 2 3-2.6 6-3 9-2v-13c-2.8-1.1-6-.7-9 2Zm0 0v13"/><path d="M6 8.2c1-.1 2 .1 3 .7m-3 3.2c1-.1 2 .1 3 .7m6-3.9c1-.6 2-.8 3-.7m-3 4.6c1-.6 2-.8 3-.7"/>',
@@ -30,8 +31,9 @@ function header(root, reader) {
     ${brand(root)}
     <nav aria-label="Main navigation" class="header-actions">
       ${reader
-        ? `<a class="header-link" href="../#chapter-${reader.chapter.number}">${icon('list')} <span>Chapters</span></a>`
+        ? `<a class="header-link" data-reader-index href="../#chapter-${reader.chapter.number}">${icon('list')} <span>Chapters</span></a>`
         : `<a class="header-link library-link" href="${root}#library">Library</a>
+           <a class="header-link" href="${root}my-shelf/">My Shelf</a>
            <a class="header-link" data-global-resume aria-label="Continue reading" hidden><span class="resume-label">Continue reading</span><span class="resume-short-label">Resume</span></a>`}
       ${settingsButton(reader)}
     </nav>
@@ -40,7 +42,8 @@ function header(root, reader) {
 
 function footer(root) {
   return `<footer class="site-footer"><div class="wrap footer-inner">
-    ${brand(root)}<a class="text-link" href="#top">Back to top ${icon('up')}</a>
+    ${brand(root)}
+    <nav class="footer-links" aria-label="Archive"><a class="text-link" href="${root}updates/">New additions</a><a class="text-link" href="#top">Back to top ${icon('up')}</a></nav>
   </div></footer>`;
 }
 
@@ -57,7 +60,13 @@ function settings(reader) {
       <button type="button" aria-label="Decrease text size" data-size-step="-1">A−</button>
       <output data-size-output aria-live="polite"></output>
       <button type="button" aria-label="Increase text size" data-size-step="1">A+</button>
-    </div></fieldset>` : ''}
+    </div></fieldset>
+    <div class="settings-options">
+      ${select('spacing', 'Line spacing', [['compact', 'Compact'], ['comfortable', 'Comfortable'], ['relaxed', 'Relaxed']])}
+      ${select('width', 'Text width', [['narrow', 'Narrow'], ['standard', 'Standard'], ['wide', 'Wide']])}
+      <label class="check-option"><input type="checkbox" data-setting="focus"> Focus mode</label>
+      <label class="check-option"><input type="checkbox" data-setting="continuous"> Continuous reading</label>
+    </div>` : ''}
   </dialog>`;
 }
 
@@ -70,9 +79,10 @@ function layout({ root, title, description, view, main, reader }) {
   <meta name="description" content="${escape(description)}">
   <title>${escape(title)} · ${siteName}</title>
   <link rel="icon" href="${root}assets/mark.svg" type="image/svg+xml">
-  <script>try{const pref=JSON.parse(localStorage.getItem('inkbound-settings'));if(['paper','sepia','night'].includes(pref?.theme))document.documentElement.dataset.theme=pref.theme;if(Number.isInteger(pref?.size)&&pref.size>=16&&pref.size<=28)document.documentElement.style.setProperty('--reading-size',pref.size+'px')}catch{}</script>
+  <link rel="alternate" type="application/rss+xml" title="Central Archives additions" href="${root}feed.xml">
+  <script>try{const pref=JSON.parse(localStorage.getItem('central-archives-reading-v1'))?.settings||JSON.parse(localStorage.getItem('inkbound-settings'));if(['paper','sepia','night'].includes(pref?.theme))document.documentElement.dataset.theme=pref.theme;if(Number.isInteger(pref?.size)&&pref.size>=16&&pref.size<=28)document.documentElement.style.setProperty('--reading-size',pref.size+'px')}catch{}</script>
   <link rel="stylesheet" href="${root}assets/main.css">
-  <script src="${root}assets/site.js" defer></script>
+  <script type="module" src="${root}assets/site.js"></script>
 </head>
 <body class="${view}" data-root="${root}"${reader ? ` data-novel="${reader.novel.slug}" data-chapter="${reader.chapter.number}"` : ''}>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -87,6 +97,12 @@ function layout({ root, title, description, view, main, reader }) {
 const stats = novel => `<p class="book-meta">${escape(novel.genre)} <span aria-hidden="true">·</span> ${number(novel.chapters.length)} chapters</p>`;
 const search = (id, label, placeholder) =>
   `<label class="search" hidden>${icon('search')}<span class="sr-only">${label}</span><input id="${id}" type="search" placeholder="${placeholder}" autocomplete="off"></label>`;
+const select = (setting, label, options) => `<label class="field">${label}<select data-setting="${setting}">
+  ${options.map(([value, name]) => `<option value="${escape(value)}">${escape(name)}</option>`).join('')}
+</select></label>`;
+const shelfOptions = [['', 'Save to shelf'], ['planned', 'Plan to read'], ['reading', 'Reading'], ['finished', 'Finished']];
+const filter = (name, label, options) => select(name, label, options);
+const action = (name, label) => `<button type="button" class="button button-subtle" data-${name}>${label}</button>`;
 
 export function libraryPage(novels, featured) {
   const root = './';
@@ -107,13 +123,23 @@ export function libraryPage(novels, featured) {
       </div>
       <a class="feature-art" href="${route(featured)}">${cover(root, featured)}</a>
     </section>
+    <section class="continue-section" aria-labelledby="continue-title" data-continue hidden>
+      <div class="section-heading"><h2 id="continue-title">Continue reading</h2><a class="text-link" href="my-shelf/">My Shelf ${icon('right')}</a></div>
+      <ul class="continue-list" data-continue-list></ul>
+    </section>
     <section class="shelf" id="library" aria-labelledby="library-title">
       <div class="section-heading">
-        <div><h2 id="library-title">All novels</h2><p>${number(novels.length)} titles</p></div>
+        <div><h2 id="library-title">All novels</h2><p data-library-count aria-live="polite">${number(novels.length)} titles</p></div>
         ${search('library-search', 'Search novels', 'Search novels')}
       </div>
-      <div class="shelf-grid">
-        ${novels.map(novel => `<article class="shelf-book" data-library-book="${escape([novel.title, novel.author, novel.genre, ...(novel.aliases || [])].join(' '))}">
+      <div class="filter-row" data-library-controls hidden>
+        ${filter('sort', 'Sort by', [['archive','Archive order'],['az','Title A–Z'],['za','Title Z–A'],['added','Recently added'],['read','Last read'],['length','Most chapters']])}
+        ${filter('author', 'Author', [['','All authors'], ...[...new Set(novels.map(book => book.author))].sort().map(author => [author, author])])}
+        ${filter('genre', 'Genre', [['','All genres'], ...[...new Set(novels.map(book => book.genre))].sort().map(genre => [genre, genre])])}
+        ${filter('status', 'Reading status', [['','All statuses'], ...shelfOptions.slice(1)])}
+      </div>
+      <div class="shelf-grid" data-library-grid>
+        ${novels.map(novel => `<article class="shelf-book" data-book="${novel.slug}" data-title="${escape(novel.title)}" data-author="${escape(novel.author)}" data-genre="${escape(novel.genre)}" data-count="${novel.chapters.length}" data-added="${novel.added || 0}" data-library-book="${escape([novel.title, novel.author, novel.genre, ...(novel.aliases || [])].join(' '))}">
           <a class="shelf-cover" href="${route(novel)}">${cover(root, novel, true)}</a>
           <div class="shelf-copy">
             <h3><a href="${route(novel)}">${escape(novel.title)}</a></h3>
@@ -131,7 +157,7 @@ export function libraryPage(novels, featured) {
 
 export function novelPage(novel) {
   const root = '../../';
-  const main = `<main id="main" class="wrap novel-main">
+  const main = `<main id="main" class="wrap novel-main" data-novel-index="${novel.slug}">
     ${back(root, 'Library')}
     <div class="novel-masthead">
       <div class="novel-cover">${cover(root, novel)}</div>
@@ -144,7 +170,13 @@ export function novelPage(novel) {
           <a class="button" href="${chapterRoute(novel.chapters[0])}" data-resume="${novel.slug}">Start reading ${icon('right')}</a>
           <a class="text-link" href="#chapters">Chapter list ${icon('list')}</a>
         </div>
+        <div class="shelf-actions" data-novel-shelf hidden>
+          ${select('book-status', 'My Shelf', shelfOptions)}
+          ${action('pin-book', 'Pin novel')}
+          <p class="small-note" data-finished-count></p>
+        </div>
         ${novel.source ? `<a class="source-link" href="${escape(novel.source)}">Publisher edition ${icon('diagonal')}</a>` : ''}
+        ${novel.related?.length ? `<div class="series-links">${novel.related.map(book => `<a class="text-link" href="../${book.slug}/">${escape(book.label)} ${icon('right')}</a>`).join('')}</div>` : ''}
       </div>
     </div>
     <section class="chapter-index" id="chapters" aria-labelledby="chapters-title">
@@ -156,9 +188,24 @@ export function novelPage(novel) {
         </div>
       </div>
       ${novel.editionNote ? `<p class="edition-note">${escape(novel.editionNote)}</p>` : ''}
+      <div class="filter-row index-options" data-index-options hidden>
+        ${filter('chapter-status', 'Show', [['','All chapters'],['unread','Unread'],['read','Read'],['bookmarked','Bookmarked']])}
+        ${novel.volumes?.length ? filter('volume', 'Jump to', [['','Book or volume'], ...novel.volumes.map(volume => [volume.start, volume.label])]) : ''}
+        <a class="text-link" data-next-unread hidden>Next unread ${icon('right')}</a>
+      </div>
+      <details class="text-search" data-text-search hidden>
+        <summary>Search chapter text</summary>
+        <form class="text-search-form">
+          <label class="field">Search this novel<input type="search" name="query" maxlength="120" required placeholder="Find a name, phrase, or quote"></label>
+          <label class="field">Search in<select name="scope"><option value="read">Read chapters</option><option value="all">Whole novel, including spoilers</option></select></label>
+          <button class="button" type="submit">Search text</button>
+        </form>
+        <p class="small-note" role="status" data-text-search-status></p>
+        <ol class="text-results" data-text-results></ol>
+      </details>
       <ol class="index-list">
         ${novel.chapters.map(chapter => `<li id="chapter-${chapter.number}" value="${chapter.number}" data-chapter-row>
-          <a href="${chapterRoute(chapter)}"><span class="index-number">${chapterTitle(chapter)}</span>${chapter.title ? `<span class="index-title">${escape(chapter.title)}</span>` : ''}${icon('right')}</a>
+          <a href="${chapterRoute(chapter)}"><span class="index-number">${chapterTitle(chapter)}<span class="index-state" data-chapter-state></span></span>${chapter.title ? `<span class="index-title">${escape(chapter.title)}</span>` : ''}${icon('right')}</a>
         </li>`).join('')}
       </ol>
       <p class="empty-state" data-index-empty hidden>No chapters match your search.</p>
@@ -178,32 +225,113 @@ export function chapterPage(novel, chapter, index) {
   const previous = novel.chapters[index - 1];
   const next = novel.chapters[index + 1];
   const heading = chapter.title || chapterTitle(chapter);
+  const issue = new URL('https://github.com/shridhuu/Central-Archives/issues/new');
+  issue.searchParams.set('title', `${novel.title} — ${chapterTitle(chapter)}`);
+  issue.searchParams.set('body', `Page: ${siteUrl}${route(novel)}${chapterRoute(chapter)}\n\nWhat needs fixing?\n`);
   const adjacent = (chapter, label, direction) => chapter
     ? `<a class="chapter-turn ${direction}" href="../${chapterRoute(chapter)}" rel="${direction === 'next' ? 'next' : 'prev'}" data-turn="${direction}">
        ${icon(direction === 'next' ? 'right' : 'left')}<span><small>${label}</small><strong>${escape(chapter.title || chapterTitle(chapter))}</strong></span></a>`
     : `<a class="chapter-turn ${direction}" href="../#chapters">${icon('list')}<span><small>Table of contents</small><strong>View chapters</strong></span></a>`;
   const main = `<main id="main" class="reader-main wrap">
     ${back('../', escape(novel.title))}
+    <div data-reader-stream>
+    <section data-reader-entry data-number="${chapter.number}" data-title="${escape(heading)}">
     <article class="reading-page">
       <header class="chapter-heading">
         ${chapter.title ? `<p class="chapter-label">${chapterTitle(chapter)}</p>` : ''}
         <h1${heading.length > 72 ? ' class="long-heading"' : ''}>${escape(heading)}</h1>
         ${chapter.credits.length ? `<p class="chapter-credits">${chapter.credits.map(escape).join('<br>')}</p>` : ''}
       </header>
+      <div class="reader-tools" data-reader-tools hidden>
+        ${action('bookmark', 'Bookmark')}
+        ${action('read-aloud', 'Read aloud')}
+        <button type="button" class="button button-subtle" data-offline hidden>Save offline</button>
+        <span class="small-note" data-reader-status role="status"></span>
+      </div>
       <div class="chapter-text" data-chapter-text>
-        ${chapter.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('\n')}
+        ${chapter.paragraphs.map((paragraph, i) => `<p data-paragraph="${i}">${escape(paragraph)}</p>`).join('\n')}
+      </div>
+      <div class="reader-end">
+        <button type="button" class="button button-subtle" data-mark-read hidden>Mark as read</button>
+        <a class="source-link" href="${escape(issue.href)}">Report a chapter issue ${icon('diagonal')}</a>
+        ${!next && novel.related?.some(book => book.next) ? novel.related.filter(book => book.next).map(book => `<a class="text-link" href="../../${book.slug}/">${escape(book.label)} ${icon('right')}</a>`).join('') : ''}
       </div>
     </article>
     <nav class="chapter-navigation" aria-label="Chapter navigation">
       ${adjacent(previous, 'Previous chapter', 'prev')}
       ${adjacent(next, 'Next chapter', 'next')}
     </nav>
+    </section>
+    </div>
+    <p class="stream-status small-note" data-reader-tail role="status"></p>
+    <button class="button selection-button" type="button" data-highlight-selection hidden>Highlight selection</button>
+    <dialog class="settings" data-passage-editor aria-labelledby="passage-title">
+      <form data-passage-form>
+        <h2 id="passage-title" data-passage-title>Bookmark</h2>
+        <blockquote class="passage-quote" data-passage-quote hidden></blockquote>
+        <label class="field">Private note <span class="small-note">(optional)</span><textarea name="note" maxlength="1000" rows="3"></textarea></label>
+        <div class="dialog-actions"><button type="submit" class="button">Save</button>${action('remove-passage', 'Remove')}${action('close-passage', 'Cancel')}</div>
+      </form>
+    </dialog>
+    <dialog class="settings" data-speech aria-labelledby="speech-title">
+      <div class="settings-heading"><h2 id="speech-title">Read aloud</h2><form method="dialog"><button class="icon-button" aria-label="Close read aloud">${icon('close')}</button></form></div>
+      <label class="field">Voice<select data-voice><option value="">System default</option></select></label>
+      <label class="field">Speed<select data-speed><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option></select></label>
+      <div class="dialog-actions">${action('play-speech', 'Play')}${action('pause-speech', 'Pause')}${action('stop-speech', 'Stop')}</div>
+      <p class="small-note" data-speech-status role="status"></p>
+    </dialog>
   </main>`;
   return layout({
     root, title: `${chapterTitle(chapter)}${chapter.title ? `: ${chapter.title}` : ''} · ${novel.title}`,
     description: `Read ${chapterTitle(chapter).toLowerCase()} of ${novel.title} by ${novel.author}.`,
     view: 'reader-view', main, reader: { novel, chapter },
   });
+}
+
+export function shelfPage() {
+  const root = '../';
+  const main = `<main id="main" class="wrap shelf-page" data-personal-shelf>
+    ${back(root, 'Library')}
+    <div class="library-intro"><h1>My Shelf</h1><p>Your saved novels and reading activity.</p></div>
+    <noscript><p>Enable JavaScript to view the reading data stored in this browser.</p></noscript>
+    <section class="personal-group" aria-labelledby="saved-heading">
+      <div class="section-heading"><h2 id="saved-heading">Saved novels</h2>
+        <div data-shelf-filter hidden>${filter('shelf-status', 'Reading status', [['', 'All statuses'], ...shelfOptions.slice(1)])}</div>
+      </div>
+      <div class="personal-books" data-personal-books></div>
+      <p class="small-note" data-shelf-empty><a href="../#library">Browse the library</a> to save a novel.</p>
+    </section>
+    <section class="personal-group" aria-labelledby="reading-heading">
+      <div class="section-heading"><h2 id="reading-heading">Reading history</h2></div>
+      <ul class="activity-list" data-history></ul><p class="small-note" data-history-empty>Chapters you open will appear here.</p>
+    </section>
+    <div class="personal-collections">
+      <section class="personal-group" aria-labelledby="bookmarks-heading"><h2 id="bookmarks-heading">Bookmarks</h2><ul class="activity-list" data-bookmarks></ul><p class="small-note" data-bookmarks-empty>Bookmark a chapter to revisit it here.</p></section>
+      <section class="personal-group" aria-labelledby="highlights-heading"><h2 id="highlights-heading">Highlights</h2><ul class="activity-list" data-highlights></ul><p class="small-note" data-highlights-empty>Select a passage in the reader to highlight it.</p></section>
+      <section class="personal-group" aria-labelledby="offline-heading" data-offline-shelf hidden><h2 id="offline-heading">Offline chapters</h2><ul class="activity-list" data-offline-list></ul><p class="small-note" data-offline-empty>Save a chapter in the reader to open it offline.</p></section>
+    </div>
+    <section class="personal-group" aria-labelledby="backup-heading" data-backup hidden>
+      <h2 id="backup-heading">Reading data</h2>
+      <p class="small-note">Keep a copy of your reading activity, bookmarks, and settings. Restoring a backup adds its saved entries to this browser.</p>
+      <div class="dialog-actions">${action('export-backup', 'Export backup')}<label class="field file-field">Restore backup<input type="file" accept=".json,application/json" data-import-backup></label></div>
+      <p class="small-note" data-backup-status role="status"></p>
+    </section>
+  </main>`;
+  return layout({ root, title: 'My Shelf', description: 'Your Central Archives reading activity.', view: 'personal-view', main });
+}
+
+export function updatesPage(releases) {
+  const root = '../';
+  const main = `<main id="main" class="wrap updates-page">
+    ${back(root, 'Library')}
+    <div class="library-intro"><h1>New additions</h1><a class="text-link" href="../feed.xml">Follow via RSS ${icon('diagonal')}</a></div>
+    ${releases.length ? `<ol class="release-list">${releases.map(release => `<li>
+      <time datetime="${escape(release.date)}">${escape(new Date(release.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }))}</time>
+      <div><h2><a href="../${route(release)}">${escape(release.title)}</a></h2><p>${number(release.count)} ${release.count === 1 ? 'chapter' : 'chapters'} added</p></div>
+      <a class="text-link" href="../${route(release)}chapter-${release.first}/">Read chapter ${release.first} ${icon('right')}</a>
+    </li>`).join('')}</ol>` : '<p class="empty-state">Published additions will appear here.</p>'}
+  </main>`;
+  return layout({ root, title: 'New additions', description: 'Recent novels and chapters added to Central Archives.', view: 'updates-view', main });
 }
 
 export function notFoundPage(basePath = '') {
