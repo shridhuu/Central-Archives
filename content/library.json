@@ -146,6 +146,33 @@
       "description": "Wang Lin leaves his village to train with the Heng Yue Sect. With modest talent and an unusual stone bead, he sets out on a long pursuit of immortality.",
       "cover": "renegade-immortal.webp",
       "source": "https://www.wuxiaworld.com/novel/renegade-immortal"
+    },
+    {
+      "slug": "beyond-the-timescape",
+      "title": "Beyond the Timescape",
+      "aliases": ["Beyond Time's Gaze", "Beyond Times Gaze", "Outside of Time", "Guang Yin Zhi Wai", "光阴之外"],
+      "author": "Er Gen",
+      "genre": "Cultivation fantasy",
+      "description": "In a land warped by a fallen god, Xu Qing survives by staying quiet and trusting little. As he searches for his family, he learns what it costs to cultivate in a world where power can turn against him.",
+      "editionNote": "Chapters published in parts share a page.",
+      "cover": "beyond-the-timescape.webp",
+      "source": "https://www.wuxiaworld.com/novel/beyond-the-timescape",
+      "volumes": [
+        { "start": 1, "label": "Volume 1 · Awakening of Insects" },
+        { "start": 47, "label": "Volume 2 · Grain Rain" },
+        { "start": 130, "label": "Volume 3 · Small Grain" },
+        { "start": 268, "label": "Volume 4 · Start of Summer" },
+        { "start": 387, "label": "Volume 5 · White Dew" },
+        { "start": 474, "label": "Volume 6 · Clear and Bright" },
+        { "start": 539, "label": "Volume 7 · Summer Solstice" },
+        { "start": 620, "label": "Volume 8 · Cold Dew" },
+        { "start": 711, "label": "Volume 9 · Major Heat" },
+        { "start": 909, "label": "Volume 10 · Frost Descent" },
+        { "start": 967, "label": "Volume 11 · Vernal Equinox" },
+        { "start": 1091, "label": "Volume 12 · Winter Solstice" },
+        { "start": 1187, "label": "Volume 13 · Grain in Ear" },
+        { "start": 1260, "label": "Volume 14 · Start of Spring" }
+      ]
     }
   ]
 }

@@ -49,7 +49,12 @@ for (const novel of library.novels) {
     }
   }
   chapters.sort((left, right) => left.number - right.number);
-  novels.push({ ...novel, chapters, titleSource: chapterTitles?.source, volumes: volumeStarts(chapters), related: [] });
+  const volumes = novel.volumes ?? volumeStarts(chapters);
+  if (!Array.isArray(volumes) || volumes.some(({ start, label }, index) =>
+    !numbers.has(start) || typeof label !== 'string' || !label.trim() || (index > 0 && volumes[index - 1].start >= start))) {
+    throw new Error(`Invalid volume start in ${novel.slug}`);
+  }
+  novels.push({ ...novel, chapters, titleSource: chapterTitles?.source, volumes, related: [] });
 }
 
 const featured = novels.find(novel => novel.slug === library.featured);
