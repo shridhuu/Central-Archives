@@ -5,6 +5,7 @@ import { gzipSync } from 'node:zlib';
 import { chapterPage, libraryPage, novelPage, notFoundPage, shelfPage, siteUrl, updatesPage } from './pages.mjs';
 import { chapterNumber, parseChapter, volumeStarts } from './content.mjs';
 import { archiveReleases, rss } from './releases.mjs';
+import { versionAssets } from './assets.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const content = join(root, 'content');
@@ -102,6 +103,7 @@ const releases = archiveReleases(root, novels);
 
 await rm(output, { recursive: true, force: true });
 await cp(join(root, 'site'), output, { recursive: true });
+await versionAssets(output);
 await writeFile(join(output, '.nojekyll'), '');
 await writeFile(join(output, 'index.html'), libraryPage(novels, featured));
 await writeFile(join(output, '404.html'), notFoundPage(process.env.PAGES_BASE_PATH));

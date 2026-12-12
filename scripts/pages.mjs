@@ -1,3 +1,5 @@
+import { assetQuery } from './assets.mjs';
+
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const number = value => value.toLocaleString('en-US');
@@ -89,8 +91,8 @@ function layout({ root, title, description, view, main, reader }) {
   <link rel="icon" href="${root}assets/mark.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Central Archives additions" href="${root}feed.xml">
   <script>try{const pref=JSON.parse(localStorage.getItem('central-archives-reading-v1'))?.settings||JSON.parse(localStorage.getItem('inkbound-settings'));if(['paper','sepia','night'].includes(pref?.theme))document.documentElement.dataset.theme=pref.theme;if(Number.isInteger(pref?.size)&&pref.size>=16&&pref.size<=28)document.documentElement.style.setProperty('--reading-size',pref.size+'px')}catch{}</script>
-  <link rel="stylesheet" href="${root}assets/main.css">
-  <script type="module" src="${root}assets/site.js"></script>
+  <link rel="stylesheet" href="${root}assets/main.css${assetQuery}">
+  <script type="module" src="${root}assets/site.js${assetQuery}"></script>
 </head>
 <body class="${view}" data-root="${root}"${reader ? ` data-novel="${reader.novel.slug}" data-chapter="${reader.chapter.number}"` : ''}>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -255,7 +257,7 @@ export function chapterPage(novel, chapter, index, translation = '') {
         ${action('bookmark', 'Bookmark')}
         ${action('read-aloud', 'Read aloud')}
         <button type="button" class="button button-subtle" data-offline hidden>Save offline</button>
-        ${translation ? `<label class="field" data-language-control>Reading language<select data-reading-language>
+        ${translation ? `<label class="field" hidden>Reading language<select data-reading-language>
           <option value="english">English</option>
           <option value="bilingual">English + 中文</option>
           <option value="pinyin">English + 中文 + Pinyin</option>
