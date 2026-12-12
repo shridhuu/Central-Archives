@@ -338,7 +338,7 @@ export function updatesPage(releases) {
     ${releases.length ? `<ol class="release-list">${releases.map(release => `<li>
       <time datetime="${escape(release.date)}">${escape(new Date(release.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }))}</time>
       <div><h2><a href="../${route(release)}">${escape(release.title)}</a></h2><p>${number(release.count)} ${release.count === 1 ? 'chapter' : 'chapters'} added</p></div>
-      <a class="text-link" href="../${route(release)}chapter-${release.first}/">Read chapter ${release.first} ${icon('right')}</a>
+      <a class="text-link" href="../${route(release)}chapter-${release.first}/">Read ${escape(release.firstLabel || `chapter ${release.first}`)} ${icon('right')}</a>
     </li>`).join('')}</ol>` : '<p class="empty-state">Published additions will appear here.</p>'}
   </main>`;
   return layout({ root, title: 'New additions', description: 'Recent novels and chapters added to Central Archives.', view: 'updates-view', main });

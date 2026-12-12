@@ -32,7 +32,9 @@ export function archiveReleases(root, novels) {
     for (const [slug, chapters] of batches) {
       const { novel } = books.get(slug);
       novel.added ||= Date.parse(date);
-      releases.push({ slug, title: novel.title, date, sha, count: chapters.length, first: Math.min(...chapters) });
+      const first = Math.min(...chapters);
+      const firstLabel = novel.chapters.find(chapter => chapter.number === first)?.label;
+      releases.push({ slug, title: novel.title, date, sha, count: chapters.length, first, firstLabel });
     }
   }
   return releases.reverse();

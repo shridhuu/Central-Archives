@@ -257,6 +257,63 @@
         { "start": 529, "label": "Book 5 · Legend of the Apostles" },
         { "start": 683, "label": "Book 6 · The Last Bisindle" }
       ]
+    },
+    {
+      "slug": "immortal",
+      "title": "Immortal",
+      "aliases": ["Immortality", "Chang Sheng Bu Si", "Watching Chess", "长生不死"],
+      "author": "Guan Qi",
+      "genre": "Cultivation fantasy",
+      "description": "Zhong Shan has built a fortune and a family, but at eighty he still wants what neither can buy. His search for immortality takes him from mastering cultivation to founding a dynasty of his own.",
+      "editionNote": "This edition contains Books 1–4 through Book 4, Chapter 77.",
+      "cover": "immortal.webp",
+      "source": "https://www.novelupdates.com/series/immortal/",
+      "volumes": [
+        { "start": 1, "label": "Book 1 · A New Lease on Life" },
+        { "start": 37, "label": "Book 2 · The Golden Lock of the Eight Gates" },
+        { "start": 86, "label": "Book 3 · Nirvana Rebirth" },
+        { "start": 156, "label": "Book 4 · Exceptional Progress" }
+      ]
+    },
+    {
+      "slug": "zhu-xian",
+      "title": "Zhu Xian",
+      "aliases": ["Jade Dynasty", "The Attack of Heaven", "诛仙", "誅仙"],
+      "author": "Xiao Ding",
+      "genre": "Cultivation fantasy",
+      "description": "After the massacre of his village, Zhang Xiaofan takes refuge with the Qing Yun sect. The teachings he received before the massacre and the relic he carries complicate his loyalties as the sects draw closer to war.",
+      "cover": "zhu-xian.webp",
+      "source": "https://www.novelupdates.com/series/zhu-xian/"
+    },
+    {
+      "slug": "womanizing-mage",
+      "title": "Womanizing Mage",
+      "aliases": ["Yishi Zhi Fengliu Da Fashi", "天堂不寂寞", "异世之风流大法师", "異世之風流大法師"],
+      "author": "Tian Tang Bu Ji Mo",
+      "genre": "Fantasy",
+      "description": "Long Yi dies seeking revenge and wakes in the body of a nobleman on the Blue Moon Continent. He must answer for the man's past while learning what magic can do and finding his place among rival empires.",
+      "cover": "womanizing-mage.webp",
+      "source": "https://www.novelupdates.com/series/womanizing-mage/"
+    },
+    {
+      "slug": "way-of-choices",
+      "title": "Way of Choices",
+      "aliases": ["Ze Tian Ji", "Fighter of the Destiny", "择天记", "擇天記"],
+      "author": "Mao Ni",
+      "genre": "Cultivation fantasy",
+      "description": "Chen Changsheng travels to the capital in search of a cure for a condition that will cut his life short. He arrives with a marriage contract that draws him into the city's rivalries and a place at an academy he must rebuild.",
+      "editionNote": "This edition is missing chapter 391. The chapter list resumes at 392.",
+      "cover": "way-of-choices.webp",
+      "source": "https://www.webnovel.com/book/8205217405006105/catalog",
+      "volumes": [
+        { "start": 1, "label": "Book 1 · Youths We Were, Schoolmates" },
+        { "start": 282, "label": "Book 2 · Do Not Say ‘You Start Too Early’" },
+        { "start": 425, "label": "Book 3 · The Thunderstorm Rises" },
+        { "start": 504, "label": "Book 4 · Soon Dawn Will Break in the East" },
+        { "start": 667, "label": "Book 5 · The Yellow Blooms of the Battlefield" },
+        { "start": 821, "label": "Book 6 · Fierce the West Wind" },
+        { "start": 1043, "label": "Book 7 · Dare to Order the Sun and Moon to Shine Over New Skies" }
+      ]
     }
   ]
 }
