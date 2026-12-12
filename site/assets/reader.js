@@ -156,7 +156,7 @@ export function setupReader(stream) {
     tail.textContent = 'Loading next chapter…';
     try {
       const next = await loadNext(last.node);
-      if (!continuous || !next || next.isConnected) return;
+      if (!continuous || !next || stream.contains(next)) return;
       const heading = next.querySelector('h1');
       const subheading = document.createElement('h2');
       subheading.className = heading.className;
