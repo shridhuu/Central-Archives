@@ -174,7 +174,6 @@ export function novelPage(novel) {
           ${action('pin-book', 'Pin novel')}
           <p class="small-note" data-finished-count></p>
         </div>
-        ${novel.source ? `<a class="source-link" href="${escape(novel.source)}">Publisher edition ${icon('diagonal')}</a>` : ''}
         ${novel.related?.length ? `<div class="series-links">${novel.related.map(book => `<a class="text-link" href="../${book.slug}/">${escape(book.label)} ${icon('right')}</a>`).join('')}</div>` : ''}
       </div>
     </div>
