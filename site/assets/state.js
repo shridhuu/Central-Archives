@@ -1,5 +1,5 @@
 const key = 'central-archives-reading-v1';
-export const emptyBook = () => ({ status: '', pinned: false, finished: [], bookmarks: {}, highlights: {} });
+export const emptyBook = () => ({ status: '', pinned: false, finished: [], bookmarks: {}, highlights: {}, listening: null });
 export const defaults = { theme: 'paper', size: 20, spacing: 'comfortable', width: 'standard', focus: false, continuous: false, rate: 1 };
 export const statuses = { planned: 'Plan to read', reading: 'Reading', finished: 'Finished' };
 export const root = new URL(document.body.dataset.root, location.href);
@@ -12,7 +12,7 @@ const entries = value => value && typeof value === 'object' && !Array.isArray(va
 const isoTime = n => finite(n, 0, 8640000000000000) ? n : 0;
 export const bookUrl = slug => new URL(`novels/${slug}/`, root).href;
 export const chapterUrl = (slug, n, hash = '') => new URL(`chapter-${n}/${hash}`, bookUrl(slug)).href;
-export const statusOf = (s, slug) => s.books[slug]?.status || (s.spots[slug] ? 'reading' : '');
+export const statusOf = (s, slug) => s.books[slug]?.status || (s.spots[slug] || s.books[slug]?.listening ? 'reading' : '');
 
 function stored(name) {
   try { return JSON.parse(localStorage.getItem(name)); } catch { return null; }
@@ -108,6 +108,11 @@ function cleanBook(raw) {
   const fields = emptyBook();
   fields.status = Object.keys(statuses).includes(raw.status) ? raw.status : '';
   fields.pinned = raw.pinned === true;
+  const { listening } = raw;
+  if (isChapter(listening?.chapter) && isChapter(listening.paragraph) && isChapter(listening.offset)) {
+    const { chapter, paragraph, offset, at } = listening;
+    fields.listening = { chapter, paragraph, offset, at: isoTime(at) };
+  }
   fields.finished = Array.isArray(raw.finished) ? [...new Set(raw.finished.filter(isChapter))] : [];
   fields.bookmarks = Object.fromEntries(chapterEntries(raw.bookmarks).filter(([, item]) => item && typeof item === 'object').map(([n, item]) => [n, {
     title: strings(item.title, 500), note: strings(item.note, 1000), at: isoTime(item.at),
@@ -138,6 +143,7 @@ export function restoreBackup(raw) {
       const current = s.books[slug] ||= emptyBook();
       current.status ||= incoming.status;
       current.pinned ||= incoming.pinned;
+      if (incoming.listening && (!current.listening || incoming.listening.at > current.listening.at)) current.listening = incoming.listening;
       current.finished = [...new Set([...current.finished, ...incoming.finished])];
       current.bookmarks = { ...incoming.bookmarks, ...current.bookmarks };
       for (const [n, list] of Object.entries(incoming.highlights)) {

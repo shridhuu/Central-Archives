@@ -174,6 +174,7 @@ export function novelPage(novel) {
         <div class="actions">
           <a class="button" href="${chapterRoute(novel.chapters[0])}" data-resume="${novel.slug}">Start reading ${icon('right')}</a>
           <a class="text-link" href="#chapters">Chapter list ${icon('list')}</a>
+          <a class="text-link" data-listen-resume hidden>Resume listening ${icon('right')}</a>
         </div>
         <div class="shelf-actions" data-novel-shelf hidden>
           ${select('book-status', 'My Shelf', shelfOptions)}

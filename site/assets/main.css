@@ -339,6 +339,7 @@ main { flex: 1; }
 .personal-book h3 { font-size: 1.3rem; line-height: 1.35; overflow-wrap: anywhere; }
 .personal-cover img { width: 100%; height: 5rem; object-fit: contain; }
 .shelf-actions { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem .85rem; }
+.shelf-resume { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .personal-book .shelf-actions { display: grid; grid-template-columns: 10rem max-content; }
 .novel-copy > .shelf-actions { margin-top: 1.15rem; }
 .shelf-actions > .field { width: min(100%, 10rem); }
@@ -398,6 +399,7 @@ main { flex: 1; }
 .dialog-actions .file-field { width: min(100%, 20rem); }
 .dialog-actions input[type="file"] { max-width: 100%; }
 [data-speech-status] { margin-top: .75rem; }
+[data-speech] > .text-link { margin-top: .4rem; }
 .selection-button { position: fixed; bottom: max(1rem, env(safe-area-inset-bottom, 0px)); left: 50%; translate: -50% 0; white-space: nowrap; z-index: 4; }
 .chapter-text mark { background: #f2de9d; color: #372a15; cursor: pointer; border-bottom: 1px solid #aa8039; }
 [data-theme="night"] .chapter-text mark { background: #594623; color: #ffefcb; border-color: #b69352; }

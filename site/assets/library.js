@@ -96,6 +96,7 @@ function paintPin(button, pinned) {
 export function setupNovel(main) {
   const slug = main.dataset.novelIndex;
   const panel = get(main, 'novel-shelf');
+  const listen = get(main, 'listen-resume');
   const status = panel.querySelector('select');
   const pin = get(panel, 'pin-book');
   const search = main.querySelector('#chapter-search');
@@ -117,6 +118,12 @@ export function setupNovel(main) {
     const s = state();
     const book = s.books[slug] || emptyBook();
     const read = new Set(book.finished);
+    if (listen) {
+      const saved = book.listening;
+      const valid = saved && rows.some(row => row.number === saved.chapter);
+      if (valid) listen.href = chapterUrl(slug, saved.chapter, '#listen');
+      listen.hidden = !valid;
+    }
     status.value = statusOf(s, slug);
     paintPin(pin, book.pinned);
     const completed = rows.filter(row => read.has(row.number)).length;
@@ -269,7 +276,11 @@ export async function setupShelf(shelf) {
     const chapterNumbers = new Set(book.chapters);
     const read = entry.finished.filter(number => chapterNumbers.has(number)).length;
     info.append(heading, element('p', count(read) + ' of ' + count(book.count) + ' chapters read', 'small-note'));
-    if (spot && chapterNumbers.has(spot.chapter)) info.append(link('Resume chapter ' + count(spot.chapter), chapterUrl(book.slug, spot.chapter, '#resume')));
+    const resumes = element('div', '', 'shelf-resume');
+    if (spot && chapterNumbers.has(spot.chapter)) resumes.append(link('Resume chapter ' + count(spot.chapter), chapterUrl(book.slug, spot.chapter, '#resume')));
+    const listened = entry.listening;
+    if (listened && chapterNumbers.has(listened.chapter)) resumes.append(link('Resume listening', chapterUrl(book.slug, listened.chapter, '#listen')));
+    if (resumes.childElementCount) info.append(resumes);
     const controls = element('div', '', 'shelf-actions');
     const label = element('label', 'Status', 'field');
     const status = element('select');

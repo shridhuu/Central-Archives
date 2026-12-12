@@ -11,7 +11,8 @@ export function setupReader(stream) {
   const tail = document.querySelector('[data-reader-tail]');
   const entries = [];
   const downloads = new Set();
-  const speech = setupSpeech(stream);
+  const speech = setupSpeech(stream, slug, loadNext);
+  const openListening = speech.supported && location.hash === '#listen';
   const annotations = setupAnnotations(stream, slug, announce);
   let active;
   let ready = false;
@@ -22,6 +23,7 @@ export function setupReader(stream) {
   let continuous = state().settings.continuous;
   let previousScroll;
   let readingMotion = false;
+  let trackingReading = !openListening;
   const unmarked = new Set();
 
   function announce(node, message) {
@@ -85,7 +87,7 @@ export function setupReader(stream) {
   }
 
   function save(opened = false) {
-    if (!ready) return;
+    if (!ready || !trackingReading) return;
     clearTimeout(timer);
     savePosition(slug, active.number, active.title, position(active), opened);
   }
@@ -127,23 +129,34 @@ export function setupReader(stream) {
     if (continuous && tail.getBoundingClientRect().top - innerHeight < 360) appendNext();
   }
 
+  async function loadNext(node, signal) {
+    const href = node.querySelector('[data-turn="next"]')?.getAttribute('href');
+    if (!href) return null;
+    const current = chapterUrl(slug, Number(node.dataset.number));
+    const url = new URL(href, current);
+    if (url.origin !== location.origin || !url.pathname.startsWith(new URL('../', current).pathname)) {
+      throw new Error('Unexpected chapter link.');
+    }
+    const loaded = entries.find(entry => url.href === chapterUrl(slug, entry.number));
+    if (loaded) return loaded.node;
+    const response = await fetch(url, { signal });
+    if (!response.ok || response.redirected) throw new Error('Chapter could not load.');
+    const parsed = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const next = parsed.querySelector('[data-reader-entry]');
+    if (!next || parsed.body.dataset.novel !== slug || url.href !== chapterUrl(slug, Number(next.dataset.number))) {
+      throw new Error('Unexpected chapter.');
+    }
+    return next;
+  }
+
   async function appendNext() {
     const last = entries.at(-1);
     if (loading || failed || !last.next) return;
-    const url = new URL(last.next.href);
-    if (url.origin !== location.origin || !url.pathname.startsWith(new URL('../', location.href).pathname)) return;
     loading = true;
     tail.textContent = 'Loading next chapter…';
     try {
-      const response = await fetch(url);
-      if (!response.ok || response.redirected) throw new Error('Chapter could not load.');
-      const parsed = new DOMParser().parseFromString(await response.text(), 'text/html');
-      const next = parsed.querySelector('[data-reader-entry]');
-      const number = Number(next?.dataset.number);
-      if (!next || parsed.body.dataset.novel !== slug || url.href !== chapterUrl(slug, number) || entries.some(entry => entry.number === number)) {
-        throw new Error('Unexpected chapter.');
-      }
-      if (!continuous) return;
+      const next = await loadNext(last.node);
+      if (!continuous || !next || next.isConnected) return;
       const heading = next.querySelector('h1');
       const subheading = document.createElement('h2');
       subheading.className = heading.className;
@@ -218,7 +231,11 @@ export function setupReader(stream) {
   });
 
   window.addEventListener('scroll', () => {
-    if (ready && scrollY > previousScroll + 1) readingMotion = true;
+    if (ready && !trackingReading && Math.abs(scrollY - previousScroll) > 1 && !document.querySelector('[data-speech][open]')) {
+      trackingReading = true;
+      save(true);
+    }
+    if (ready && trackingReading && scrollY > previousScroll + 1) readingMotion = true;
     previousScroll = scrollY;
     refresh();
   }, { passive: true });
@@ -238,6 +255,9 @@ export function setupReader(stream) {
   document.fonts.ready.then(() => requestAnimationFrame(() => {
     if (location.hash === '#resume') {
       if (saved?.chapter === initial.number) scrollTo(0, saved.position * dimensions(initial).end);
+      history.replaceState(history.state, '', location.pathname + location.search);
+    } else if (openListening) {
+      speech.open(initial.node);
       history.replaceState(history.state, '', location.pathname + location.search);
     } else {
       annotations.restoreHash();

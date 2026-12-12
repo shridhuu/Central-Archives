@@ -1,6 +1,6 @@
 const root = new URL(self.registration.scope);
 const prefix = 'central-archives-shell-' + root.pathname;
-const version = prefix + '-v1';
+const version = prefix + '-v2';
 const downloads = 'central-archives-downloads-' + root.pathname;
 const shell = [
   './', 'my-shelf/', 'catalog.json', 'assets/main.css', 'assets/literata.woff2', 'assets/mark.svg',
