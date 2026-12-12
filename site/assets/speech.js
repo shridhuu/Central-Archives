@@ -56,7 +56,7 @@ export function setupSpeech(stream, slug, loadNext) {
     resumeLink.hidden = Boolean(running) || !prior || prior.chapter === cursor?.chapter;
     if (!resumeLink.hidden) {
       resumeLink.href = chapterUrl(slug, prior.chapter, '#listen');
-      resumeLink.textContent = 'Resume listening from chapter ' + count(prior.chapter);
+      resumeLink.textContent = 'Resume saved listening position';
     }
     if (status.textContent !== message) status.textContent = message;
   }
@@ -85,7 +85,8 @@ export function setupSpeech(stream, slug, loadNext) {
     const text = Array.from(node.querySelectorAll('[data-paragraph]'), p => p.textContent);
     const index = Number.isInteger(paragraph) && paragraph >= 0 && paragraph <= text.length ? paragraph : 0;
     const start = Number.isInteger(offset) && offset > 0 && offset < (text[index]?.length || 0) ? offset : 0;
-    cursor = { node, chapter: Number(node.dataset.number), text, paragraph: index, offset: start };
+    const chapter = Number(node.dataset.number);
+    cursor = { node, chapter, label: node.dataset.label || 'Chapter ' + count(chapter), text, paragraph: index, offset: start };
   }
 
   async function speak(signal) {
@@ -143,7 +144,7 @@ export function setupSpeech(stream, slug, loadNext) {
     current.onerror = () => {
       if (utterance === current) halt('Could not play this voice. Try another voice.');
     };
-    buttons('Chapter ' + count(cursor.chapter) + ' · Paragraph ' + (cursor.paragraph + 1) + ' of ' + cursor.text.length);
+    buttons(cursor.label + ' · Paragraph ' + (cursor.paragraph + 1) + ' of ' + cursor.text.length);
     try {
       synth.speak(current);
     } catch {
@@ -171,9 +172,8 @@ export function setupSpeech(stream, slug, loadNext) {
     loadVoices();
     speed.value = String(state().settings.rate);
     if (!speed.value) speed.value = '1';
-    const chapter = 'chapter ' + count(cursor.chapter);
     const paragraph = cursor.paragraph < cursor.text.length ? ', paragraph ' + (cursor.paragraph + 1) : '';
-    buttons((continuing ? 'Resume ' : 'Start ') + chapter + paragraph + '.');
+    buttons((continuing ? 'Resume ' : 'Start ') + cursor.label + paragraph + '.');
     dialog.showModal();
   }
 

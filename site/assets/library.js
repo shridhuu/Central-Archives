@@ -5,6 +5,9 @@ import { setupTextSearch } from './search.js';
 const sortText = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
 const activityDate = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
 const get = (parent, field) => parent.querySelector('[data-' + field + ']');
+const canonicalChapter = (aliases, number) => aliases?.[number] ?? number;
+const hasChapter = (book, number) => book?.chapters.includes(canonicalChapter(book.aliases, number));
+const displayChapter = (book, number) => book.labels?.[number] || 'Chapter ' + count(number);
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -35,6 +38,7 @@ export function setupLibrary(grid) {
   const bySlug = new Map(books.map(book => [book.book, book]));
   const titleOrder = (a, b) => sortText.compare(a.title, b.title);
   const continuation = get(document, 'continue-list');
+  let resumeLabels;
 
   function render() {
     const s = state();
@@ -62,12 +66,24 @@ export function setupLibrary(grid) {
     const s = state();
     sort.value = Array.from(sort.options).some(option => option.value === s.sort) ? s.sort : 'archive';
     const entries = recentSpots(s).filter(([slug]) => bySlug.has(slug) && statusOf(s, slug) !== 'finished').slice(0, 4);
+    if (entries.length && !resumeLabels) {
+      resumeLabels = catalog().then(books => new Map(books.map(book => [book.slug, book.labels]))).catch(() => {
+        resumeLabels = undefined;
+        return new Map();
+      });
+    }
     continuation.replaceChildren(...entries.map(([slug, spot]) => {
       const book = bySlug.get(slug);
       const item = element('li');
       const resume = link('', chapterUrl(slug, spot.chapter, '#resume'), 'continue-book');
       const text = element('span');
-      text.append(element('strong', book.title), element('span', 'Chapter ' + count(spot.chapter) + ' · ' + Math.round(spot.position * 100) + '% into chapter', 'small-note'));
+      const suffix = ' · ' + Math.round(spot.position * 100) + '% into chapter';
+      const note = element('span', 'Chapter ' + count(spot.chapter) + suffix, 'small-note');
+      resumeLabels.then(labels => {
+        const label = labels.get(slug)?.[spot.chapter];
+        if (label) note.textContent = label + suffix;
+      });
+      text.append(element('strong', book.title), note);
       resume.append(cover('', book.node.querySelector('img')), text);
       item.append(resume);
       return item;
@@ -95,6 +111,7 @@ function paintPin(button, pinned) {
 
 export function setupNovel(main) {
   const slug = main.dataset.novelIndex;
+  const aliases = JSON.parse(main.dataset.chapterAliases || '{}');
   const panel = get(main, 'novel-shelf');
   const listen = get(main, 'listen-resume');
   const status = panel.querySelector('select');
@@ -108,19 +125,27 @@ export function setupNovel(main) {
   const pages = get(index, 'index-pages');
   const previous = pages.querySelector('[data-page-step="-1"]');
   const next = pages.querySelector('[data-page-step="1"]');
-  const rows = Array.from(index.querySelectorAll('[data-chapter-row]'), node => ({
-    node, number: node.value, marker: get(node, 'chapter-state'), title: normalized(node.querySelector('.index-title')?.textContent || ''),
-  }));
+  const rows = Array.from(index.querySelectorAll('[data-chapter-row]'), node => {
+    const label = node.querySelector('.index-number').textContent;
+    return {
+      node, number: node.value, display: Number(node.dataset.displayNumber || node.value),
+      sectionChapter: label.match(/^(?:Volume|Book) \d+ · Chapter (\d+(?:\.\d+)?)$/)?.[1],
+      marker: get(node, 'chapter-state'),
+      title: normalized((node.querySelector('.index-title')?.textContent || '') + ' ' + label),
+    };
+  });
+  const hasSections = rows.some(row => row.sectionChapter);
   const size = 40;
   let group = 0;
 
   function render() {
     const s = state();
     const book = s.books[slug] || emptyBook();
-    const read = new Set(book.finished);
+    const read = new Set(book.finished.map(number => canonicalChapter(aliases, number)));
+    const bookmarked = new Set(Object.keys(book.bookmarks).map(number => canonicalChapter(aliases, Number(number))));
     if (listen) {
       const saved = book.listening;
-      const valid = saved && rows.some(row => row.number === saved.chapter);
+      const valid = saved && rows.some(row => row.number === canonicalChapter(aliases, saved.chapter));
       if (valid) listen.href = chapterUrl(slug, saved.chapter, '#listen');
       listen.hidden = !valid;
     }
@@ -128,34 +153,42 @@ export function setupNovel(main) {
     paintPin(pin, book.pinned);
     const completed = rows.filter(row => read.has(row.number)).length;
     get(panel, 'finished-count').textContent = count(completed) + ' of ' + count(rows.length) + ' chapters read';
-    const unread = rows.filter(row => !read.has(row.number));
-    const resume = unread.find(row => row.number >= (s.spots[slug]?.chapter ?? 0)) || unread[0];
-    if (resume) nextUnread.href = chapterUrl(slug, resume.number, s.spots[slug]?.chapter === resume.number ? '#resume' : '');
+    const spot = s.spots[slug]?.chapter;
+    const current = canonicalChapter(aliases, spot);
+    const savedIndex = rows.findIndex(row => row.number === current);
+    const nextIndex = savedIndex < 0 ? rows.findIndex(row => row.number >= (current ?? 0)) : savedIndex;
+    const unread = row => !read.has(row.number);
+    const resume = rows.slice(Math.max(0, nextIndex)).find(unread) || rows.find(unread);
+    if (resume) nextUnread.href = resume.number === current
+      ? chapterUrl(slug, spot, '#resume') : chapterUrl(slug, resume.number);
     nextUnread.hidden = !resume;
 
     const query = normalized(search.value);
-    const numeric = query.match(/^(?:(?:chapter|ch\.?)\s*)?(\d+)$/);
+    const numeric = query.match(/^(?:(?:chapter|ch\.?)\s*)?(\d+(?:\.\d+)?)$/);
     const terms = query.split(/\s+/);
     const matching = rows.filter(row => {
       const readChapter = read.has(row.number);
-      const bookmark = Boolean(book.bookmarks[row.number]);
+      const bookmark = bookmarked.has(row.number);
       const marker = [readChapter && 'Read', bookmark && 'Bookmarked'].filter(Boolean).join(' · ');
       if (row.marker.textContent !== marker) row.marker.textContent = marker;
+      const numberMatch = !numeric ? false : hasSections
+        ? row.sectionChapter === numeric[1] || row.sectionChapter?.startsWith(numeric[1] + '.')
+        : row.display === Number(numeric[1]);
       return (filter.value !== 'read' || readChapter) && (filter.value !== 'unread' || !readChapter) &&
         (filter.value !== 'bookmarked' || bookmark) &&
-        (numeric ? row.number === Number(numeric[1]) : terms.every(term => row.title.includes(term)));
+        (numeric ? numberMatch : terms.every(term => row.title.includes(term)));
     });
     const rangeCount = Math.ceil(matching.length / size);
     group = Math.max(0, Math.min(group, rangeCount - 1));
     const groups = [];
     for (let i = 0; i < matching.length; i += size) {
-      const first = matching[i].number;
-      const last = matching[Math.min(i + size, matching.length) - 1].number;
+      const first = matching[i].display;
+      const last = matching[Math.min(i + size, matching.length) - 1].display;
       groups.push(first === last ? count(first) : count(first) + '–' + count(last));
     }
     const visible = new Set(matching.slice(group * size, (group + 1) * size));
     for (const row of rows) row.node.hidden = !visible.has(row);
-    range.replaceChildren(...groups.map((label, i) => new Option('Ch. ' + label, i)));
+    range.replaceChildren(...groups.map((label, i) => new Option((hasSections ? 'Entries ' : 'Ch. ') + label, i)));
     range.value = String(group);
     range.closest('label').hidden = rangeCount <= 1;
     pages.hidden = rangeCount <= 1;
@@ -163,12 +196,15 @@ export function setupNovel(main) {
     next.disabled = group + 1 >= rangeCount;
     get(index, 'current-range').textContent = groups[group] || '';
     get(index, 'index-status').textContent = count(matching.length) + (query || filter.value ? ' matching' : '') + (matching.length === 1 ? ' chapter' : ' chapters');
-    get(index, 'index-announcement').textContent = groups.length ? 'Showing chapters ' + groups[group] : 'No matching chapters';
+    get(index, 'index-announcement').textContent = groups.length
+      ? 'Showing ' + (hasSections ? 'entries ' : 'chapters ') + groups[group] : 'No matching chapters';
     get(index, 'index-empty').hidden = matching.length > 0;
   }
 
   function showChapter(hash) {
-    const target = rows.findIndex(row => '#' + row.node.id === hash);
+    const match = hash.match(/^#chapter-(\d+)$/);
+    const number = match && canonicalChapter(aliases, Number(match[1]));
+    const target = rows.findIndex(row => row.number === number);
     if (target < 0) return render();
     search.value = '';
     filter.value = '';
@@ -214,12 +250,12 @@ export function setupNovel(main) {
   window.addEventListener('pageshow', event => { if (event.persisted) render(); });
   window.addEventListener('storage', render);
   showChapter(location.hash);
-  setupTextSearch(get(index, 'text-search'), slug);
+  setupTextSearch(get(index, 'text-search'), slug, aliases);
 }
 
 function activityItem(book, item, type) {
   const row = element('li');
-  const chapter = 'Chapter ' + count(item.chapter);
+  const chapter = displayChapter(book, item.chapter);
   const hash = type === 'highlights' ? '#highlight-' + item.id : '';
   row.append(element('span', book.title, 'small-note'), link(chapter + (item.title && item.title !== chapter ? ' · ' + item.title : ''), chapterUrl(book.slug, item.chapter, hash)));
   if (item.quote) row.append(element('blockquote', item.quote));
@@ -273,13 +309,15 @@ export async function setupShelf(shelf) {
     const info = element('div');
     const heading = element('h3');
     heading.append(link(book.title, bookUrl(book.slug), ''));
-    const chapterNumbers = new Set(book.chapters);
-    const read = entry.finished.filter(number => chapterNumbers.has(number)).length;
+    const read = new Set(entry.finished.filter(number => hasChapter(book, number))
+      .map(number => canonicalChapter(book.aliases, number))).size;
     info.append(heading, element('p', count(read) + ' of ' + count(book.count) + ' chapters read', 'small-note'));
     const resumes = element('div', '', 'shelf-resume');
-    if (spot && chapterNumbers.has(spot.chapter)) resumes.append(link('Resume chapter ' + count(spot.chapter), chapterUrl(book.slug, spot.chapter, '#resume')));
+    if (spot && hasChapter(book, spot.chapter)) {
+      resumes.append(link('Resume ' + displayChapter(book, spot.chapter), chapterUrl(book.slug, spot.chapter, '#resume')));
+    }
     const listened = entry.listening;
-    if (listened && chapterNumbers.has(listened.chapter)) resumes.append(link('Resume listening', chapterUrl(book.slug, listened.chapter, '#listen')));
+    if (listened && hasChapter(book, listened.chapter)) resumes.append(link('Resume listening', chapterUrl(book.slug, listened.chapter, '#listen')));
     if (resumes.childElementCount) info.append(resumes);
     const controls = element('div', '', 'shelf-actions');
     const label = element('label', 'Status', 'field');
@@ -326,7 +364,7 @@ export async function setupShelf(shelf) {
       }
     }
     for (const [type, records] of Object.entries(items)) {
-      const valid = records.filter(item => books[item.slug]?.chapters.includes(item.chapter)).sort((a, b) => b.at - a.at);
+      const valid = records.filter(item => hasChapter(books[item.slug], item.chapter)).sort((a, b) => b.at - a.at);
       get(shelf, type).replaceChildren(...valid.map(item => activityItem(books[item.slug], item, type)));
       get(shelf, type + '-empty').hidden = valid.length !== 0;
     }
@@ -352,7 +390,7 @@ export async function setupShelf(shelf) {
     const empty = get(shelf, 'offline-empty');
     panel.hidden = false;
     try {
-      const records = (await offlineChapters()).filter(({ slug, chapter }) => books[slug]?.chapters.includes(chapter));
+      const records = (await offlineChapters()).filter(({ slug, chapter }) => hasChapter(books[slug], chapter));
       list.replaceChildren(...records.map(record => {
         const item = activityItem(books[record.slug], record, 'offline');
         const remove = element('button', 'Remove download', 'button button-subtle');

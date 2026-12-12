@@ -3,7 +3,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, character =>
 const number = value => value.toLocaleString('en-US');
 const route = novel => `novels/${novel.slug}/`;
 const chapterRoute = chapter => `chapter-${chapter.number}/`;
-const chapterTitle = chapter => `Chapter ${chapter.number}`;
+const chapterTitle = chapter => chapter.label || `Chapter ${chapter.number}`;
 const siteName = 'Central Archives';
 export const siteUrl = 'https://shridhuu.github.io/Central-Archives/';
 
@@ -164,7 +164,7 @@ export function libraryPage(novels, featured) {
 
 export function novelPage(novel) {
   const root = '../../';
-  const main = `<main id="main" class="wrap novel-main" data-novel-index="${novel.slug}">
+  const main = `<main id="main" class="wrap novel-main" data-novel-index="${novel.slug}"${Object.keys(novel.chapterAliases).length ? ` data-chapter-aliases="${escape(JSON.stringify(novel.chapterAliases))}"` : ''}>
     ${back(root, 'Library')}
     <div class="novel-masthead">
       <div class="novel-cover">${cover(root, novel)}</div>
@@ -211,8 +211,8 @@ export function novelPage(novel) {
         <ol class="text-results" data-text-results></ol>
       </details>
       <ol class="index-list">
-        ${novel.chapters.map(chapter => `<li id="chapter-${chapter.number}" value="${chapter.number}" data-chapter-row>
-          <a href="${chapterRoute(chapter)}"><span class="index-number">${chapterTitle(chapter)}<span class="index-state" data-chapter-state></span></span>${chapter.title ? `<span class="index-title">${escape(chapter.title)}</span>` : ''}${icon('right')}</a>
+        ${novel.chapters.map(chapter => `<li id="chapter-${chapter.number}" value="${chapter.number}" data-chapter-row${chapter.displayNumber ? ` data-display-number="${chapter.displayNumber}"` : ''}>
+          <a href="${chapterRoute(chapter)}"><span class="index-number">${escape(chapterTitle(chapter))}<span class="index-state" data-chapter-state></span></span>${chapter.title && chapter.title !== chapterTitle(chapter) ? `<span class="index-title">${escape(chapter.title)}</span>` : ''}${icon('right')}</a>
         </li>`).join('')}
       </ol>
       <p class="empty-state" data-index-empty hidden>No chapters match your search.</p>
@@ -233,20 +233,21 @@ export function chapterPage(novel, chapter, index) {
   const previous = novel.chapters[index - 1];
   const next = novel.chapters[index + 1];
   const heading = chapter.title || chapterTitle(chapter);
+  const caption = chapterTitle(chapter);
   const issue = new URL('https://github.com/shridhuu/Central-Archives/issues/new');
   issue.searchParams.set('title', `${novel.title} — ${chapterTitle(chapter)}`);
   issue.searchParams.set('body', `Page: ${siteUrl}${route(novel)}${chapterRoute(chapter)}\n\nWhat needs fixing?\n`);
   const adjacent = (chapter, label, direction) => chapter
     ? `<a class="chapter-turn ${direction}" href="../${chapterRoute(chapter)}" rel="${direction === 'next' ? 'next' : 'prev'}" data-turn="${direction}">
-       ${icon(direction === 'next' ? 'right' : 'left')}<span><small>${label}</small><strong>${escape(chapter.title || chapterTitle(chapter))}</strong></span></a>`
+       ${icon(direction === 'next' ? 'right' : 'left')}<span><small>${label}${chapter.label ? ` · ${escape(chapter.label)}` : ''}</small><strong>${escape(chapter.title || chapterTitle(chapter))}</strong></span></a>`
     : `<a class="chapter-turn ${direction}" href="../#chapters">${icon('list')}<span><small>Table of contents</small><strong>View chapters</strong></span></a>`;
   const main = `<main id="main" class="reader-main wrap">
     ${back('../', escape(novel.title))}
-    <div data-reader-stream>
-    <section data-reader-entry data-number="${chapter.number}" data-title="${escape(heading)}">
+    <div data-reader-stream${Object.keys(novel.chapterAliases).length ? ` data-chapter-aliases="${escape(JSON.stringify(novel.chapterAliases))}"` : ''}>
+    <section data-reader-entry data-number="${chapter.number}" data-title="${escape(heading)}"${chapter.label ? ` data-label="${escape(chapter.label)}"` : ''}>
     <article class="reading-page">
       <header class="chapter-heading">
-        ${chapter.title ? `<p class="chapter-label">${chapterTitle(chapter)}</p>` : ''}
+        ${heading !== caption ? `<p class="chapter-label">${escape(caption)}</p>` : ''}
         <h1${heading.length > 72 ? ' class="long-heading"' : ''}>${escape(heading)}</h1>
         ${chapter.credits.length ? `<p class="chapter-credits">${chapter.credits.map(escape).join('<br>')}</p>` : ''}
       </header>
@@ -291,8 +292,8 @@ export function chapterPage(novel, chapter, index) {
     </dialog>
   </main>`;
   return layout({
-    root, title: `${chapterTitle(chapter)}${chapter.title ? `: ${chapter.title}` : ''} · ${novel.title}`,
-    description: `Read ${chapterTitle(chapter).toLowerCase()} of ${novel.title} by ${novel.author}.`,
+    root, title: `${caption}${heading !== caption ? `: ${heading}` : ''} · ${novel.title}`,
+    description: `Read ${caption.toLowerCase()} of ${novel.title} by ${novel.author}.`,
     view: 'reader-view', main, reader: { novel, chapter },
   });
 }

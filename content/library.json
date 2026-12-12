@@ -203,6 +203,60 @@
       "description": "Reborn as Fan Xian in the kingdom of Qing, a young man with memories of another life enters the capital and finds himself caught between his family’s secrets and the rivalries of the imperial court.",
       "cover": "joy-of-life.webp",
       "source": "https://www.webnovel.com/book/joy-of-life_7961226605002505"
+    },
+    {
+      "slug": "child-of-light",
+      "title": "Child of Light",
+      "aliases": ["Guang Zhi Zi", "The Son of Light", "光之子"],
+      "author": "Tang Jia San Shao",
+      "genre": "Magic fantasy",
+      "description": "Zhang Gong chooses to study light magic, a discipline few of his classmates take seriously. His training eventually draws him into a conflict that reaches far beyond the academy.",
+      "cover": "child-of-light.webp",
+      "source": "https://www.wuxiaworld.com/novel/child-of-light",
+      "volumes": [
+        { "start": 1, "label": "Volume 1" },
+        { "start": 12, "label": "Volume 2" },
+        { "start": 45, "label": "Volume 3" },
+        { "start": 92, "label": "Volume 4" },
+        { "start": 135, "label": "Volume 5" },
+        { "start": 158, "label": "Volume 6" },
+        { "start": 178, "label": "Volume 7" },
+        { "start": 191, "label": "Volume 8" },
+        { "start": 208, "label": "Volume 9" },
+        { "start": 255, "label": "Volume 10" },
+        { "start": 294, "label": "Volume 11" },
+        { "start": 327, "label": "Volume 12" }
+      ]
+    },
+    {
+      "slug": "lord-xue-ying",
+      "title": "Lord Xue Ying",
+      "aliases": ["Snow Eagle Lord", "Xue Ying Ling Zhu", "雪鹰领主"],
+      "author": "I Eat Tomatoes",
+      "genre": "Cultivation fantasy",
+      "description": "After his parents are taken away, Dongbo Xue Ying trains as a spearman to protect his younger brother and bring his family home. That promise takes him far beyond his family’s territory.",
+      "editionNote": "This edition is missing chapters 934–937. The chapter list resumes at 938.",
+      "cover": "lord-xue-ying.webp",
+      "source": "https://www.webnovel.com/book/lord-xue-ying_8411219605000605"
+    },
+    {
+      "slug": "demon-hunter",
+      "title": "Demon Hunter",
+      "aliases": ["Shou Mo Shou Ji", "狩魔手记", "狩魔手記"],
+      "author": "Misty Rain of Jiangnan",
+      "genre": "Post-apocalyptic science fiction",
+      "description": "Su survives as a hunter in the wasteland left by a devastating war. Mutations and armed factions shape the new world, and his abilities make him valuable to people he would rather avoid.",
+      "editionNote": "Chapter numbers follow the original books. Chapters published in parts have one page per part.",
+      "cover": "demon-hunter.webp",
+      "source": "https://www.wuxiaworld.com/novel/demon-hunter",
+      "volumes": [
+        { "start": 1, "label": "Book 1 · Age of Turmoil" },
+        { "start": 133, "label": "Book 2 · Sea of Emotions" },
+        { "start": 227, "label": "Book 3 · Between Light and Darkness" },
+        { "start": 343, "label": "Book 4 · Stormy or Clear, It’s All the Same" },
+        { "start": 529, "label": "Book 5 · Legend of the Apostles" },
+        { "start": 683, "label": "Book 6 · The Last Bisindle" }
+      ]
     }
   ]
 }

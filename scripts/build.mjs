@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 import { chapterPage, libraryPage, novelPage, notFoundPage, shelfPage, siteUrl, updatesPage } from './pages.mjs';
 import { chapterNumber, parseChapter, volumeStarts } from './content.mjs';
 import { archiveReleases, rss } from './releases.mjs';
@@ -38,23 +39,42 @@ for (const novel of library.novels) {
     chapters.push(parseChapter(await readFile(join(folder, name)), number, `${novel.slug}/${name}`));
   }
   if (!chapters.length) throw new Error(`No numbered chapter files in ${folder}`);
+  const byNumber = new Map(chapters.map(chapter => [chapter.number, chapter]));
   if (chapterTitles) {
-    const byNumber = new Map(chapters.map(chapter => [String(chapter.number), chapter]));
-    for (const [number, title] of Object.entries(chapterTitles.titles)) {
-      const chapter = byNumber.get(number);
+    for (const [number, title] of Object.entries(chapterTitles.titles ?? {})) {
+      const chapter = byNumber.get(Number(number));
       if (!chapter || typeof title !== 'string' || !title.trim() || /[\r\n]/.test(title)) {
         throw new Error(`Invalid title override for ${novel.slug} chapter ${number}`);
       }
       chapter.title = title.trim();
     }
+    for (const [number, label] of Object.entries(chapterTitles.labels ?? {})) {
+      const chapter = byNumber.get(Number(number));
+      if (!chapter || !(typeof label === 'string' && label.trim() || Number.isSafeInteger(label) && label > 0)) {
+        throw new Error(`Invalid chapter label for ${novel.slug} chapter ${number}`);
+      }
+      chapter.label = typeof label === 'number' ? `Chapter ${label}` : label.trim();
+      if (typeof label === 'number') chapter.displayNumber = label;
+    }
   }
   chapters.sort((left, right) => left.number - right.number);
-  const volumes = novel.volumes ?? volumeStarts(chapters);
+  const aliases = chapterTitles?.aliases ?? {};
+  const order = chapterTitles?.order ?? chapters.map(chapter => chapter.number);
+  const listed = new Set(order);
+  const aliasEntries = Object.entries(aliases).map(([number, target]) => [Number(number), target]);
+  if (listed.size !== order.length || order.some(number => !byNumber.has(number)) ||
+      aliasEntries.some(([number, target]) => !byNumber.has(number) || listed.has(number) || !listed.has(target)) ||
+      listed.size + aliasEntries.length !== chapters.length) {
+    throw new Error(`Invalid chapter order or alias in ${novel.slug}`);
+  }
+  const ordered = order.map(number => byNumber.get(number));
+  const alternatePages = aliasEntries.map(([number, target]) => [order.indexOf(target), byNumber.get(number)]);
+  const volumes = novel.volumes ?? volumeStarts(ordered);
   if (!Array.isArray(volumes) || volumes.some(({ start, label }, index) =>
     !numbers.has(start) || typeof label !== 'string' || !label.trim() || (index > 0 && volumes[index - 1].start >= start))) {
     throw new Error(`Invalid volume start in ${novel.slug}`);
   }
-  novels.push({ ...novel, chapters, titleSource: chapterTitles?.source, volumes, related: [] });
+  novels.push({ ...novel, chapters: ordered, alternatePages, chapterAliases: aliases, titleSource: chapterTitles?.source, volumes, related: [] });
 }
 
 const featured = novels.find(novel => novel.slug === library.featured);
@@ -78,8 +98,11 @@ await writeFile(join(output, 'my-shelf', 'index.html'), shelfPage());
 await mkdir(join(output, 'updates'));
 await writeFile(join(output, 'updates', 'index.html'), updatesPage(releases));
 await writeFile(join(output, 'feed.xml'), rss(releases, siteUrl));
-await writeFile(join(output, 'catalog.json'), JSON.stringify(novels.map(({ slug, title, author, cover, chapters }) => ({
+await writeFile(join(output, 'catalog.json'), JSON.stringify(novels.map(({ slug, title, author, cover, chapters, alternatePages, chapterAliases }) => ({
   slug, title, author, cover, count: chapters.length, first: chapters[0].number, chapters: chapters.map(ch => ch.number),
+  ...(Object.keys(chapterAliases).length ? { aliases: chapterAliases } : {}),
+  labels: Object.fromEntries([...chapters, ...alternatePages.map(([, chapter]) => chapter)]
+    .filter(chapter => chapter.label).map(chapter => [chapter.number, chapter.label])),
 }))));
 
 for (const novel of novels) {
@@ -92,12 +115,13 @@ for (const novel of novels) {
   for (let i = 0; i < novel.chapters.length; i += 24) {
     const chapters = novel.chapters.slice(i, i + 24);
     // Fetch small batches only when a reader searches this novel.
-    const file = `${shards.length}.json`;
+    const file = `${shards.length}.json.gz`;
     shards.push({ file, chapters: chapters.map(ch => ch.number) });
-    await writeFile(join(searchFolder, file), JSON.stringify(chapters.map(({ number, title, paragraphs }) => [number, title, paragraphs.join('\n\n')])));
+    const records = chapters.map(({ number, title, paragraphs, label }) => [number, title, paragraphs.join('\n\n'), label]);
+    await writeFile(join(searchFolder, file), gzipSync(JSON.stringify(records)));
   }
   await writeFile(join(searchFolder, 'index.json'), JSON.stringify(shards));
-  for (const [index, chapter] of novel.chapters.entries()) {
+  for (const [index, chapter] of [...novel.chapters.entries(), ...novel.alternatePages]) {
     const chapterFolder = join(folder, `chapter-${chapter.number}`);
     await mkdir(chapterFolder, { recursive: true });
     await writeFile(join(chapterFolder, 'index.html'), chapterPage(novel, chapter, index));

@@ -5,6 +5,9 @@ import { offlineChapters, offlineSupported, removeOffline, saveOffline } from '.
 
 export function setupReader(stream) {
   const slug = document.body.dataset.novel;
+  const aliases = JSON.parse(stream.dataset.chapterAliases || '{}');
+  const canonical = number => aliases[number] ?? number;
+  const isRead = number => (state().books[slug]?.finished || []).some(chapter => canonical(chapter) === canonical(number));
   const novelTitle = document.querySelector('.reader-main > .back-link').textContent.trim();
   const progress = document.querySelector('[data-progress-bar]');
   const index = document.querySelector('[data-reader-index]');
@@ -32,7 +35,7 @@ export function setupReader(stream) {
 
   function syncControls(entry) {
     const button = entry.node.querySelector('[data-mark-read]');
-    const read = (state().books[slug]?.finished || []).includes(entry.number);
+    const read = isRead(entry.number);
     button.textContent = read ? 'Mark as unread' : 'Mark as read';
     button.setAttribute('aria-pressed', String(read));
     button.hidden = false;
@@ -95,7 +98,7 @@ export function setupReader(stream) {
   function setActive(entry) {
     if (entry === active) return;
     active = entry;
-    const title = 'Chapter ' + entry.number;
+    const title = entry.node.dataset.label || 'Chapter ' + entry.number;
     document.title = title + (entry.title === title ? '' : ': ' + entry.title) + ' · ' + novelTitle + ' · Central Archives';
     history.replaceState(history.state, '', chapterUrl(slug, entry.number));
     index.href = '../#chapter-' + entry.number;
@@ -103,10 +106,12 @@ export function setupReader(stream) {
   }
 
   function setRead(entry, read, notify) {
+    const chapter = canonical(entry.number);
     const result = changeBook(slug, book => {
-      book.finished = read ? [...new Set([...book.finished, entry.number])] : book.finished.filter(number => number !== entry.number);
+      const finished = book.finished.filter(number => canonical(number) !== chapter);
+      book.finished = read ? [...finished, chapter] : finished;
     });
-    if (!read) unmarked.add(entry.number);
+    if (!read) unmarked.add(chapter);
     if (notify) announce(entry.node, result ? (read ? 'Chapter marked as read.' : 'Chapter marked as unread.') : 'Browser storage is full or unavailable.');
     syncControls(entry);
   }
@@ -120,8 +125,8 @@ export function setupReader(stream) {
     const bottom = active.text.getBoundingClientRect().bottom;
     progress.style.transform = 'scaleX(' + ratio + ')';
 
-    if (readingMotion && bottom < innerHeight - 30 && ratio >= .98 && !unmarked.has(active.number) &&
-        !(state().books[slug]?.finished || []).includes(active.number)) setRead(active, true, false);
+    if (readingMotion && bottom < innerHeight - 30 && ratio >= .98 && !unmarked.has(canonical(active.number)) &&
+        !isRead(active.number)) setRead(active, true, false);
 
     readingMotion = false;
     clearTimeout(timer);
@@ -185,7 +190,7 @@ export function setupReader(stream) {
     if (!control) return;
     const entry = entries.find(item => item.node === control.closest('[data-reader-entry]'));
     if (control.matches('[data-mark-read]')) {
-      setRead(entry, !(state().books[slug]?.finished || []).includes(entry.number), true);
+      setRead(entry, !isRead(entry.number), true);
     } else if (control.matches('[data-offline]')) {
       control.disabled = true;
       const remove = downloads.has(entry.number);
@@ -205,8 +210,8 @@ export function setupReader(stream) {
       control.disabled = false;
       syncControls(entry);
     } else {
-      if (entry.text.getBoundingClientRect().bottom <= innerHeight && !unmarked.has(entry.number) &&
-          !(state().books[slug]?.finished || []).includes(entry.number)) setRead(entry, true, false);
+      if (entry.text.getBoundingClientRect().bottom <= innerHeight && !unmarked.has(canonical(entry.number)) &&
+          !isRead(entry.number)) setRead(entry, true, false);
       const opened = entries[entries.indexOf(entry) + 1];
       if (continuous && opened && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
         event.preventDefault();
