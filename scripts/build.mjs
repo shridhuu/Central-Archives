@@ -22,7 +22,11 @@ for (const novel of library.novels) {
   slugs.add(novel.slug);
   await readFile(join(root, 'site', 'covers', novel.cover));
   const folder = join(content, novel.slug);
-  const files = (await readdir(folder)).filter(name => /^\d+\.txt$/i.test(name));
+  const names = await readdir(folder);
+  const files = names.filter(name => /^\d+\.txt$/i.test(name));
+  const chapterTitles = names.includes('chapter-titles.json')
+    ? JSON.parse(await readFile(join(folder, 'chapter-titles.json'), 'utf8'))
+    : null;
   const numbers = new Set();
   const chapters = [];
   for (const name of files) {
@@ -34,8 +38,18 @@ for (const novel of library.novels) {
     chapters.push(parseChapter(await readFile(join(folder, name)), number, `${novel.slug}/${name}`));
   }
   if (!chapters.length) throw new Error(`No numbered chapter files in ${folder}`);
+  if (chapterTitles) {
+    const byNumber = new Map(chapters.map(chapter => [String(chapter.number), chapter]));
+    for (const [number, title] of Object.entries(chapterTitles.titles)) {
+      const chapter = byNumber.get(number);
+      if (!chapter || typeof title !== 'string' || !title.trim() || /[\r\n]/.test(title)) {
+        throw new Error(`Invalid title override for ${novel.slug} chapter ${number}`);
+      }
+      chapter.title = title.trim();
+    }
+  }
   chapters.sort((left, right) => left.number - right.number);
-  novels.push({ ...novel, chapters, volumes: volumeStarts(chapters), related: [] });
+  novels.push({ ...novel, chapters, titleSource: chapterTitles?.source, volumes: volumeStarts(chapters), related: [] });
 }
 
 const featured = novels.find(novel => novel.slug === library.featured);

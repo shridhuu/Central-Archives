@@ -220,6 +220,7 @@ export function novelPage(novel) {
         <button class="button button-subtle" type="button" data-page-step="1">Next ${icon('right')}</button>
       </div>
       <div class="sr-only" aria-live="polite" data-index-announcement></div>
+      ${novel.titleSource ? `<p class="small-note chapter-title-credit">Chapter titles adapted from <a href="${escape(novel.titleSource.url)}">${escape(novel.titleSource.name)}</a> (<a href="${escape(novel.titleSource.licenseUrl)}">${escape(novel.titleSource.license)}</a>).</p>` : ''}
     </section>
   </main>`;
   return layout({ root, title: novel.title, description: novel.description, view: 'novel-view', main });
