@@ -109,7 +109,6 @@ export function libraryPage(novels, featured) {
   const main = `<main id="main" class="wrap">
     <div class="library-intro">
       <h1>The library</h1>
-      <p>An online collection of fantasy and science fiction.</p>
     </div>
     <section class="feature" aria-labelledby="featured-title">
       <div class="feature-copy">
@@ -152,7 +151,7 @@ export function libraryPage(novels, featured) {
       <p class="empty-state" data-library-empty role="status" hidden>No novels match your search.</p>
     </section>
   </main>`;
-  return layout({ root, title: 'The library', description: `Read fantasy and science fiction on ${siteName}.`, view: 'library-view', main });
+  return layout({ root, title: 'The library', description: `Browse novels and pick up where you left off on ${siteName}.`, view: 'library-view', main });
 }
 
 export function novelPage(novel) {
