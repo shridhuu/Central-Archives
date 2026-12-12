@@ -1,6 +1,7 @@
 import { chapterUrl, changeBook, savePosition, state } from './state.js';
 import { setupAnnotations } from './annotations.js';
 import { setupSpeech } from './speech.js';
+import { setupBilingual } from './bilingual.js';
 import { offlineChapters, offlineSupported, removeOffline, saveOffline } from './offline.js';
 
 export function setupReader(stream) {
@@ -15,6 +16,7 @@ export function setupReader(stream) {
   const entries = [];
   const downloads = new Set();
   const speech = setupSpeech(stream, slug, loadNext);
+  const showLanguage = setupBilingual(stream);
   const openListening = speech.supported && location.hash === '#listen';
   const annotations = setupAnnotations(stream, slug, announce);
   let active;
@@ -64,6 +66,7 @@ export function setupReader(stream) {
 
   active = add(stream.querySelector('[data-reader-entry]'));
   const initial = active;
+  const initialLanguage = showLanguage?.(initial.node);
   const saved = state().spots[slug];
 
   function refreshControls() {
@@ -169,6 +172,7 @@ export function setupReader(stream) {
       heading.replaceWith(subheading);
       stream.append(next);
       add(next);
+      showLanguage?.(next);
     } catch {
       if (continuous) {
         failed = true;
@@ -257,7 +261,7 @@ export function setupReader(stream) {
   });
 
   refreshControls();
-  document.fonts.ready.then(() => requestAnimationFrame(() => {
+  Promise.all([document.fonts.ready, initialLanguage]).then(() => requestAnimationFrame(() => {
     if (location.hash === '#resume') {
       if (saved?.chapter === initial.number) scrollTo(0, saved.position * dimensions(initial).end);
       history.replaceState(history.state, '', location.pathname + location.search);

@@ -1,11 +1,11 @@
 const root = new URL(self.registration.scope);
 const prefix = 'central-archives-shell-' + root.pathname;
-const version = prefix + '-v3';
+const version = prefix + '-v4';
 const downloads = 'central-archives-downloads-' + root.pathname;
 const shell = [
   './', 'my-shelf/', 'catalog.json', 'assets/main.css', 'assets/literata.woff2', 'assets/mark.svg',
   'assets/site.js', 'assets/state.js', 'assets/library.js', 'assets/search.js', 'assets/reader.js',
-  'assets/annotations.js', 'assets/speech.js', 'assets/offline.js',
+  'assets/annotations.js', 'assets/speech.js', 'assets/offline.js', 'assets/bilingual.js',
 ];
 const addresses = new Set(shell.map(path => new URL(path, root).href));
 

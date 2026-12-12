@@ -314,6 +314,17 @@
         { "start": 821, "label": "Book 6 · Fierce the West Wind" },
         { "start": 1043, "label": "Book 7 · Dare to Order the Sun and Moon to Shine Over New Skies" }
       ]
+    },
+    {
+      "slug": "a-record-of-a-mortals-journey-to-immortality",
+      "title": "A Record of a Mortal’s Journey to Immortality",
+      "aliases": ["RMJI", "Fan Ren Xiu Xian Zhuan", "凡人修仙传", "凡人修仙傳"],
+      "author": "Wang Yu",
+      "genre": "Cultivation fantasy",
+      "description": "Han Li leaves his village for a martial sect, where a physician introduces him to cultivation. With little talent and a mysterious bottle, he learns to advance carefully in a world where cultivators can be more dangerous than monsters.",
+      "editionNote": "Chapters 1–2,451 include English, Chinese, and optional pinyin. The four bonus chapters are in English.",
+      "cover": "a-record-of-a-mortals-journey-to-immortality.webp",
+      "source": "https://www.wuxiaworld.com/novel/rmji"
     }
   ]
 }

@@ -26,6 +26,7 @@ function preferences(p = {}) {
     width: ['narrow', 'standard', 'wide'].includes(p.width) ? p.width : defaults.width,
     focus: p.focus === true,
     continuous: p.continuous === true,
+    chapterLanguage: ['bilingual', 'pinyin'].includes(p.chapterLanguage) ? p.chapterLanguage : 'english',
     rate: finite(p.rate, .75, 1.75) ? p.rate : defaults.rate,
   };
 }

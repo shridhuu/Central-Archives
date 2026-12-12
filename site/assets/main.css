@@ -218,6 +218,13 @@ main { flex: 1; }
 .chapter-text { font: 400 var(--reading-size)/1.82 var(--serif); overflow-wrap: anywhere; }
 .chapter-text p { white-space: pre-line; }
 .chapter-text p + p { margin-top: 1em; }
+.chapter-translation { color: var(--soft); }
+.chapter-text .chapter-translation { margin-top: 1.15em; line-height: 1.9; }
+.chapter-text .chapter-translation + p { margin-top: .45em; }
+.translated-heading { margin-top: .75rem; }
+[data-chapter-language="english"] .chapter-translation { display: none; }
+[data-chapter-language="bilingual"] .chapter-translation rt { display: none; }
+[data-language-status]:empty { display: none; }
 .chapter-navigation { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: min(100%, 43rem); margin: 3.25rem auto 1rem; }
 .chapter-links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin-bottom: 3rem; padding-top: .35rem; border-top: 1px solid var(--rule); }
 .chapter-turn { display: flex; align-items: center; gap: .6rem; min-width: 0; padding: .8rem; background: var(--wash); overflow-wrap: anywhere; }

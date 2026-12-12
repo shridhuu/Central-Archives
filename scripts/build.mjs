@@ -25,6 +25,8 @@ for (const novel of library.novels) {
   const folder = join(content, novel.slug);
   const names = await readdir(folder);
   const files = names.filter(name => /^\d+\.txt$/i.test(name));
+  const translations = names.includes('bilingual')
+    ? new Set(await readdir(join(folder, 'bilingual'))) : new Set();
   const chapterTitles = names.includes('chapter-titles.json')
     ? JSON.parse(await readFile(join(folder, 'chapter-titles.json'), 'utf8'))
     : null;
@@ -36,8 +38,18 @@ for (const novel of library.novels) {
       throw new Error(`Invalid or duplicate chapter number in ${novel.slug}/${name}`);
     }
     numbers.add(number);
-    chapters.push(parseChapter(await readFile(join(folder, name)), number, `${novel.slug}/${name}`));
+    const chapter = parseChapter(await readFile(join(folder, name)), number, `${novel.slug}/${name}`);
+    const translated = name.replace(/\.txt$/i, '.json');
+    if (translations.delete(translated)) {
+      const { heading, passages } = JSON.parse(await readFile(join(folder, 'bilingual', translated), 'utf8'));
+      chapter.translation = {
+        heading,
+        passages: passages.map(([before, text, pinyin]) => [Math.max(0, before - chapter.credits.length), text, pinyin]),
+      };
+    }
+    chapters.push(chapter);
   }
+  if (translations.size) throw new Error(`Unmatched chapter translations in ${folder}`);
   if (!chapters.length) throw new Error(`No numbered chapter files in ${folder}`);
   const byNumber = new Map(chapters.map(chapter => [chapter.number, chapter]));
   if (chapterTitles) {
@@ -117,14 +129,19 @@ for (const novel of novels) {
     // Fetch small batches only when a reader searches this novel.
     const file = `${shards.length}.json.gz`;
     shards.push({ file, chapters: chapters.map(ch => ch.number) });
-    const records = chapters.map(({ number, title, paragraphs, label }) => [number, title, paragraphs.join('\n\n'), label]);
+    const records = chapters.map(({ number, title, paragraphs, label, translation }) => {
+      const chinese = translation ? [translation.heading[0], ...translation.passages.map(([, text]) => text)] : [];
+      return [number, title, paragraphs.concat(chinese).join('\n\n'), label];
+    });
     await writeFile(join(searchFolder, file), gzipSync(JSON.stringify(records)));
   }
   await writeFile(join(searchFolder, 'index.json'), JSON.stringify(shards));
   for (const [index, chapter] of [...novel.chapters.entries(), ...novel.alternatePages]) {
     const chapterFolder = join(folder, `chapter-${chapter.number}`);
     await mkdir(chapterFolder, { recursive: true });
-    await writeFile(join(chapterFolder, 'index.html'), chapterPage(novel, chapter, index));
+    const translation = chapter.translation
+      ? gzipSync(JSON.stringify(chapter.translation), { level: 9 }).toString('base64') : '';
+    await writeFile(join(chapterFolder, 'index.html'), chapterPage(novel, chapter, index, translation));
   }
   console.log(`${novel.title}: ${novel.chapters.length.toLocaleString('en-US')} chapters`);
 }

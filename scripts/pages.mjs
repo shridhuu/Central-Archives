@@ -228,7 +228,7 @@ export function novelPage(novel) {
   return layout({ root, title: novel.title, description: novel.description, view: 'novel-view', main });
 }
 
-export function chapterPage(novel, chapter, index) {
+export function chapterPage(novel, chapter, index, translation = '') {
   const root = '../../../';
   const previous = novel.chapters[index - 1];
   const next = novel.chapters[index + 1];
@@ -255,11 +255,17 @@ export function chapterPage(novel, chapter, index) {
         ${action('bookmark', 'Bookmark')}
         ${action('read-aloud', 'Read aloud')}
         <button type="button" class="button button-subtle" data-offline hidden>Save offline</button>
+        ${translation ? `<label class="field" data-language-control>Reading language<select data-reading-language>
+          <option value="english">English</option>
+          <option value="bilingual">English + 中文</option>
+          <option value="pinyin">English + 中文 + Pinyin</option>
+        </select></label><span class="small-note" data-language-status role="status"></span>` : ''}
         <span class="small-note" data-reader-status role="status"></span>
       </div>
       <div class="chapter-text" data-chapter-text>
         ${chapter.paragraphs.map((paragraph, i) => `<p data-paragraph="${i}">${escape(paragraph)}</p>`).join('\n')}
       </div>
+      ${translation ? `<script type="application/octet-stream" data-chapter-translation>${translation}</script>` : ''}
       <div class="reader-end">
         <button type="button" class="button button-subtle" data-mark-read hidden>Mark as read</button>
         <a class="source-link" href="${escape(issue.href)}">Report a chapter issue ${icon('diagonal')}</a>
