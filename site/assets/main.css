@@ -212,7 +212,8 @@ main { flex: 1; }
 .chapter-text { font: 400 var(--reading-size)/1.82 var(--serif); overflow-wrap: anywhere; }
 .chapter-text p { white-space: pre-line; }
 .chapter-text p + p { margin-top: 1em; }
-.chapter-navigation { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: min(100%, 43rem); margin: 3.25rem auto 4.5rem; }
+.chapter-navigation { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: min(100%, 43rem); margin: 3.25rem auto 1rem; }
+.chapter-links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin-bottom: 3rem; padding-top: .35rem; border-top: 1px solid var(--rule); }
 .chapter-turn { display: flex; align-items: center; gap: .6rem; min-width: 0; padding: .8rem; background: var(--wash); overflow-wrap: anywhere; }
 .chapter-turn:hover { color: var(--accent); }
 .chapter-turn.next { flex-direction: row-reverse; text-align: right; }
@@ -376,7 +377,7 @@ main { flex: 1; }
 [data-width="wide"] .reader-view { --reading-measure: 54rem; }
 [data-spacing="compact"] .reader-view { --reading-leading: 1.55; }
 [data-spacing="relaxed"] .reader-view { --reading-leading: 2.06; }
-.reader-view :is(.reading-page, .chapter-navigation, .stream-status) { width: min(100%, var(--reading-measure)); margin-inline: auto; }
+.reader-view :is(.reading-page, .chapter-navigation, .chapter-links, .stream-status) { width: min(100%, var(--reading-measure)); margin-inline: auto; }
 .reader-view .chapter-text { line-height: var(--reading-leading); }
 .chapter-heading :is(h1, h2) {
   font-size: clamp(2.65rem, 6.2vw, 5.15rem); letter-spacing: -.063em; line-height: 1.03; overflow-wrap: anywhere;
@@ -414,7 +415,7 @@ main { flex: 1; }
   .personal-book { grid-template-columns: 3.1rem minmax(0, 1fr); gap: .45rem .75rem; }
   .personal-book .shelf-actions { display: flex; grid-column: 2; }
   .release-list li { grid-template-columns: 1fr; padding-block: .75rem; }
-  .footer-links { justify-content: end; }
+  .footer-inner { flex-wrap: wrap; padding-block: .8rem; }
   .reader-view { --reading-leading: 1.72; }
   .text-search-form .button { min-height: 2.75rem; }
 }
@@ -423,8 +424,7 @@ main { flex: 1; }
   .header-link { font-size: .82rem; }
   .continue-list { grid-template-columns: minmax(0, 1fr); }
   .continue-list li + li { border-top: 1px solid var(--rule); }
-  .footer-inner { align-items: start; padding-block: .9rem; }
-  .footer-inner .brand { margin-top: .65rem; }
-  .footer-links { display: grid; gap: 0; }
+  .footer-inner { gap: .35rem 1rem; }
+  .footer-inner .brand { min-height: 2.3rem; }
   .footer-links .text-link { min-height: 2.3rem; }
 }

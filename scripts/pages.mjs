@@ -19,6 +19,8 @@ const icons = {
   close: '<path d="m6 6 12 12M6 18 18 6"/>',
 };
 const icon = name => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+const communityLinks = `<a class="text-link" href="https://discord.gg/FsVrXBJwmQ">Join Discord ${icon('diagonal')}</a>
+      <a class="text-link" href="https://shridhuu.github.io/Donations/index.html">Donate ${icon('diagonal')}</a>`;
 const brand = root => `<a class="brand" href="${root}">${icon('mark')}<span>${siteName}</span></a>`;
 const back = (href, label) => `<a class="back-link" href="${href}">${icon('left')} ${label}</a>`;
 const cover = (root, novel, lazy = false) =>
@@ -40,10 +42,14 @@ function header(root, reader) {
   </div>${reader ? '<div class="reading-progress" aria-hidden="true"><span data-progress-bar></span></div>' : ''}</header>`;
 }
 
-function footer(root) {
+function footer(root, reader) {
   return `<footer class="site-footer"><div class="wrap footer-inner">
     ${brand(root)}
-    <nav class="footer-links" aria-label="Archive"><a class="text-link" href="${root}updates/">New additions</a><a class="text-link" href="#top">Back to top ${icon('up')}</a></nav>
+    <nav class="footer-links" aria-label="Archive">
+      <a class="text-link" href="${root}updates/">New additions</a>
+      ${reader ? '' : communityLinks}
+      <a class="text-link" href="#top">Back to top ${icon('up')}</a>
+    </nav>
   </div></footer>`;
 }
 
@@ -88,7 +94,7 @@ function layout({ root, title, description, view, main, reader }) {
   <a class="skip-link" href="#main">Skip to content</a>
   ${header(root, reader)}
   ${main}
-  ${footer(root)}
+  ${footer(root, reader)}
   ${settings(reader)}
 </body>
 </html>`;
@@ -259,6 +265,7 @@ export function chapterPage(novel, chapter, index) {
       ${adjacent(previous, 'Previous chapter', 'prev')}
       ${adjacent(next, 'Next chapter', 'next')}
     </nav>
+    <nav class="chapter-links" aria-label="Community and support">${communityLinks}</nav>
     </section>
     </div>
     <p class="stream-status small-note" data-reader-tail role="status"></p>
