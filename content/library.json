@@ -173,6 +173,36 @@
         { "start": 1187, "label": "Volume 13 · Grain in Ear" },
         { "start": 1260, "label": "Volume 14 · Start of Spring" }
       ]
+    },
+    {
+      "slug": "a-will-eternal",
+      "title": "A Will Eternal",
+      "aliases": ["Yi Nian Yong Heng", "An Eternal Thought", "A Thought Through Eternity", "一念永恒"],
+      "author": "Er Gen",
+      "genre": "Cultivation fantasy",
+      "description": "Bai Xiaochun joins the Spirit Stream Sect to learn how to live forever. His experiments in alchemy and determination to stay out of danger have a habit of getting him into it.",
+      "editionNote": "Includes chapters 1–1,314 and the epilogue.",
+      "cover": "a-will-eternal.webp",
+      "source": "https://www.wuxiaworld.com/novel/a-will-eternal",
+      "volumes": [
+        { "start": 1, "label": "Book 1 · I’m Bai Xiaochun" },
+        { "start": 184, "label": "Book 2 · The Legend of Nightcrypt!" },
+        { "start": 327, "label": "Book 3 · Rise of the River-Defying Sect!" },
+        { "start": 379, "label": "Book 4 · A Different Kind of Hostage!" },
+        { "start": 564, "label": "Book 5 · The Peak of Life!" },
+        { "start": 855, "label": "Book 6 · The Strongest Deva" },
+        { "start": 1029, "label": "Book 7 · The Eternal Immortal Domains" }
+      ]
+    },
+    {
+      "slug": "joy-of-life",
+      "title": "Joy of Life",
+      "aliases": ["Qing Yu Nian", "庆余年", "慶餘年"],
+      "author": "Mao Ni",
+      "genre": "Historical fantasy",
+      "description": "Reborn as Fan Xian in the kingdom of Qing, a young man with memories of another life enters the capital and finds himself caught between his family’s secrets and the rivalries of the imperial court.",
+      "cover": "joy-of-life.webp",
+      "source": "https://www.webnovel.com/book/joy-of-life_7961226605002505"
     }
   ]
 }
