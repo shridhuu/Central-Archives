@@ -179,6 +179,10 @@ main { flex: 1; }
 .novel-cover img { width: auto; max-height: 20.5rem; }
 .novel-copy h1 { max-width: 17ch; font-size: clamp(2.35rem, 5.6vw, 5.35rem); letter-spacing: -.047em; line-height: 1.04; text-wrap: balance; }
 .novel-author { margin-top: .8rem; color: var(--soft); font: 400 1.25rem/1.4 var(--serif); }
+.novel-aliases { margin: .65rem 0 0; max-width: 43rem; color: var(--soft); font-size: .875rem; overflow-wrap: anywhere; }
+.novel-aliases dt, .novel-aliases dd { display: inline; }
+.novel-aliases dt { margin-right: .4em; color: var(--ink); font-weight: 650; }
+.novel-aliases dd { margin: 0; }
 .novel-description { max-width: 43rem; margin-top: 1rem; line-height: 1.7; }
 .source-link { display: inline-flex; align-items: center; gap: .28rem; margin-top: .85rem; color: var(--soft); font-size: .8rem; }
 .chapter-index { padding-bottom: clamp(3rem, 7vw, 6rem); }

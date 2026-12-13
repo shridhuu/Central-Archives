@@ -4,6 +4,7 @@
     {
       "slug": "dao-of-the-bizarre-immortal",
       "title": "Dao of the Bizarre Immortal",
+      "aliases": ["Dao Gui Yi Xian", "道诡异仙"],
       "author": "Foxtail Quill",
       "genre": "Dark fantasy",
       "description": "In the hospital, Li Huowang is told that the rituals, monsters, and cultivators he sees are hallucinations. In the other world, he fears the hospital is the delusion. Either way, the people he cares about can get hurt.",
@@ -14,6 +15,7 @@
     {
       "slug": "swallowed-star",
       "title": "Swallowed Star",
+      "aliases": ["The Legend of Spacewalker", "Tun Shi Xing Kong", "吞噬星空"],
       "sequel": "swallowed-star-land-of-origin",
       "author": "I Eat Tomatoes",
       "genre": "Science fiction",
@@ -25,6 +27,7 @@
     {
       "slug": "desolate-era",
       "title": "Desolate Era",
+      "aliases": ["The Desolate Era", "Mang Huang Ji", "莽荒纪"],
       "author": "I Eat Tomatoes",
       "genre": "Cultivation fantasy",
       "description": "Ji Ning dies young and is reborn into the Ji clan of Swallow Mountain. With a second lifetime to work with, he takes up the sword to protect his family and find a way to live beyond a mortal lifespan.",
@@ -35,6 +38,7 @@
     {
       "slug": "swallowed-star-land-of-origin",
       "title": "Swallowed Star 2: Land of Origin",
+      "aliases": ["Swallowed Star 2: Origin Continent", "吞噬星空2起源大陆"],
       "author": "I Eat Tomatoes",
       "genre": "Science fiction",
       "description": "Luo Feng crosses into the Land of Origin with Morosa at his side. The reputation he earned in his own universe carries little weight among the powers fighting over this one.",
@@ -45,6 +49,7 @@
     {
       "slug": "the-kings-avatar",
       "title": "The King’s Avatar",
+      "aliases": ["Quan Zhi Gao Shou", "全职高手"],
       "author": "Butterfly Blue",
       "genre": "Esports",
       "description": "A professional team forces veteran Glory player Ye Xiu to retire. He takes the night shift at an internet café and logs into a new server with a fresh account and a weapon he knows better than anyone.",
@@ -55,6 +60,7 @@
     {
       "slug": "perfect-world",
       "title": "Perfect World",
+      "aliases": ["Wan Mei Shi Jie", "完美世界"],
       "author": "Chen Dong",
       "genre": "Cultivation fantasy",
       "editionNote": "This edition skips chapters 1,189 and 1,486.",
@@ -66,6 +72,7 @@
     {
       "slug": "pursuit-of-the-truth",
       "title": "Pursuit of the Truth",
+      "aliases": ["Beseech the Devil", "Qiu Mo", "求魔"],
       "author": "Er Gen",
       "genre": "Dark fantasy",
       "editionNote": "This edition has gaps in numbering. Repeated and empty source entries have been omitted.",
@@ -77,6 +84,7 @@
     {
       "slug": "coiling-dragon",
       "title": "Coiling Dragon",
+      "aliases": ["Pan Long", "盘龙"],
       "author": "I Eat Tomatoes",
       "genre": "Epic fantasy",
       "description": "Linley Baruch wants to restore the name of a once-renowned clan. A ring he finds at home opens his way into earth magic, and his family’s Dragonblood heritage gives him a second path to power.",
@@ -87,6 +95,7 @@
     {
       "slug": "i-shall-seal-the-heavens",
       "title": "I Shall Seal the Heavens",
+      "aliases": ["Wo Yu Feng Tian", "我欲封天"],
       "author": "Er Gen",
       "genre": "Cultivation fantasy",
       "description": "Meng Hao goes from failed scholar to unwilling disciple of the Reliance Sect. With a copper mirror and a good head for bargains, he starts finding ways to get by among cultivators who would happily take both from him.",
@@ -97,6 +106,7 @@
     {
       "slug": "the-legendary-moonlight-sculptor",
       "title": "The Legendary Moonlight Sculptor",
+      "aliases": ["Moonlight Sculptor", "달빛조각사"],
       "author": "Nam Hee-sung",
       "genre": "Game fantasy",
       "description": "Lee Hyun logs into Royal Road looking for a way to support his family. His character, Weed, winds up as a sculptor and learns to make a living from the craft in a game built around fighting.",
@@ -107,6 +117,7 @@
     {
       "slug": "tales-of-herding-gods",
       "title": "Tales of Herding Gods",
+      "aliases": ["Mu Shen Ji", "牧神记"],
       "author": "Zhai Zhu",
       "genre": "Cultivation fantasy",
       "editionNote": "This edition skips chapter 1,248 and chapters 1,303–1,305.",
@@ -282,7 +293,8 @@
     {
       "slug": "immortal",
       "title": "Immortal",
-      "aliases": ["Immortality", "Chang Sheng Bu Si", "Watching Chess", "长生不死"],
+      "aliases": ["Immortality", "Chang Sheng Bu Si", "长生不死"],
+      "authorAliases": ["Watching Chess"],
       "author": "Guan Qi",
       "genre": "Cultivation fantasy",
       "description": "At eighty, Zhong Shan has earned wealth and raised a family. He still wants more years than a mortal life can give him, and his pursuit of longevity grows into a plan to found a dynasty.",
@@ -311,7 +323,8 @@
     {
       "slug": "womanizing-mage",
       "title": "Womanizing Mage",
-      "aliases": ["Yishi Zhi Fengliu Da Fashi", "天堂不寂寞", "异世之风流大法师", "異世之風流大法師"],
+      "aliases": ["Yishi Zhi Fengliu Da Fashi", "异世之风流大法师", "異世之風流大法師"],
+      "authorAliases": ["天堂不寂寞"],
       "author": "Tian Tang Bu Ji Mo",
       "genre": "Fantasy",
       "description": "Long Yi dies pursuing revenge and wakes in the body of a nobleman on the Blue Moon Continent. He inherits the man’s enemies and reputation, then has to learn the rules of a world run by magic and rival empires.",
@@ -735,7 +748,6 @@
       "coverAlt": "A figure in profile looks left as pale petals scatter across his face and hair.",
       "cover": "world-of-cultivation.webp",
       "aliases": [
-        "World of Cultivation (修真世界)",
         "修真世界"
       ],
       "editionNote": "The supplied EPUB skips chapters 212, 246, 268, 286, 304, 342, 468, 498, 706, 793, 799, 801, and 848.",

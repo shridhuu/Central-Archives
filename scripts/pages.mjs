@@ -7,21 +7,23 @@ const route = novel => `novels/${novel.slug}/`;
 const chapterRoute = chapter => `chapter-${chapter.number}/`;
 const chapterTitle = chapter => chapter.label || `Chapter ${chapter.number}`;
 const siteName = 'Central Archives';
+const libraryTitle = `${siteName} | Read Web Novels Online`;
+const synopsisSentences = new Intl.Segmenter('en', { granularity: 'sentence' });
 export const siteUrl = 'https://shridhuu.github.io/Central-Archives/';
 const libraryImage = {
   path: 'assets/library-preview.jpg',
   alt: 'Central Archives wordmark beside the covers of Renegade Immortal, Swallowed Star, and The King’s Avatar.',
 };
 
-function pageMetadata({ title, description, path, image, type = 'website' }) {
+function pageMetadata({ title, description, socialDescription = description, path, image, type = 'website' }) {
   const url = new URL(path, siteUrl).href;
   return `<meta name="description" content="${escape(description)}">
   <link rel="canonical" href="${url}">
-  ${title === siteName ? '' : `<meta property="og:site_name" content="${siteName}">`}
+  ${path ? `<meta property="og:site_name" content="${siteName}">` : ''}
   <meta property="og:type" content="${type}">
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${escape(title)}">
-  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:description" content="${escape(socialDescription)}">
   <meta property="og:image" content="${new URL(image.path, siteUrl).href}">
   ${image === libraryImage ? '<meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">' : ''}
   <meta property="og:image:alt" content="${escape(image.alt)}">
@@ -30,6 +32,7 @@ function pageMetadata({ title, description, path, image, type = 'website' }) {
 }
 
 const coverImage = novel => ({ path: `covers/${novel.cover}`, alt: novel.coverAlt });
+const chapterDescription = (novel, chapter) => `Read ${chapterTitle(chapter)} of ${novel.title} by ${novel.author}.`;
 
 const icons = {
   mark: '<path d="M12 6.4c-3-2.7-6.2-3.1-9-2v13c3-1 6-.6 9 2 3-2.6 6-3 9-2v-13c-2.8-1.1-6-.7-9 2Zm0 0v13"/><path d="M6 8.2c1-.1 2 .1 3 .7m-3 3.2c1-.1 2 .1 3 .7m6-3.9c1-.6 2-.8 3-.7m-3 4.6c1-.6 2-.8 3-.7"/>',
@@ -102,14 +105,14 @@ function settings(reader) {
   </dialog>`;
 }
 
-function layout({ root, title, description, path = '', image = libraryImage, type, view, main, reader }) {
+function layout({ root, title, description, socialDescription, path = '', image = libraryImage, type, view, main, reader }) {
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  ${pageMetadata({ title, description, path, image, type })}
-  <title>${title === siteName ? siteName : `${escape(title)} · ${siteName}`}</title>
+  ${pageMetadata({ title, description, socialDescription, path, image, type })}
+  <title>${escape(title)}${path ? ` · ${siteName}` : ''}</title>
   <link rel="icon" href="${root}assets/mark.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Central Archives additions" href="${root}feed.xml">
   <script>try{const pref=JSON.parse(localStorage.getItem('central-archives-reading-v1'))?.settings||JSON.parse(localStorage.getItem('inkbound-settings'));if(['paper','sepia','night'].includes(pref?.theme))document.documentElement.dataset.theme=pref.theme;if(Number.isInteger(pref?.size)&&pref.size>=16&&pref.size<=28)document.documentElement.style.setProperty('--reading-size',pref.size+'px')}catch{}</script>
@@ -170,7 +173,7 @@ export function libraryPage(novels, featured) {
         ${filter('status', 'Reading status', [['','All statuses'], ...shelfOptions.slice(1)])}
       </div>
       <div class="shelf-grid" data-library-grid>
-        ${novels.map(novel => `<article class="shelf-book" data-book="${novel.slug}" data-title="${escape(novel.title)}" data-author="${escape(novel.author)}" data-genre="${escape(novel.genre)}" data-count="${novel.chapters.length}" data-added="${novel.added || 0}" data-library-book="${escape([novel.title, novel.author, novel.genre, ...(novel.aliases || [])].join(' '))}">
+        ${novels.map(novel => `<article class="shelf-book" data-book="${novel.slug}" data-title="${escape(novel.title)}" data-author="${escape(novel.author)}" data-genre="${escape(novel.genre)}" data-count="${novel.chapters.length}" data-added="${novel.added || 0}" data-library-book="${escape([novel.title, novel.author, novel.genre, ...(novel.aliases ?? []), ...(novel.authorAliases ?? [])].join(' '))}">
           <a class="shelf-cover" href="${route(novel)}" aria-label="View ${escape(novel.title)}">${cover(root, novel, true)}</a>
           <div class="shelf-copy">
             <h3><a href="${route(novel)}">${escape(novel.title)}</a></h3>
@@ -183,12 +186,13 @@ export function libraryPage(novels, featured) {
       <p class="empty-state" data-library-empty role="status" hidden>No novels match your search.</p>
     </section>
   </main>`;
-  const description = `Read ${number(novels.length)} novels online, including Renegade Immortal, Swallowed Star, and The King’s Avatar. Save your place, bookmark passages, and listen chapter by chapter.`;
-  return layout({ root, title: siteName, description, view: 'library-view', main });
+  const description = 'Browse web novels by title, author, or genre and read them chapter by chapter.';
+  return layout({ root, title: libraryTitle, description, view: 'library-view', main });
 }
 
 export function novelPage(novel) {
   const root = '../../';
+  const [opening] = synopsisSentences.segment(novel.description);
   const main = `<main id="main" class="wrap novel-main" data-novel-index="${novel.slug}"${Object.keys(novel.chapterAliases).length ? ` data-chapter-aliases="${escape(JSON.stringify(novel.chapterAliases))}"` : ''}>
     ${back(root, 'Library')}
     <div class="novel-masthead">
@@ -197,6 +201,7 @@ export function novelPage(novel) {
         <h1>${escape(novel.title)}</h1>
         <p class="novel-author">${escape(novel.author)}</p>
         ${stats(novel)}
+        ${novel.aliases?.length ? `<dl class="novel-aliases"><dt>Also known as</dt><dd>${novel.aliases.map(escape).join(' · ')}</dd></dl>` : ''}
         <p class="novel-description">${escape(novel.description)}</p>
         <div class="actions">
           <a class="button" href="${chapterRoute(novel.chapters[0])}" data-resume="${novel.slug}">Start reading ${icon('right')}</a>
@@ -252,6 +257,7 @@ export function novelPage(novel) {
   </main>`;
   return layout({
     root, title: novel.title, description: novel.description, path: route(novel), image: coverImage(novel), type: 'book',
+    socialDescription: `${novel.author} · ${novel.genre}. ${opening.segment.trim()}`,
     view: 'novel-view', main,
   });
 }
@@ -327,7 +333,7 @@ export function chapterPage(novel, chapter, index, translation = '') {
   </main>`;
   return layout({
     root, title: `${caption}${heading !== caption ? `: ${heading}` : ''} · ${novel.title}`,
-    description: novel.description, path: route(novel) + chapterRoute(chapter), image: coverImage(novel),
+    description: chapterDescription(novel, chapter), path: route(novel) + chapterRoute(chapter), image: coverImage(novel),
     view: 'reader-view', main, reader: { novel, chapter },
   });
 }
@@ -341,7 +347,7 @@ export function chapterShell(novel, chapter, index, bundle) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(title)} · ${siteName}</title>
-${pageMetadata({ title, description: novel.description, path: route(novel) + chapterRoute(chapter), image: coverImage(novel) })}
+${pageMetadata({ title, description: chapterDescription(novel, chapter), path: route(novel) + chapterRoute(chapter), image: coverImage(novel) })}
 <link rel="stylesheet" href="../../../assets/main.css${assetQuery}">
 <link rel="icon" href="../../../assets/mark.svg">
 ${adjacent(previous, 'prev')}${adjacent(next, 'next')}
