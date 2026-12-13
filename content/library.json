@@ -827,6 +827,40 @@
         { "start": 1403, "label": "Bonus · In Modern Day" },
         { "start": 1431, "label": "Bonus · That Corner" }
       ]
+    },
+    {
+      "slug": "journey-to-become-a-true-god",
+      "title": "Journey to Become a True God",
+      "author": "DarkForces",
+      "genre": "Cultivation fantasy",
+      "description": "On his way home after a breakup, Ye Chen meets a cultivator who takes him on as a disciple. The techniques he learns draw him into fights with rival cultivators and eventually carry him beyond Earth.",
+      "coverAlt": "A swordswoman in flowing white robes holds a glowing blue blade beneath a bright moon, with pink blossoms at her feet.",
+      "cover": "journey-to-become-a-true-god.webp",
+      "source": "https://www.webnovel.com/book/15275006606812005",
+      "editionNote": "Chapters 3,550 and 3,551 contain identical text in the supplied EPUB.",
+      "volumes": [
+        { "start": 1, "label": "Volume 1" },
+        { "start": 128, "label": "Volume 2" },
+        { "start": 408, "label": "Volume 3" },
+        { "start": 940, "label": "Volume 4" },
+        { "start": 1273, "label": "Volume 5" },
+        { "start": 1753, "label": "Volume 6" },
+        { "start": 2227, "label": "Volume 7" },
+        { "start": 2392, "label": "Volume 8" },
+        { "start": 2512, "label": "Volume 9" },
+        { "start": 2710, "label": "Volume 10" },
+        { "start": 2869, "label": "Volume 11" },
+        { "start": 3062, "label": "Volume 12" },
+        { "start": 3512, "label": "Volume 13" },
+        { "start": 3683, "label": "Volume 14" },
+        { "start": 3973, "label": "Volume 15" },
+        { "start": 4203, "label": "Volume 16" },
+        { "start": 4381, "label": "Volume 17" },
+        { "start": 4467, "label": "Volume 18" },
+        { "start": 4530, "label": "Volume 19" },
+        { "start": 4562, "label": "Volume 20" },
+        { "start": 4605, "label": "Volume 21" }
+      ]
     }
   ]
 }
