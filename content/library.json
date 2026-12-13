@@ -266,7 +266,7 @@
       "genre": "Cultivation fantasy",
       "description": "Dongbo Xue Ying grows up responsible for his younger brother after their parents are taken away. He commits himself to the spear, hoping to become strong enough to bring them home.",
       "coverAlt": "A spear-wielding figure stands on a snowy ledge below pale blue peaks and falling snow.",
-      "editionNote": "This edition is missing chapters 934–937. The chapter list resumes at 938.",
+      "editionNote": "The source repeats four chapters. The list jumps from chapter 933 to 938, with the story continuing in order.",
       "cover": "lord-xue-ying.webp",
       "source": "https://www.webnovel.com/book/lord-xue-ying_8411219605000605"
     },
@@ -861,6 +861,283 @@
         { "start": 4562, "label": "Volume 20" },
         { "start": 4605, "label": "Volume 21" }
       ]
+    },
+    {
+      "slug": "apocalypse-i-have-one-more-keyword-than-others",
+      "title": "Apocalypse: I Have One More Keyword Than Others",
+      "author": "Cotton Jacket Guard",
+      "genre": "Game fantasy",
+      "description": "Civilization depends on warriors who compete for resources on the Alien Star battlefield. Du Ge enters with two keywords, and acting on them can give him powers his rivals can’t predict.",
+      "coverAlt": "A man’s face emerges from blue-green shadows, lit by a red glow.",
+      "source": "https://www.webnovel.com/book/28648289400677505",
+      "editionNote": "The chapter list follows the numbered parts in the supplied EPUB.",
+      "cover": "apocalypse-i-have-one-more-keyword-than-others.webp"
+    },
+    {
+      "slug": "cultivation-my-augmented-statuses-have-unlimited-duration",
+      "title": "Cultivation! My Augmented Statuses Have Unlimited Duration",
+      "author": "Turtle Shell and Hemp Rope",
+      "genre": "Cultivation fantasy",
+      "description": "A meal can keep Jiang Li fed forever, and a single talisman can make him faster for life. He starts collecting temporary cultivation effects that, in his hands, never wear off.",
+      "coverAlt": "A lone figure in a broad hat stands among misty rocks and windblown green leaves.",
+      "source": "https://www.webnovel.com/book/20256552506723605",
+      "cover": "cultivation-my-augmented-statuses-have-unlimited-duration.webp"
+    },
+    {
+      "slug": "demons-diary",
+      "title": "Demon’s Diary",
+      "author": "Wang Yu",
+      "genre": "Cultivation fantasy",
+      "description": "After escaping a prison island, teenage fugitive Liu Ming discovers how much more dangerous the world is to someone who knows nothing about cultivation. He takes a chance at joining a sect, where his past is best kept secret.",
+      "coverAlt": "A swordsman in a broad hat stands against a hillside lit by orange sunlight.",
+      "aliases": [
+        "Mo Tian Ji",
+        "魔天记"
+      ],
+      "editionNote": "The EPUB includes 1,071 reading entries. Some headings retain original chapter numbers that differ from the EPUB’s numbering.",
+      "cover": "demons-diary.webp"
+    },
+    {
+      "slug": "doomsday-pillars",
+      "title": "Doomsday Pillars",
+      "author": "Avan",
+      "genre": "Post-apocalyptic science fiction",
+      "description": "Alex has already lived through the plague, the arrival of the pillars, and humanity’s defeat. Sent back one month before the disaster, he has a chance to prepare his family and learn how to use the pillars before the world falls apart.",
+      "coverAlt": "A lone silhouette stands beneath a towering pillar in a burst of pink-white light.",
+      "source": "https://www.webnovel.com/book/12873203905758905",
+      "cover": "doomsday-pillars.webp"
+    },
+    {
+      "slug": "experimental-log-of-the-crazy-lich",
+      "title": "Experimental Log of the Crazy Lich",
+      "author": "Angry Squirrel",
+      "genre": "Comedy fantasy",
+      "description": "Roland, an undead judge, has a game-like system that rewards him for causing trouble. His attempts to bend its rules put him at the center of the very disasters he was hoping to avoid.",
+      "coverAlt": "An armored figure leans over a sword as dark smoke and red embers swirl behind it.",
+      "aliases": [
+        "The Experimental Log of the Crazy Lich",
+        "疯巫妖的实验日志"
+      ],
+      "source": "https://www.webnovel.com/book/7979375206002305",
+      "cover": "experimental-log-of-the-crazy-lich.webp"
+    },
+    {
+      "slug": "fey-evolution-merchant",
+      "title": "Fey Evolution Merchant",
+      "author": "Amber Button",
+      "genre": "Creature fantasy",
+      "description": "Lin Yuan runs a small shop in a world where plants and animals can evolve into feys. His ability to guide their evolution takes him from tending ordinary pets to raising creatures people never expected to see.",
+      "coverAlt": "A dark, horned creature with glowing red features looms above a trail of embers.",
+      "source": "https://www.webnovel.com/book/18132929806537305",
+      "cover": "fey-evolution-merchant.webp"
+    },
+    {
+      "slug": "i-might-be-a-fake-cultivator",
+      "title": "I Might Be a Fake Cultivator",
+      "author": "Bright Moonlight Frost on the Ground",
+      "genre": "Comedy fantasy",
+      "description": "An immortal rescues An Lin from his father’s creditors and gives him a place in a cultivation academy. Everyone there seems to know what they’re doing, while An Lin has to depend on a system with its own ideas about training.",
+      "coverAlt": "An elderly, bearded figure holds a staff beside a glowing book in a candlelit room.",
+      "aliases": [
+        "我修的可能是假仙"
+      ],
+      "source": "https://www.webnovel.com/book/12214255005093705",
+      "cover": "i-might-be-a-fake-cultivator.webp"
+    },
+    {
+      "slug": "i-secretly-develop-myself-in-the-demon-world",
+      "title": "I Secretly Develop Myself in the Demon World",
+      "author": "Monochrome Glasses",
+      "genre": "Game fantasy",
+      "description": "Su Nan keeps his unusual abilities to himself after joining a game called Demon World. When its monsters and powers begin appearing outside the game, hiding what he can do becomes a matter of survival.",
+      "coverAlt": "A traveler faces a city of pagodas beneath a vast creature wreathed in red clouds.",
+      "source": "https://www.webnovel.com/book/27556758500013705",
+      "editionNote": "The chapter list follows the EPUB’s reading order. Many source chapters are split across several pages.",
+      "cover": "i-secretly-develop-myself-in-the-demon-world.webp"
+    },
+    {
+      "slug": "immortal-in-the-magic-world",
+      "title": "Immortal in the Magic World",
+      "author": "Blue and White Ocean",
+      "genre": "Progression fantasy",
+      "description": "Eli has little aptitude for magic and all the time in the world to learn it. He studies at his own pace, outlives his enemies, and takes risks that only someone with an endless lifespan could afford.",
+      "coverAlt": "A dark, skeletal figure with red fissures stands amid orange haze and blue-gray shadows.",
+      "source": "https://www.webnovel.com/book/24267939206490605",
+      "cover": "immortal-in-the-magic-world.webp"
+    },
+    {
+      "slug": "infinite-evolution-system-made-me-too-op",
+      "title": "Infinite Evolution System Made Me Too OP!",
+      "author": "Astral_Pandemonium",
+      "genre": "Progression fantasy",
+      "description": "Azmodeus starts out sweeping the Yang Sect’s courtyard, with almost no talent for cultivation. An evolution system gives him a way to take on the abilities of the foes he defeats and make a place for himself in the sect.",
+      "coverAlt": "A red-haired figure in black armor faces left against a red and white background.",
+      "source": "https://www.webnovel.com/book/29713884308546905",
+      "editionNote": "The supplied EPUB ends at chapter 423.",
+      "cover": "infinite-evolution-system-made-me-too-op.webp"
+    },
+    {
+      "slug": "invincible-uncle-grandmaster",
+      "title": "Invincible Uncle-Grandmaster",
+      "author": "Nine Cuts",
+      "genre": "Comedy fantasy",
+      "description": "Qin Jue can handle almost any threat to the Xuanyi Mountain Sect, but he’d prefer to spend his days drinking on the cliff behind it. Then a mysterious girl turns up outside his home and gives him a reason to get involved.",
+      "coverAlt": "A cultivator in a wide hat stands against a bright blue opening in the clouds.",
+      "source": "https://www.webnovel.com/book/20178481505547105",
+      "cover": "invincible-uncle-grandmaster.webp"
+    },
+    {
+      "slug": "its-lonely-to-be-invincible",
+      "title": "It’s Lonely to Be Invincible",
+      "author": "Xin Feng",
+      "genre": "Comedy fantasy",
+      "description": "Lin Fan wakes up in the body of an ordinary sect disciple with one unusual advantage. No matter how badly a fight goes, he can come back and try again.",
+      "coverAlt": "A blue-robed figure holds a sword amid pale blue light and drifting petals.",
+      "aliases": [
+        "无敌真寂寞"
+      ],
+      "editionNote": "A few headings repeat chapter numbers in the EPUB. The chapter list follows their reading order.",
+      "cover": "its-lonely-to-be-invincible.webp"
+    },
+    {
+      "slug": "king-of-gods",
+      "title": "King of Gods",
+      "author": "Fast Food Restaurant",
+      "genre": "Cultivation fantasy",
+      "description": "Zhao Feng is struggling to prove himself in his clan’s martial school when a black object fuses with his left eye. The powers it gives him offer a way to catch up, along with a mystery about where they came from.",
+      "coverAlt": "A dark-haired youth reaches forward as pale green light spirals around him.",
+      "aliases": [
+        "King Eye"
+      ],
+      "source": "https://www.webnovel.com/book/9017100806001205",
+      "cover": "king-of-gods.webp"
+    },
+    {
+      "slug": "nightwatcher",
+      "title": "Nightwatcher",
+      "author": "Paperboy",
+      "genre": "Mystery fantasy",
+      "description": "A police academy graduate wakes up as a prisoner in the Dafeng dynasty with three days before exile. Xu Qi’an uses what he knows about solving crimes to get out of jail, then finds himself drawn into the capital’s investigations.",
+      "coverAlt": "An armored figure stands against a star field in front of a red-lit planet.",
+      "aliases": [
+        "Dafeng’s Night Squad",
+        "Guardians of the Dafeng",
+        "大奉打更人"
+      ],
+      "source": "https://www.novelupdates.com/series/nightwatcher/",
+      "editionNote": "The chapter list follows the EPUB’s reading order. Some source chapters are split into parts.",
+      "cover": "nightwatcher.webp"
+    },
+    {
+      "slug": "primordial-souls-rebirth",
+      "title": "Primordial Soul’s Rebirth",
+      "author": "Cosmic_Ceaser",
+      "genre": "Progression fantasy",
+      "description": "A man who has lived many lives wakes with only fragments of those memories. He follows a system that helps him recover what he knew, moving between worlds as he tries to find out who he used to be.",
+      "coverAlt": "A dark-haired fighter wields a sword against a field of jagged red and black shapes.",
+      "source": "https://www.webnovel.com/book/28918223700493205",
+      "editionNote": "The supplied EPUB ends at chapter 352.",
+      "cover": "primordial-souls-rebirth.webp"
+    },
+    {
+      "slug": "rebirth-of-the-nameless-immortal-god",
+      "title": "Rebirth of the Nameless Immortal God",
+      "author": "Awespec",
+      "genre": "Science fantasy",
+      "description": "Dyon Sacharro comes from the technological side of a divided Earth. After losing his parents, he crosses into the martial world, where the people who control cultivation know more about that division than they want him to find out.",
+      "coverAlt": "A white-haired man in shoulder armor stands inside a ring of orange flame.",
+      "source": "https://www.webnovel.com/book/22478302906798505",
+      "cover": "rebirth-of-the-nameless-immortal-god.webp"
+    },
+    {
+      "slug": "returning-to-the-mysterious-era",
+      "title": "Returning to the Mysterious Era",
+      "author": "Gray Tombstone",
+      "genre": "Martial arts fantasy",
+      "description": "Antiques let Casio return to moments in the history of martial arts. An ivory pendant takes him to the Wind Elephant school decades earlier, where the past is close enough to fight for.",
+      "coverAlt": "An armored swordsman crouches among dark green ruins with his blade held low.",
+      "aliases": [
+        "I Can Return to the Age of Mysterious",
+        "我能回到神秘时代"
+      ],
+      "source": "https://www.webnovel.com/book/23523223806341705",
+      "editionNote": "The chapter list follows the numbered parts in the supplied EPUB.",
+      "cover": "returning-to-the-mysterious-era.webp",
+      "volumes": [
+        {
+          "start": 1,
+          "label": "Volume 1"
+        },
+        {
+          "start": 91,
+          "label": "Volume 2"
+        }
+      ]
+    },
+    {
+      "slug": "the-era-of-gods",
+      "title": "The Era of Gods",
+      "author": "Become a Taoist Overnight",
+      "genre": "Science fantasy",
+      "description": "In Lin Xiao’s new world, aspiring gods raise followers and build realms of their own. A mysterious cube lets him alter the resources his realm depends on, giving his small following a chance against much stronger rivals.",
+      "coverAlt": "A cloaked figure looks over a golden city as shapes cross the bright sky.",
+      "source": "https://www.webnovel.com/book/18909633005528005",
+      "cover": "the-era-of-gods.webp",
+      "volumes": [
+        {
+          "start": 1,
+          "label": "Volume 1"
+        },
+        {
+          "start": 85,
+          "label": "Volume 2"
+        },
+        {
+          "start": 183,
+          "label": "Volume 3"
+        },
+        {
+          "start": 300,
+          "label": "Volume 4"
+        },
+        {
+          "start": 429,
+          "label": "Volume 5"
+        },
+        {
+          "start": 545,
+          "label": "Volume 6"
+        },
+        {
+          "start": 706,
+          "label": "Volume 7"
+        }
+      ]
+    },
+    {
+      "slug": "the-reincarnated-assassin-is-a-genius-swordsman",
+      "title": "The Reincarnated Assassin Is a Genius Swordsman",
+      "author": "Writing Ant",
+      "genre": "Reincarnation fantasy",
+      "description": "Raon’s master kills him after a lifetime of service as an assassin. Reborn into the Zieghart family, he takes up the sword with a chance to avenge himself and defend the people who give him a home.",
+      "coverAlt": "Several dark-clad swordsmen stand against a pale background with Korean calligraphy.",
+      "aliases": [
+        "The Reborn Assassin Is a Swordsmanship Genius",
+        "환생한 암살자는 검술 천재"
+      ],
+      "source": "https://page.kakao.com/content/57948732",
+      "editionNote": "The supplied EPUB ends at chapter 710.",
+      "cover": "the-reincarnated-assassin-is-a-genius-swordsman.webp"
+    },
+    {
+      "slug": "the-strongest-conquest-system",
+      "title": "The Strongest Conquest System",
+      "author": "Astral_Pandemonium",
+      "genre": "Progression fantasy",
+      "description": "Azmond is reborn in Asterion with a system that rewards him for pushing past his limits. He follows it into battles that promise more power and force him to decide what he’s willing to give up for it.",
+      "coverAlt": "A figure in blue and gold stands beneath branching shapes and a circular glow.",
+      "source": "https://www.webnovel.com/book/28832530208969005",
+      "cover": "the-strongest-conquest-system.webp"
     }
   ]
 }
