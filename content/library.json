@@ -802,6 +802,31 @@
           "label": "Volume 5"
         }
       ]
+    },
+    {
+      "slug": "lord-of-the-mysteries",
+      "title": "Lord of the Mysteries",
+      "aliases": ["Lord of Mysteries", "LOTM", "Gui Mi Zhi Zhu", "诡秘之主"],
+      "author": "Cuttlefish That Loves Diving",
+      "authorAliases": ["爱潜水的乌贼"],
+      "genre": "Dark fantasy",
+      "description": "Zhou Mingrui wakes in a gaslit city as Klein Moretti, with a gunshot wound and only fragments of Klein’s memory. Looking for answers, he joins the Nighthawks and learns why the city’s churches keep such a close watch on the people who drink Beyonder potions.",
+      "coverAlt": "A weathered stone throne sits in gray fog beneath the silver Chinese title, framed by ornate scrollwork.",
+      "cover": "lord-of-the-mysteries.webp",
+      "source": "https://www.webnovel.com/book/11022733006234505",
+      "editionNote": "The supplied EPUB ends at chapter 1,409, part 7 of the “In Modern Day” bonus arc.",
+      "volumes": [
+        { "start": 1, "label": "Volume 1 · Clown" },
+        { "start": 214, "label": "Volume 2 · Faceless" },
+        { "start": 483, "label": "Volume 3 · Traveler" },
+        { "start": 733, "label": "Volume 4 · Undying" },
+        { "start": 947, "label": "Volume 5 · Red Priest" },
+        { "start": 1151, "label": "Volume 6 · Lightseeker" },
+        { "start": 1267, "label": "Volume 7 · The Hanged Man" },
+        { "start": 1354, "label": "Volume 8 · Fool" },
+        { "start": 1395, "label": "Bonus · An Ordinary Person’s Daily Life" },
+        { "start": 1403, "label": "Bonus · In Modern Day" }
+      ]
     }
   ]
 }
