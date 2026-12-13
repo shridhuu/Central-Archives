@@ -22,6 +22,9 @@ for (const novel of library.novels) {
   if (!/^[a-z0-9-]+\.(webp|jpe?g|png)$/i.test(novel.cover)) {
     throw new Error(`Invalid cover filename for ${novel.slug}`);
   }
+  if (typeof novel.coverAlt !== 'string' || !novel.coverAlt.trim()) {
+    throw new Error(`Missing cover description for ${novel.slug}`);
+  }
   slugs.add(novel.slug);
   await readFile(join(root, 'site', 'covers', novel.cover));
   const folder = join(content, novel.slug);

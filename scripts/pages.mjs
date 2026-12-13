@@ -8,6 +8,28 @@ const chapterRoute = chapter => `chapter-${chapter.number}/`;
 const chapterTitle = chapter => chapter.label || `Chapter ${chapter.number}`;
 const siteName = 'Central Archives';
 export const siteUrl = 'https://shridhuu.github.io/Central-Archives/';
+const libraryImage = {
+  path: 'assets/library-preview.jpg',
+  alt: 'Central Archives wordmark beside the covers of Renegade Immortal, Swallowed Star, and The King’s Avatar.',
+};
+
+function pageMetadata({ title, description, path, image, type = 'website' }) {
+  const url = new URL(path, siteUrl).href;
+  return `<meta name="description" content="${escape(description)}">
+  <link rel="canonical" href="${url}">
+  ${title === siteName ? '' : `<meta property="og:site_name" content="${siteName}">`}
+  <meta property="og:type" content="${type}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:title" content="${escape(title)}">
+  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:image" content="${new URL(image.path, siteUrl).href}">
+  ${image === libraryImage ? '<meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">' : ''}
+  <meta property="og:image:alt" content="${escape(image.alt)}">
+  <meta name="twitter:card" content="${image === libraryImage ? 'summary_large_image' : 'summary'}">
+  <meta name="twitter:image:alt" content="${escape(image.alt)}">`;
+}
+
+const coverImage = novel => ({ path: `covers/${novel.cover}`, alt: novel.coverAlt });
 
 const icons = {
   mark: '<path d="M12 6.4c-3-2.7-6.2-3.1-9-2v13c3-1 6-.6 9 2 3-2.6 6-3 9-2v-13c-2.8-1.1-6-.7-9 2Zm0 0v13"/><path d="M6 8.2c1-.1 2 .1 3 .7m-3 3.2c1-.1 2 .1 3 .7m6-3.9c1-.6 2-.8 3-.7m-3 4.6c1-.6 2-.8 3-.7"/>',
@@ -27,7 +49,7 @@ const communityLinks = (prominent = false) =>
 const brand = root => `<a class="brand" href="${root}">${icon('mark')}<span>${siteName}</span></a>`;
 const back = (href, label) => `<a class="back-link" href="${href}">${icon('left')} ${label}</a>`;
 const cover = (root, novel, lazy = false) =>
-  `<img class="book-cover" src="${root}covers/${escape(novel.cover)}" alt="${escape(novel.title)} cover"${lazy ? ' loading="lazy"' : ''} width="300" height="450">`;
+  `<img class="book-cover" src="${root}covers/${escape(novel.cover)}" alt="${escape(novel.coverAlt)}"${lazy ? ' loading="lazy"' : ''} width="300" height="450">`;
 const settingsButton = reader =>
   `<button class="icon-button" type="button" data-open-settings aria-label="${reader ? 'Reading settings' : 'Appearance'}" title="${reader ? 'Reading settings' : 'Appearance'}" hidden>${reader ? '<span class="type-icon" aria-hidden="true">Aa</span>' : icon('sun')}</button>`;
 
@@ -80,14 +102,14 @@ function settings(reader) {
   </dialog>`;
 }
 
-function layout({ root, title, description, view, main, reader }) {
+function layout({ root, title, description, path = '', image = libraryImage, type, view, main, reader }) {
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="${escape(description)}">
-  <title>${escape(title)} · ${siteName}</title>
+  ${pageMetadata({ title, description, path, image, type })}
+  <title>${title === siteName ? siteName : `${escape(title)} · ${siteName}`}</title>
   <link rel="icon" href="${root}assets/mark.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Central Archives additions" href="${root}feed.xml">
   <script>try{const pref=JSON.parse(localStorage.getItem('central-archives-reading-v1'))?.settings||JSON.parse(localStorage.getItem('inkbound-settings'));if(['paper','sepia','night'].includes(pref?.theme))document.documentElement.dataset.theme=pref.theme;if(Number.isInteger(pref?.size)&&pref.size>=16&&pref.size<=28)document.documentElement.style.setProperty('--reading-size',pref.size+'px')}catch{}</script>
@@ -130,7 +152,7 @@ export function libraryPage(novels, featured) {
           <a class="text-link feature-link" href="${route(featured)}">View novel ${icon('diagonal')}</a>
         </div>
       </div>
-      <a class="feature-art" href="${route(featured)}">${cover(root, featured)}</a>
+      <a class="feature-art" href="${route(featured)}" aria-label="View ${escape(featured.title)}">${cover(root, featured)}</a>
     </section>
     <section class="continue-section" aria-labelledby="continue-title" data-continue hidden>
       <div class="section-heading"><h2 id="continue-title">Continue reading</h2><a class="text-link" href="my-shelf/">My Shelf ${icon('right')}</a></div>
@@ -149,7 +171,7 @@ export function libraryPage(novels, featured) {
       </div>
       <div class="shelf-grid" data-library-grid>
         ${novels.map(novel => `<article class="shelf-book" data-book="${novel.slug}" data-title="${escape(novel.title)}" data-author="${escape(novel.author)}" data-genre="${escape(novel.genre)}" data-count="${novel.chapters.length}" data-added="${novel.added || 0}" data-library-book="${escape([novel.title, novel.author, novel.genre, ...(novel.aliases || [])].join(' '))}">
-          <a class="shelf-cover" href="${route(novel)}">${cover(root, novel, true)}</a>
+          <a class="shelf-cover" href="${route(novel)}" aria-label="View ${escape(novel.title)}">${cover(root, novel, true)}</a>
           <div class="shelf-copy">
             <h3><a href="${route(novel)}">${escape(novel.title)}</a></h3>
             <p class="book-author">${escape(novel.author)}</p>
@@ -161,7 +183,8 @@ export function libraryPage(novels, featured) {
       <p class="empty-state" data-library-empty role="status" hidden>No novels match your search.</p>
     </section>
   </main>`;
-  return layout({ root, title: 'The library', description: `Browse novels and pick up where you left off on ${siteName}.`, view: 'library-view', main });
+  const description = `Read ${number(novels.length)} novels online, including Renegade Immortal, Swallowed Star, and The King’s Avatar. Save your place, bookmark passages, and listen chapter by chapter.`;
+  return layout({ root, title: siteName, description, view: 'library-view', main });
 }
 
 export function novelPage(novel) {
@@ -227,7 +250,10 @@ export function novelPage(novel) {
       ${novel.titleSource ? `<p class="small-note chapter-title-credit">Chapter titles adapted from <a href="${escape(novel.titleSource.url)}">${escape(novel.titleSource.name)}</a> (<a href="${escape(novel.titleSource.licenseUrl)}">${escape(novel.titleSource.license)}</a>).</p>` : ''}
     </section>
   </main>`;
-  return layout({ root, title: novel.title, description: novel.description, view: 'novel-view', main });
+  return layout({
+    root, title: novel.title, description: novel.description, path: route(novel), image: coverImage(novel), type: 'book',
+    view: 'novel-view', main,
+  });
 }
 
 export function chapterPage(novel, chapter, index, translation = '') {
@@ -301,7 +327,7 @@ export function chapterPage(novel, chapter, index, translation = '') {
   </main>`;
   return layout({
     root, title: `${caption}${heading !== caption ? `: ${heading}` : ''} · ${novel.title}`,
-    description: `Read ${caption.toLowerCase()} of ${novel.title} by ${novel.author}.`,
+    description: novel.description, path: route(novel) + chapterRoute(chapter), image: coverImage(novel),
     view: 'reader-view', main, reader: { novel, chapter },
   });
 }
@@ -311,9 +337,11 @@ export function chapterShell(novel, chapter, index, bundle) {
   const previous = novel.chapters[index - 1];
   const next = novel.chapters[index + 1];
   const adjacent = (entry, rel) => entry ? `<link rel="${rel}" href="../${chapterRoute(entry)}">` : '';
+  const title = heading === chapterTitle(chapter) ? `${heading} · ${novel.title}` : `${chapterTitle(chapter)}: ${heading} · ${novel.title}`;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escape(heading)} · ${escape(novel.title)} · Central Archives</title>
+<title>${escape(title)} · ${siteName}</title>
+${pageMetadata({ title, description: novel.description, path: route(novel) + chapterRoute(chapter), image: coverImage(novel) })}
 <link rel="stylesheet" href="../../../assets/main.css${assetQuery}">
 <link rel="icon" href="../../../assets/mark.svg">
 ${adjacent(previous, 'prev')}${adjacent(next, 'next')}
@@ -352,7 +380,7 @@ export function shelfPage() {
       <p class="small-note" data-backup-status role="status"></p>
     </section>
   </main>`;
-  return layout({ root, title: 'My Shelf', description: 'Your Central Archives reading activity.', view: 'personal-view', main });
+  return layout({ root, title: 'My Shelf', description: 'Find your bookmarks, highlights, and saved chapters on Central Archives.', path: 'my-shelf/', view: 'personal-view', main });
 }
 
 export function updatesPage(releases) {
@@ -366,7 +394,7 @@ export function updatesPage(releases) {
       <a class="text-link" href="../${route(release)}chapter-${release.first}/">Read ${escape(release.firstLabel || `chapter ${release.first}`)} ${icon('right')}</a>
     </li>`).join('')}</ol>` : '<p class="empty-state">Published additions will appear here.</p>'}
   </main>`;
-  return layout({ root, title: 'New additions', description: 'Recent novels and chapters added to Central Archives.', view: 'updates-view', main });
+  return layout({ root, title: 'New additions', description: 'See which novels and chapters have landed on Central Archives, and follow new arrivals by RSS.', path: 'updates/', view: 'updates-view', main });
 }
 
 export function notFoundPage(basePath = '') {
