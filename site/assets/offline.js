@@ -1,4 +1,5 @@
 import { root } from './state.js';
+import { readChapter } from './chapter-data.js';
 
 export const offlineSupported = 'serviceWorker' in navigator && 'caches' in window;
 const cacheName = 'central-archives-downloads-' + root.pathname;
@@ -36,8 +37,12 @@ export async function saveOffline(href) {
   const url = chapterPath(href);
   const response = await fetch(url, { cache: 'reload' });
   if (!response.ok || response.redirected) throw new Error('Could not download this chapter.');
+  const chapter = await readChapter(response, url);
+  if (!chapter.querySelector('[data-reader-entry]')) throw new Error('Could not read this chapter.');
   const cache = await caches.open(cacheName);
-  await cache.put(url, response);
+  await cache.put(url, new Response('<!doctype html>\n' + chapter.documentElement.outerHTML, {
+    headers: { 'Content-Type': 'text/html; charset=utf-8' },
+  }));
 }
 
 export async function removeOffline(href) {

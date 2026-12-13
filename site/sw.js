@@ -7,6 +7,7 @@ const shell = [
   './', 'my-shelf/', 'catalog.json', 'assets/main.css', 'assets/literata.woff2', 'assets/mark.svg',
   'assets/site.js', 'assets/state.js', 'assets/library.js', 'assets/search.js', 'assets/reader.js',
   'assets/annotations.js', 'assets/speech.js', 'assets/offline.js', 'assets/bilingual.js',
+  'assets/chapter-loader.js', 'assets/chapter-data.js', 'assets/fflate.js',
 ];
 const addresses = new Set(shell.map(path => new URL(path, root).href));
 function shellAddress(path) {
@@ -42,7 +43,8 @@ self.addEventListener('fetch', event => {
   const cachedAddress = isShell ? shellAddress(url) : url;
   event.respondWith((async () => {
     try {
-      const response = await fetch(event.request);
+      // A saved chapter includes its text. The browser's HTTP cache can contain only its loading page.
+      const response = await fetch(event.request, chapter ? { cache: 'reload' } : undefined);
       if (response.ok && isShell && !response.redirected && event.request.url === cachedAddress.href) {
         try { await (await caches.open(version)).put(cachedAddress.href, response.clone()); } catch {}
       }

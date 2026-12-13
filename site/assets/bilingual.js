@@ -31,7 +31,8 @@ function translatedText([text, input]) {
 export function setupBilingual(stream) {
   if (!stream.querySelector('[data-reading-language]')) return;
   const rendered = new WeakMap();
-  const supported = typeof DecompressionStream === 'function';
+  const supported = stream.querySelector('[data-chapter-translation]')?.type === 'application/json'
+    || typeof DecompressionStream === 'function';
   let language = supported ? state().settings.chapterLanguage || 'english' : 'english';
 
   function render(entry) {
@@ -44,12 +45,18 @@ export function setupBilingual(stream) {
     if (rendered.has(entry)) return rendered.get(entry);
 
     const status = entry.querySelector('[data-language-status]');
-    const encoded = entry.querySelector('[data-chapter-translation]').textContent;
+    const payload = entry.querySelector('[data-chapter-translation]');
     status.textContent = 'Loading Chinese text…';
     const pending = Promise.resolve().then(async () => {
-      const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
-      const decoded = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-      const { heading, passages } = await new Response(decoded).json();
+      let translation;
+      if (payload.type === 'application/json') {
+        translation = JSON.parse(payload.textContent);
+      } else {
+        const bytes = Uint8Array.from(atob(payload.textContent), character => character.charCodeAt(0));
+        const decoded = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+        translation = await new Response(decoded).json();
+      }
+      const { heading, passages } = translation;
       const text = entry.querySelector('[data-chapter-text]');
       const english = [...text.querySelectorAll('[data-paragraph]')];
       const title = translatedText(heading);

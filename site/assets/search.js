@@ -1,28 +1,5 @@
 import { bookUrl, chapterUrl, count, normalized, state } from './state.js';
-
-async function json(url, signal) {
-  const response = await fetch(url, { signal });
-  if (!response.ok) throw new Error('Search could not load.');
-  if (url.pathname.endsWith('.gz')) {
-    const data = await response.blob();
-    const signature = new Uint8Array(await data.slice(0, 2).arrayBuffer());
-    if (signature[0] === 31 && signature[1] === 139) {
-      return new Response(data.stream().pipeThrough(new DecompressionStream('gzip'))).json();
-    }
-    return new Response(data).json();
-  }
-  return response.json();
-}
-
-async function chapterText(slug, number, signal) {
-  const response = await fetch(chapterUrl(slug, number), { signal });
-  if (!response.ok) throw new Error('Search could not load.');
-  const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-  const entry = doc.querySelector('[data-reader-entry]');
-  if (!entry) throw new Error('Chapter is missing.');
-  const text = Array.from(entry.querySelectorAll('[data-paragraph]'), p => p.textContent).join('\n\n');
-  return [number, entry.dataset.title || '', text, entry.dataset.label];
-}
+import { loadJson } from './chapter-data.js';
 
 function excerpt(text, phrase) {
   for (const paragraph of text.split('\n\n')) {
@@ -80,19 +57,19 @@ export function setupTextSearch(details, slug, aliases = {}) {
     }
     status.textContent = 'Searching…';
     try {
-      manifest ||= await json(new URL('index.json', base), signal);
+      manifest ||= await loadJson(new URL('index.json', base), signal);
       const shards = manifest.filter(shard => !readOnly || shard.chapters.some(n => read.has(n)));
       const matches = [];
       const limit = 40;
-      const canDecompress = typeof DecompressionStream === 'function';
-      const batchSize = canDecompress ? 4 : 1;
+      const batchSize = 4;
       for (let i = 0; i < shards.length && matches.length <= limit; i += batchSize) {
-        const batch = await Promise.all(shards.slice(i, i + batchSize).map(({ file, chapters }) =>
-          canDecompress || !file.endsWith('.gz') ? json(new URL(file, base), signal)
-            : Promise.all(chapters.filter(n => !readOnly || read.has(n)).map(n => chapterText(slug, n, signal)))));
-        for (const [number, title, text, label] of batch.flat()) {
+        const batch = await Promise.all(shards.slice(i, i + batchSize).map(({ file }) =>
+          loadJson(new URL(file, base), signal)));
+        for (const [number, title, body, label, , translation] of batch.flat()) {
           if (readOnly && !read.has(number)) continue;
           if (matches.length > limit) break;
+          const chinese = translation ? [translation.heading[0], ...translation.passages.map(([, text]) => text)] : [];
+          const text = chinese.length ? [body, ...chinese].join('\n\n') : body;
           const snippet = excerpt(text, phrase);
           if (snippet || normalized(title).includes(phrase)) matches.push({ number, title, snippet, label });
         }

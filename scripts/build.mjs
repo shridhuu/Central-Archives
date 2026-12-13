@@ -2,7 +2,8 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { chapterPage, libraryPage, novelPage, notFoundPage, shelfPage, siteUrl, updatesPage } from './pages.mjs';
+import { createHash } from 'node:crypto';
+import { chapterPage, chapterShell, libraryPage, novelPage, notFoundPage, shelfPage, siteUrl, updatesPage } from './pages.mjs';
 import { chapterNumber, parseChapter, volumeStarts } from './content.mjs';
 import { archiveReleases, rss } from './releases.mjs';
 import { versionAssets } from './assets.mjs';
@@ -126,25 +127,30 @@ for (const novel of novels) {
   const searchFolder = join(folder, 'search');
   await mkdir(searchFolder);
   const shards = [];
-  for (let i = 0; i < novel.chapters.length; i += 24) {
-    const chapters = novel.chapters.slice(i, i + 24);
-    // Fetch small batches only when a reader searches this novel.
-    const file = `${shards.length}.json.gz`;
-    shards.push({ file, chapters: chapters.map(ch => ch.number) });
-    const records = chapters.map(({ number, title, paragraphs, label, translation }) => {
-      const chinese = translation ? [translation.heading[0], ...translation.passages.map(([, text]) => text)] : [];
-      return [number, title, paragraphs.concat(chinese).join('\n\n'), label];
-    });
-    await writeFile(join(searchFolder, file), gzipSync(JSON.stringify(records)));
+  async function writeBundle(entries, id) {
+    const records = entries.map(([index, chapter]) => [
+      chapter.number, chapter.title, chapter.paragraphs.join('\n\n'), chapter.label,
+      chapterPage(novel, { ...chapter, paragraphs: [] }, index, Boolean(chapter.translation)),
+      chapter.translation,
+    ]);
+    const compressed = gzipSync(JSON.stringify(records));
+    const suffix = createHash('sha256').update(compressed).digest('hex').slice(0, 12);
+    const name = `${id}.json.gz`;
+    const file = name + '?v=' + suffix;
+    await writeFile(join(searchFolder, name), compressed);
+    await Promise.all(entries.map(async ([index, chapter]) => {
+      const chapterFolder = join(folder, `chapter-${chapter.number}`);
+      await mkdir(chapterFolder, { recursive: true });
+      await writeFile(join(chapterFolder, 'index.html'), chapterShell(novel, chapter, index, file));
+    }));
+    return { file, chapters: records.map(([number]) => number) };
   }
+  const entries = Array.from(novel.chapters.entries());
+  for (let i = 0; i < entries.length; i += 24) {
+    shards.push(await writeBundle(entries.slice(i, i + 24), shards.length));
+  }
+  if (novel.alternatePages.length) await writeBundle(novel.alternatePages, 'legacy');
   await writeFile(join(searchFolder, 'index.json'), JSON.stringify(shards));
-  for (const [index, chapter] of [...novel.chapters.entries(), ...novel.alternatePages]) {
-    const chapterFolder = join(folder, `chapter-${chapter.number}`);
-    await mkdir(chapterFolder, { recursive: true });
-    const translation = chapter.translation
-      ? gzipSync(JSON.stringify(chapter.translation), { level: 9 }).toString('base64') : '';
-    await writeFile(join(chapterFolder, 'index.html'), chapterPage(novel, chapter, index, translation));
-  }
   console.log(`${novel.title}: ${novel.chapters.length.toLocaleString('en-US')} chapters`);
 }
 console.log('Built dist/');

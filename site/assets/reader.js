@@ -2,6 +2,7 @@ import { chapterUrl, changeBook, savePosition, state } from './state.js';
 import { setupAnnotations } from './annotations.js';
 import { setupSpeech } from './speech.js';
 import { setupBilingual } from './bilingual.js';
+import { readChapter } from './chapter-data.js';
 import { offlineChapters, offlineSupported, removeOffline, saveOffline } from './offline.js';
 
 export function setupReader(stream) {
@@ -149,7 +150,7 @@ export function setupReader(stream) {
     if (loaded) return loaded.node;
     const response = await fetch(url, { signal });
     if (!response.ok || response.redirected) throw new Error('Chapter could not load.');
-    const parsed = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const parsed = await readChapter(response, url, signal);
     const next = parsed.querySelector('[data-reader-entry]');
     if (!next || parsed.body.dataset.novel !== slug || url.href !== chapterUrl(slug, Number(next.dataset.number))) {
       throw new Error('Unexpected chapter.');

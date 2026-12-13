@@ -267,7 +267,7 @@ export function chapterPage(novel, chapter, index, translation = '') {
       <div class="chapter-text" data-chapter-text>
         ${chapter.paragraphs.map((paragraph, i) => `<p data-paragraph="${i}">${escape(paragraph)}</p>`).join('\n')}
       </div>
-      ${translation ? `<script type="application/octet-stream" data-chapter-translation>${translation}</script>` : ''}
+      ${translation ? `<script type="application/${translation === true ? 'json' : 'octet-stream'}" data-chapter-translation>${translation === true ? '' : translation}</script>` : ''}
       <div class="reader-end">
         <button type="button" class="button button-subtle" data-mark-read hidden>Mark as read</button>
         <a class="source-link" href="${escape(issue.href)}">Report a chapter issue ${icon('diagonal')}</a>
@@ -304,6 +304,23 @@ export function chapterPage(novel, chapter, index, translation = '') {
     description: `Read ${caption.toLowerCase()} of ${novel.title} by ${novel.author}.`,
     view: 'reader-view', main, reader: { novel, chapter },
   });
+}
+
+export function chapterShell(novel, chapter, index, bundle) {
+  const heading = chapter.title || chapterTitle(chapter);
+  const previous = novel.chapters[index - 1];
+  const next = novel.chapters[index + 1];
+  const adjacent = (entry, rel) => entry ? `<link rel="${rel}" href="../${chapterRoute(entry)}">` : '';
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escape(heading)} · ${escape(novel.title)} · Central Archives</title>
+<link rel="stylesheet" href="../../../assets/main.css${assetQuery}">
+<link rel="icon" href="../../../assets/mark.svg">
+${adjacent(previous, 'prev')}${adjacent(next, 'next')}
+<meta name="chapter-bundle" content="../search/${escape(bundle)}" data-number="${chapter.number}">
+<script type="module" src="../../../assets/chapter-loader.js${assetQuery}"></script>
+</head><body><main class="wrap"><p><a href="../#chapters">${escape(novel.title)}</a></p><h1>${escape(heading)}</h1>
+<p data-chapter-loading role="status"></p><noscript><p>Enable JavaScript to open this chapter.</p></noscript></main></body></html>`;
 }
 
 export function shelfPage() {
