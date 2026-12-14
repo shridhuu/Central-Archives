@@ -354,6 +354,7 @@
     },
     {
       "slug": "a-record-of-a-mortals-journey-to-immortality",
+      "sequel": "a-record-of-a-mortals-journey-to-immortality-immortal-realm",
       "title": "A Record of a Mortal’s Journey to Immortality",
       "aliases": ["RMJI", "Fan Ren Xiu Xian Zhuan", "凡人修仙传", "凡人修仙傳"],
       "author": "Wang Yu",
@@ -1297,6 +1298,44 @@
           "label": "Volume 4"
         }
       ]
+    },
+    {
+      "slug": "shrouding-the-heavens",
+      "title": "Shrouding the Heavens",
+      "aliases": [
+        "Zhe Tian",
+        "Zhetian",
+        "遮天"
+      ],
+      "author": "Chen Dong",
+      "authorAliases": [
+        "辰东"
+      ],
+      "genre": "Cultivation fantasy",
+      "description": "During a class reunion on Mount Tai, Ye Fan and his classmates are carried away by a bronze coffin drawn by nine dragon corpses. Stranded far from Earth, they have to make sense of the relics and cultivation practices that stand between them and a way home.",
+      "coverAlt": "An armored figure in a white feathered headdress appears above a circular bronze title on a pale background.",
+      "cover": "shrouding-the-heavens.webp",
+      "source": "https://www.qidian.com/book/1735921/",
+      "editionNote": "This partial copy has substantial gaps between chapters 1 and 1,821."
+    },
+    {
+      "slug": "a-record-of-a-mortals-journey-to-immortality-immortal-realm",
+      "title": "A Record of a Mortal’s Journey to Immortality: Immortal Realm",
+      "aliases": [
+        "RMJIIR",
+        "RMJI2",
+        "A Record of a Mortal’s Journey to Immortality – Immortal World Arc",
+        "凡人修仙之仙界篇"
+      ],
+      "author": "Wang Yu",
+      "authorAliases": [
+        "忘语"
+      ],
+      "genre": "Cultivation fantasy",
+      "description": "Han Li expects to reach the Immortal Realm, but wakes in the Spirit Domain Realm with his powers gone and three centuries missing from his memory. He starts piecing together what happened while looking for a way back to the realm he was meant to reach.",
+      "coverAlt": "Black calligraphy rises above two small figures in a steep, icy blue mountain valley.",
+      "cover": "a-record-of-a-mortals-journey-to-immortality-immortal-realm.webp",
+      "source": "https://www.wuxiaworld.com/novel/rmjiir"
     }
   ]
 }
