@@ -1138,6 +1138,166 @@
       "coverAlt": "A figure in blue and gold stands beneath branching shapes and a circular glow.",
       "source": "https://www.webnovel.com/book/28832530208969005",
       "cover": "the-strongest-conquest-system.webp"
+    },
+    {
+      "slug": "the-eternal-supreme",
+      "title": "The Eternal Supreme",
+      "aliases": [
+        "Ancient One",
+        "The Ancient One",
+        "Wan Gu Zhi Zun",
+        "万古至尊"
+      ],
+      "author": "Taiyi Shengshui",
+      "authorAliases": [
+        "Tai Yi Sheng Shui",
+        "Long Water",
+        "太一生水"
+      ],
+      "genre": "Cultivation fantasy",
+      "description": "Martial emperor Gu Feiyang dies in the Tiandang Mountains and wakes fifteen years later as a young man named Li Yunxiao. The skills he remembers give him a head start as he rebuilds his strength and tries to find out what became of the world he left behind.",
+      "coverAlt": "A dark-haired swordsman in black-and-white robes holds a red scabbard against a cloudy mountain sky.",
+      "source": "https://www.webnovel.com/book/15247571206719105",
+      "editionNote": "The supplied EPUB ends at chapter 1,303 and skips chapters 956–1,000, 1,074–1,100, 1,132–1,200, and 1,248–1,300.",
+      "cover": "the-eternal-supreme.webp",
+      "volumes": [
+        {
+          "start": 1,
+          "label": "Volume 1"
+        },
+        {
+          "start": 101,
+          "label": "Volume 2"
+        },
+        {
+          "start": 201,
+          "label": "Volume 3"
+        },
+        {
+          "start": 301,
+          "label": "Volume 4"
+        },
+        {
+          "start": 401,
+          "label": "Volume 5"
+        },
+        {
+          "start": 501,
+          "label": "Volume 6"
+        },
+        {
+          "start": 601,
+          "label": "Volume 7"
+        },
+        {
+          "start": 701,
+          "label": "Volume 8"
+        },
+        {
+          "start": 801,
+          "label": "Volume 9"
+        },
+        {
+          "start": 901,
+          "label": "Volume 10"
+        },
+        {
+          "start": 1001,
+          "label": "Volume 11"
+        },
+        {
+          "start": 1101,
+          "label": "Volume 12"
+        },
+        {
+          "start": 1201,
+          "label": "Volume 13"
+        },
+        {
+          "start": 1301,
+          "label": "Volume 14"
+        }
+      ]
+    },
+    {
+      "slug": "a-regressors-tale-of-cultivation",
+      "title": "A Regressor’s Tale of Cultivation",
+      "aliases": [
+        "RTOC",
+        "Record of a Regressor’s Journey to Immortality",
+        "Hoegwisuseonjeon",
+        "회귀수선전",
+        "回歸修仙傳"
+      ],
+      "author": "Tremendous",
+      "authorAliases": [
+        "Eomcheongnan",
+        "엄청난"
+      ],
+      "genre": "Cultivation fantasy",
+      "description": "Seo Eun-hyun and his coworkers are stranded in a world of cultivators. He lives fifty years as an ordinary mortal, then dies and wakes on the day they arrived, with a lifetime of experience and another chance to learn.",
+      "coverAlt": "A white-robed figure turns away from a black-clad swordsman, framed by blue and gold brushstrokes.",
+      "source": "https://series.naver.com/novel/detail.series?productNo=9807283",
+      "editionNote": "The supplied EPUB skips chapters 211, 340, and 443.",
+      "cover": "a-regressors-tale-of-cultivation.webp",
+      "volumes": [
+        {
+          "start": 0,
+          "label": "Main story"
+        },
+        {
+          "start": 808,
+          "label": "Afterword"
+        },
+        {
+          "start": 809,
+          "label": "Afterstories"
+        },
+        {
+          "start": 813,
+          "label": "Side stories"
+        },
+        {
+          "start": 850,
+          "label": "Author Q&A"
+        }
+      ]
+    },
+    {
+      "slug": "radiant-blade-of-the-wilderness",
+      "title": "Radiant Blade of the Wilderness",
+      "aliases": [
+        "Jian Zhu Da Huang",
+        "剑烛大荒"
+      ],
+      "author": "Cuttlefish That Loves Diving",
+      "authorAliases": [
+        "爱潜水的乌贼"
+      ],
+      "genre": "Wuxia",
+      "description": "Ding Songyan wakes in a world where the beasts of the Classic of Mountains and Seas have vanished. Their abilities survive in martial arts, and learning how those arts work gives him a way to make a life in a place he knows only from myth.",
+      "coverAlt": "A white-haired swordsman sweeps a glowing blue blade across a mountain landscape of snow and red leaves.",
+      "source": "https://www.webnovel.com/book/35970900108664305",
+      "editionNote": "The supplied EPUB runs through chapter 356. Its chapter 125 file repeats the text of chapter 126.",
+      "cover": "radiant-blade-of-the-wilderness.webp",
+      "volumes": [
+        {
+          "start": 1,
+          "label": "Volume 1"
+        },
+        {
+          "start": 101,
+          "label": "Volume 2"
+        },
+        {
+          "start": 201,
+          "label": "Volume 3"
+        },
+        {
+          "start": 301,
+          "label": "Volume 4"
+        }
+      ]
     }
   ]
 }
