@@ -2004,6 +2004,42 @@
       "coverAlt": "A distant city rises between dark ridges beneath a red and cream sky.",
       "source": "https://www.webnovel.com/book/6831851602001005",
       "cover": "realms-in-the-firmament.webp"
+    },
+    {
+      "slug": "against-the-gods",
+      "title": "Against the Gods",
+      "author": "Mars Gravity",
+      "authorAliases": [
+        "火星引力"
+      ],
+      "genre": "Cultivation fantasy",
+      "description": "Pursued for the Sky Poison Pearl, Yun Che leaps from Cloud’s End Cliff and wakes in the body of a young man left for dead. His new clan has written him off, but the pearl came with him, along with the knowledge he gained in his former life.",
+      "aliases": [
+        "ATG",
+        "Ni Tian Xie Shen",
+        "逆天邪神"
+      ],
+      "coverAlt": "A man in a ceremonial headdress stands in front of a horned black beast with red scales.",
+      "source": "https://www.wuxiaworld.com/novel/against-the-gods",
+      "editionNote": "The supplied EPUB runs through chapter 2,193 and includes a prologue and two interludes.",
+      "cover": "against-the-gods.webp"
+    },
+    {
+      "slug": "mystical-journey",
+      "title": "Mystical Journey",
+      "author": "Get Lost",
+      "authorAliases": [
+        "滚开"
+      ],
+      "genre": "World-hopping fantasy",
+      "description": "Luo Jing wakes in the body of a young man named Garen and remembers a life he never lived. He takes up martial arts in his new world and discovers that whatever brought him there can carry him into other lives as well.",
+      "aliases": [
+        "Shen Mi Zhi Lü",
+        "神秘之旅"
+      ],
+      "coverAlt": "A silhouetted figure raises a weapon toward a dragon beneath a huge red moon.",
+      "source": "https://www.webnovel.com/book/8335353205000005",
+      "cover": "mystical-journey.webp"
     }
   ]
 }
