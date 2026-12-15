@@ -1764,6 +1764,211 @@
           "label": "Volume 9"
         }
       ]
+    },
+    {
+      "slug": "calamity-upon-this-world",
+      "title": "Calamity Upon This World",
+      "author": "Okojus",
+      "genre": "Reincarnation fantasy",
+      "description": "William is reborn in a world he knows nothing about. His connection to mana gives him unusual power, but he has to learn who’s watching him and what they want before he can make a life of his own.",
+      "coverAlt": "A white-haired figure in red sits cross-legged before a burning city.",
+      "source": "https://www.webnovel.com/book/28418059000945305",
+      "editionNote": "The supplied EPUB runs through chapter 160. Chapters 145, 146, and 151 repeat earlier chapters and are omitted.",
+      "cover": "calamity-upon-this-world.webp"
+    },
+    {
+      "slug": "disciple-cashback-system",
+      "title": "Disciple Cashback System: I Got Exposed by My Disciple",
+      "author": "Three Golden Crow",
+      "genre": "Cultivation fantasy",
+      "description": "As the youngest elder of the Qingyun Sect, Ye Xuan discovers that everything he gives a disciple comes back to him ten thousandfold. He builds his strength quietly until one of his disciples, an empress, exposes what he can do.",
+      "coverAlt": "A black-haired swordsman in dark robes holds a glowing gold blade.",
+      "source": "https://www.webnovel.com/book/23452852105578905",
+      "cover": "disciple-cashback-system.webp"
+    },
+    {
+      "slug": "i-have-a-demon-god-simulator",
+      "title": "I Have a Demon God Simulator",
+      "author": "First Demon",
+      "genre": "Supernatural fantasy",
+      "description": "In a world full of ghosts and cultivators, Su Mu can die in one life and start another as a different kind of demon. Every death gives him a chance to learn what the next creature can do and how he might survive outside the simulation.",
+      "coverAlt": "An armored, horned figure stands amid red smoke and flying embers.",
+      "source": "https://www.webnovel.com/book/23271450306851105",
+      "cover": "i-have-a-demon-god-simulator.webp"
+    },
+    {
+      "slug": "i-the-weakest-human-start-with-a-hundredfold-bonus-talent",
+      "title": "I, the Weakest Human, Start with a Hundredfold Bonus Talent!",
+      "author": "Red_Skin_Duck",
+      "genre": "Apocalyptic LitRPG",
+      "description": "Betrayed by two friends, John wakes at the start of Apocalypse with a talent that can turn a common weapon into a legendary one. He has a second chance to survive the game and settle the score.",
+      "coverAlt": "A blindfolded woman with long pale hair stands beneath a stained-glass window.",
+      "source": "https://www.webnovel.com/book/29488303408023005",
+      "cover": "i-the-weakest-human-start-with-a-hundredfold-bonus-talent.webp"
+    },
+    {
+      "slug": "my-disciples-are-all-villains",
+      "title": "My Disciples Are All Villains",
+      "author": "MSRZP",
+      "genre": "Cultivation fantasy",
+      "description": "Lu Zhou wakes as an aging patriarch whose nine disciples are among the most feared people in the cultivation world. With his old strength gone and several disciples ready to turn on him, he has to persuade them he’s still the master they remember.",
+      "coverAlt": "Stone steps climb a moss-covered ruin in a green mountain valley.",
+      "source": "https://www.webnovel.com/book/16984011906162405",
+      "cover": "my-disciples-are-all-villains.webp"
+    },
+    {
+      "slug": "reincarnated-with-the-strongest-system",
+      "title": "Reincarnated with the Strongest System",
+      "author": "Elyon",
+      "genre": "Adventure LitRPG",
+      "description": "After giving his life to protect the people he loves, William is reborn with the gods’ blessing. Raised by his foster mother Ella, a goat, he sets out with a herd of his own in a world of swords and magic.",
+      "coverAlt": "A red-haired figure reaches upward through green and blue arcs of light.",
+      "source": "https://www.webnovel.com/book/19720038005035905",
+      "cover": "reincarnated-with-the-strongest-system.webp"
+    },
+    {
+      "slug": "revenge-of-the-iron-blooded-sword-hound",
+      "title": "Revenge of the Iron-Blooded Sword Hound",
+      "author": "Regobal Basso",
+      "genre": "Regression fantasy",
+      "description": "Vikir spends his life as the Baskerville family’s loyal hound, only to be executed as a traitor. Sent forty years into the past, he uses what he remembers about the family to prepare his revenge from inside its walls.",
+      "coverAlt": "A dark-haired swordsman stands back to back with another figure against a red backdrop.",
+      "source": "https://m.series.naver.com/novel/detail.series?productNo=6750429",
+      "aliases": [
+        "The Return of the Iron-blood Sword Hound",
+        "철혈검가 사냥개의 회귀"
+      ],
+      "cover": "revenge-of-the-iron-blooded-sword-hound.webp",
+      "volumes": [
+        {
+          "start": 1,
+          "label": "Main story"
+        },
+        {
+          "start": 494,
+          "label": "Side stories"
+        }
+      ]
+    },
+    {
+      "slug": "rise-of-the-hoarder",
+      "title": "Rise of the Hoarder",
+      "author": "Magecrafter",
+      "genre": "Apocalyptic LitRPG",
+      "description": "On Christmas Day, God hands out supernatural Gifts and sends humanity back to an Earth overrun by monsters. Jeremy Lewis gets the last Gift, a pocket space called Subspace, and starts gathering everything he can use to stay alive.",
+      "coverAlt": "A white-haired figure in a tilted crown holds a golden chess piece.",
+      "source": "https://www.webnovel.com/book/22008365006898505",
+      "cover": "rise-of-the-hoarder.webp"
+    },
+    {
+      "slug": "shuras-wrath",
+      "title": "Shura’s Wrath",
+      "author": "Mars Gravity",
+      "genre": "Virtual-reality LitRPG",
+      "description": "To save his adoptive sister, Ling Chen joins a small gaming studio and enters a new virtual world. An ancient item called the Lunar Scourge gives him power inside the game and ties him to a past he’s tried to leave behind.",
+      "coverAlt": "A masked warrior swings a glowing blue sword above the Chinese title.",
+      "source": "https://www.novelupdates.com/series/shuras-wrath/",
+      "aliases": [
+        "Shura's Wrath",
+        "网游之天谴修罗"
+      ],
+      "cover": "shuras-wrath.webp",
+      "volumes": [
+        {
+          "start": 0,
+          "label": "Volume 1"
+        },
+        {
+          "start": 100,
+          "label": "Volume 2"
+        },
+        {
+          "start": 200,
+          "label": "Volume 3"
+        },
+        {
+          "start": 300,
+          "label": "Volume 4"
+        },
+        {
+          "start": 399,
+          "label": "Volume 5"
+        },
+        {
+          "start": 499,
+          "label": "Volume 6"
+        },
+        {
+          "start": 599,
+          "label": "Volume 7"
+        },
+        {
+          "start": 699,
+          "label": "Volume 8"
+        },
+        {
+          "start": 798,
+          "label": "Volume 9"
+        }
+      ]
+    },
+    {
+      "slug": "simulation-towards-immortality-in-a-group-chat",
+      "title": "Simulation Towards Immortality in a Group Chat",
+      "author": "Ethereal Like a Dream",
+      "genre": "Cultivation LitRPG",
+      "description": "Wang Ping joins a chat group that sends its members to other worlds. When he sees how quickly the other recruits die, he starts using a life simulator to test his choices before risking his own life.",
+      "coverAlt": "A seated man in orange robes faces a landscape painted in muted teal and gold.",
+      "source": "https://www.webnovel.com/book/27272034605987305",
+      "cover": "simulation-towards-immortality-in-a-group-chat.webp"
+    },
+    {
+      "slug": "sword-of-dawnbreaker",
+      "title": "Sword of Dawnbreaker",
+      "author": "Yuan Tong",
+      "genre": "Science fantasy",
+      "description": "Gawain spends ages watching a strange world from above before he finally wakes in a body, inside a coffin. His descendants are there when he climbs out, and their world is on the brink of a crisis he’s had centuries to see coming.",
+      "coverAlt": "A cloaked figure holds a sword against a red sky filled with debris.",
+      "source": "https://www.webnovel.com/book/11022737906234605",
+      "editionNote": "The supplied EPUB contains chapters 1–226.",
+      "aliases": [
+        "Sword of Dawn",
+        "黎明之剑"
+      ],
+      "cover": "sword-of-dawnbreaker.webp"
+    },
+    {
+      "slug": "the-imbecile-lord-is-married-to-five-beautiful-goddess",
+      "title": "The Imbecile Lord Is Married to Five Beautiful Goddess",
+      "author": "Mohitkumar",
+      "genre": "Reincarnation fantasy",
+      "description": "Prince Alex loses his title and is sent to govern a small state already slipping into the hands of its nobles. A lightning strike brings him before a goddess and gives him a chance to take charge of his new home.",
+      "coverAlt": "A silver-haired woman in a black outfit sits in a shadowed room.",
+      "source": "https://www.webnovel.com/book/23124855606295305",
+      "aliases": [
+        "The Imbecile Lord Is Married to Five Beautiful Goddesses"
+      ],
+      "cover": "the-imbecile-lord-is-married-to-five-beautiful-goddess.webp"
+    },
+    {
+      "slug": "this-immortality-cannot-be-cultivated-anymore",
+      "title": "This Immortality? Cannot Be Cultivated Anymore!",
+      "author": "Ye Henshui",
+      "genre": "Cultivation fantasy",
+      "description": "Lin Yuan arrives in a world where closing your eyes is enough to hear the Dao explain advanced cultivation techniques. Everyone else can follow those instructions. Lin Yuan has to find another way to get by.",
+      "coverAlt": "A lone silhouette stands before a burst of red, orange, and black shards.",
+      "source": "https://www.webnovel.com/book/29139370100978805",
+      "cover": "this-immortality-cannot-be-cultivated-anymore.webp"
+    },
+    {
+      "slug": "we-agreed-to-brag-together-but-you-secretly-dominated-the-world",
+      "title": "We Agreed to Brag Together, But You Secretly Dominated the World",
+      "author": "Mountain Birds Don’t Like Fish",
+      "genre": "Cultivation comedy",
+      "description": "Every time someone brags about Su Chen, his system grants him enough power to make the boast true. His fellow disciples keep exaggerating, and before long their stories have consequences for the whole sect.",
+      "coverAlt": "A traveler overlooks a ruined stone valley with steep green cliffs.",
+      "source": "https://www.webnovel.com/book/26478877405246205",
+      "cover": "we-agreed-to-brag-together-but-you-secretly-dominated-the-world.webp"
     }
   ]
 }
