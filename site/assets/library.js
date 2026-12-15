@@ -127,8 +127,9 @@ export function setupNovel(main) {
   const next = pages.querySelector('[data-page-step="1"]');
   const rows = Array.from(index.querySelectorAll('[data-chapter-row]'), node => {
     const label = node.querySelector('.index-number').textContent;
+    const fraction = label.match(/^Chapter (\d+\.\d+)$/)?.[1];
     return {
-      node, number: node.value, display: Number(node.dataset.displayNumber || node.value),
+      node, number: node.value, display: Number(node.dataset.displayNumber ?? fraction ?? node.value),
       sectionChapter: label.match(/^(?:Volume|Book) \d+ · Chapter (\d+(?:\.\d+)?)$/)?.[1],
       marker: get(node, 'chapter-state'),
       title: normalized((node.querySelector('.index-title')?.textContent || '') + ' ' + label),
