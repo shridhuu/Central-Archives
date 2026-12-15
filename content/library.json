@@ -1336,6 +1336,105 @@
       "coverAlt": "Black calligraphy rises above two small figures in a steep, icy blue mountain valley.",
       "cover": "a-record-of-a-mortals-journey-to-immortality-immortal-realm.webp",
       "source": "https://www.wuxiaworld.com/novel/rmjiir"
+    },
+    {
+      "slug": "lord-of-all-realms",
+      "title": "Lord of All Realms",
+      "aliases": [
+        "LOAR",
+        "King of Myriad Domains",
+        "Wan Yu Zhi Wang",
+        "万域之王"
+      ],
+      "author": "Ni Cang Tian",
+      "authorAliases": [
+        "逆苍天",
+        "逆蒼天"
+      ],
+      "genre": "Cultivation fantasy",
+      "description": "A drop of blood lets young Nie Tian tap into powers from an age when giant spirits crossed the stars and cultivators could open new worlds. As he learns to use those powers, he starts to discover what became of the realms that age left behind.",
+      "coverAlt": "A black-haired warrior with a red scarf swings a blade beneath a stormy blue sky.",
+      "cover": "lord-of-all-realms.webp",
+      "source": "https://www.wuxiaworld.com/novel/lord-of-all-realms",
+      "editionNote": "The supplied EPUB skips chapters 445–500, 1,692–1,700, and 1,769–1,800.",
+      "volumes": [
+        {
+          "start": 1,
+          "label": "Volume 1"
+        },
+        {
+          "start": 101,
+          "label": "Volume 2"
+        },
+        {
+          "start": 201,
+          "label": "Volume 3"
+        },
+        {
+          "start": 301,
+          "label": "Volume 4"
+        },
+        {
+          "start": 401,
+          "label": "Volume 5"
+        },
+        {
+          "start": 501,
+          "label": "Volume 6"
+        },
+        {
+          "start": 601,
+          "label": "Volume 7"
+        },
+        {
+          "start": 701,
+          "label": "Volume 8"
+        },
+        {
+          "start": 801,
+          "label": "Volume 9"
+        },
+        {
+          "start": 901,
+          "label": "Volume 10"
+        },
+        {
+          "start": 1001,
+          "label": "Volume 11"
+        },
+        {
+          "start": 1101,
+          "label": "Volume 12"
+        },
+        {
+          "start": 1201,
+          "label": "Volume 13"
+        },
+        {
+          "start": 1301,
+          "label": "Volume 14"
+        },
+        {
+          "start": 1401,
+          "label": "Volume 15"
+        },
+        {
+          "start": 1501,
+          "label": "Volume 16"
+        },
+        {
+          "start": 1601,
+          "label": "Volume 17"
+        },
+        {
+          "start": 1701,
+          "label": "Volume 18"
+        },
+        {
+          "start": 1801,
+          "label": "Volume 19"
+        }
+      ]
     }
   ]
 }
