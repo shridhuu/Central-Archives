@@ -7,6 +7,9 @@ const route = novel => `novels/${novel.slug}/`;
 const chapterRoute = chapter => `chapter-${chapter.number}/`;
 const chapterTitle = chapter => chapter.label || `Chapter ${chapter.number}`;
 const siteName = 'Central Archives';
+const favicons = root => `<link rel="icon" href="${root}favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="${root}favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="${root}apple-touch-icon.png" sizes="180x180">`;
 const libraryTitle = `${siteName} | Read Web Novels Online`;
 const synopsisSentences = new Intl.Segmenter('en', { granularity: 'sentence' });
 export const siteUrl = 'https://shridhuu.github.io/Central-Archives/';
@@ -113,7 +116,7 @@ function layout({ root, title, description, socialDescription, path = '', image 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   ${pageMetadata({ title, description, socialDescription, path, image, type })}
   <title>${escape(title)}${path ? ` · ${siteName}` : ''}</title>
-  <link rel="icon" href="${root}assets/mark.svg" type="image/svg+xml">
+  ${favicons(root)}
   <link rel="alternate" type="application/rss+xml" title="Central Archives additions" href="${root}feed.xml">
   <script>try{const pref=JSON.parse(localStorage.getItem('central-archives-reading-v1'))?.settings||JSON.parse(localStorage.getItem('inkbound-settings'));if(['paper','sepia','night'].includes(pref?.theme))document.documentElement.dataset.theme=pref.theme;if(Number.isInteger(pref?.size)&&pref.size>=16&&pref.size<=28)document.documentElement.style.setProperty('--reading-size',pref.size+'px')}catch{}</script>
   <link rel="stylesheet" href="${root}assets/main.css${assetQuery}">
@@ -342,7 +345,7 @@ export function chapterShell(novel, chapter, index, bundle) {
 <title>${escape(title)} · ${siteName}</title>
 ${pageMetadata({ title, description: chapterDescription(novel, chapter), path: route(novel) + chapterRoute(chapter), image: coverImage(novel) })}
 <link rel="stylesheet" href="../../../assets/main.css${assetQuery}">
-<link rel="icon" href="../../../assets/mark.svg">
+${favicons('../../../')}
 ${adjacent(previous, 'prev')}${adjacent(next, 'next')}
 <meta name="chapter-bundle" content="../search/${escape(bundle)}" data-number="${chapter.number}">
 <script type="module" src="../../../assets/chapter-loader.js${assetQuery}"></script>
@@ -399,6 +402,7 @@ export function updatesPage(releases) {
 export function notFoundPage(basePath = '') {
   const home = /^\/(?:[\w.-]+\/)*[\w.-]+\/?$/.test(basePath) ? `${basePath.replace(/\/$/, '')}/` : '/';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page unavailable · ${siteName}</title>
+  ${favicons(home)}
   <style>body{margin:12vh auto;width:min(86%,36rem);background:#f5f2eb;color:#221e19;font:1.15rem/1.6 Georgia,serif}h1{font-size:clamp(2.5rem,7vw,4.5rem);line-height:1.05;font-weight:400}a{color:inherit}</style></head>
   <body><main><p>${siteName}</p><h1>This page is unavailable.</h1><a href="${home}">Return to the library</a></main>
   </body></html>`;

@@ -1,6 +1,7 @@
 const key = 'central-archives-reading-v1';
 export const emptyBook = () => ({ status: '', pinned: false, finished: [], bookmarks: {}, highlights: {}, listening: null });
 export const defaults = { theme: 'paper', size: 20, spacing: 'comfortable', width: 'standard', focus: false, continuous: false, rate: 1 };
+export const speechRates = [.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3];
 export const statuses = { planned: 'Plan to read', reading: 'Reading', finished: 'Finished' };
 export const root = new URL(document.body.dataset.root, location.href);
 export const count = n => Number(n).toLocaleString('en-US');
@@ -27,7 +28,7 @@ function preferences(p = {}) {
     focus: p.focus === true,
     continuous: p.continuous === true,
     chapterLanguage: ['bilingual', 'pinyin'].includes(p.chapterLanguage) ? p.chapterLanguage : 'english',
-    rate: finite(p.rate, .75, 1.75) ? p.rate : defaults.rate,
+    rate: speechRates.includes(p.rate) ? p.rate : defaults.rate,
   };
 }
 

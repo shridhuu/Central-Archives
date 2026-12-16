@@ -5,6 +5,7 @@ const version = prefix + '-v-' + assetQuery.slice(3);
 const downloads = 'central-archives-downloads-' + root.pathname;
 const shell = [
   './', 'my-shelf/', 'catalog.json', 'assets/main.css', 'assets/literata.woff2', 'assets/mark.svg',
+  'favicon.ico', 'favicon.svg', 'apple-touch-icon.png',
   'assets/site.js', 'assets/state.js', 'assets/library.js', 'assets/search.js', 'assets/reader.js',
   'assets/annotations.js', 'assets/speech.js', 'assets/offline.js', 'assets/bilingual.js',
   'assets/chapter-loader.js', 'assets/chapter-data.js', 'assets/fflate.js',

@@ -1,4 +1,4 @@
-import { change, changeBook, chapterUrl, count, state } from './state.js';
+import { change, changeBook, chapterUrl, count, speechRates, state } from './state.js';
 
 function chunkEnd(text, start) {
   const limit = 220;
@@ -74,7 +74,7 @@ function makePlayer(header) {
     </div>
     <div id="speech-options">
       <label class="field">Voice<select data-voice></select></label>
-      <label class="field">Speed<select data-speed>${[.75, 1, 1.25, 1.5, 1.75].map(rate => '<option value="' + rate + '">' + rate + '×</option>').join('')}</select></label>
+      <label class="field">Speed<select data-speed>${speechRates.map(rate => '<option value="' + rate + '">' + rate + '×</option>').join('')}</select></label>
       <button class="button button-subtle" data-restart-speech>Start chapter over</button>
       <a class="text-link" data-resume-speech>Resume saved listening position</a>
     </div>`;
