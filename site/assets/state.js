@@ -1,6 +1,6 @@
 const key = 'central-archives-reading-v1';
 export const emptyBook = () => ({ status: '', pinned: false, finished: [], bookmarks: {}, highlights: {}, listening: null });
-export const defaults = { theme: 'paper', size: 20, spacing: 'comfortable', width: 'standard', focus: false, continuous: false, rate: 1 };
+export const defaults = { theme: 'paper', size: 20, spacing: 'comfortable', width: 'standard', focus: false, continuous: false, autoplay: false, rate: 1 };
 export const speechRates = [.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3];
 export const statuses = { planned: 'Plan to read', reading: 'Reading', finished: 'Finished' };
 export const root = new URL(document.body.dataset.root, location.href);
@@ -27,6 +27,7 @@ function preferences(p = {}) {
     width: ['narrow', 'standard', 'wide'].includes(p.width) ? p.width : defaults.width,
     focus: p.focus === true,
     continuous: p.continuous === true,
+    autoplay: p.autoplay === true,
     chapterLanguage: ['bilingual', 'pinyin'].includes(p.chapterLanguage) ? p.chapterLanguage : 'english',
     rate: speechRates.includes(p.rate) ? p.rate : defaults.rate,
   };
@@ -114,6 +115,7 @@ function cleanBook(raw) {
   if (isChapter(listening?.chapter) && isChapter(listening.paragraph) && isChapter(listening.offset)) {
     const { chapter, paragraph, offset, at } = listening;
     fields.listening = { chapter, paragraph, offset, at: isoTime(at) };
+    if (listening.heading === true) fields.listening.heading = true;
   }
   fields.finished = Array.isArray(raw.finished) ? [...new Set(raw.finished.filter(isChapter))] : [];
   fields.bookmarks = Object.fromEntries(chapterEntries(raw.bookmarks).filter(([, item]) => item && typeof item === 'object').map(([n, item]) => [n, {

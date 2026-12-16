@@ -442,6 +442,9 @@ main { flex: 1; }
 #speech-options { flex-wrap: wrap; align-items: end; padding: 0 0 .8rem; }
 #speech-options .field:first-child { flex: 1 1 10rem; }
 #speech-options .field:nth-child(2) { width: 6rem; }
+#speech-options .check-option { flex-basis: 100%; cursor: pointer; }
+#speech-options .check-option input { margin: 0; }
+.chapter-heading.speaking { color: var(--accent); }
 #speech-options :is(.button, .text-link) { min-height: 2.75rem; }
 .chapter-text .speaking { position: relative; isolation: isolate; }
 .chapter-text .speaking::before {

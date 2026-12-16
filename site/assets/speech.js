@@ -20,25 +20,17 @@ function lineAt(paragraph, offset) {
   }
 }
 
-// Word events can be missing or arrive in bursts. Keep each utterance on
-// one rendered line, even for voices which sometimes report word positions.
-function lineEnd(paragraph, text, start) {
-  const { top } = lineAt(paragraph, start);
-  const end = text.length;
-  if (lineAt(paragraph, end - 1).top === top) return end;
-  let lo = start + 1;
-  let hi = end - 1;
-  while (lo < hi) {
-    const mid = Math.floor((lo + hi) / 2);
-    if (lineAt(paragraph, mid).top === top) lo = mid + 1;
-    else hi = mid;
+// Keep normal paragraphs intact. Bound long utterances for speech engines
+// that time out, preferring sentence and clause endings over arbitrary cuts.
+function speechEnd(text, start) {
+  const limit = 240;
+  if (text.length - start <= limit) return text.length;
+  const sample = text.slice(start, start + limit);
+  for (const pattern of [/[.!?…]["'”’)]*\s+|[。！？]/g, /[,;:—]\s+/g, /\s+/g]) {
+    const match = Array.from(sample.matchAll(pattern)).at(-1);
+    if (match && match.index > 0) return start + match.index + match[0].length;
   }
-  // Keep an ordinary hyphenated word together without pulling a long run
-  // of unspaced text (for instance, Chinese) onto the same line.
-  if (text[lo - 1] === '-') lo += text.slice(lo).match(/^[a-z]+/i)?.[0].length || 0;
-  if (/[\uDC00-\uDFFF]/.test(text[lo])) lo++;
-  while (lo < text.length && /\s/.test(text[lo])) lo++;
-  return lo;
+  return start + limit - Number(/[\uDC00-\uDFFF]/.test(text[start + limit]));
 }
 
 function makePlayer(header) {
@@ -75,6 +67,7 @@ function makePlayer(header) {
     <div id="speech-options">
       <label class="field">Voice<select data-voice></select></label>
       <label class="field">Speed<select data-speed>${speechRates.map(rate => '<option value="' + rate + '">' + rate + '×</option>').join('')}</select></label>
+      <label class="check-option"><input type="checkbox" data-speech-autoplay> Autoplay next chapter</label>
       <button class="button button-subtle" data-restart-speech>Start chapter over</button>
       <a class="text-link" data-resume-speech>Resume saved listening position</a>
     </div>`;
@@ -90,6 +83,7 @@ export function setupSpeech(stream, slug, loadAdjacent) {
   const player = makePlayer(header);
   const voice = player.querySelector('[data-voice]');
   const speed = player.querySelector('[data-speed]');
+  const autoplay = player.querySelector('[data-speech-autoplay]');
   const status = player.querySelector('[data-speech-status]');
   const play = player.querySelector('[data-play-speech]');
   const pause = player.querySelector('[data-pause-speech]');
@@ -108,6 +102,7 @@ export function setupSpeech(stream, slug, loadAdjacent) {
     toggle.setAttribute('aria-expanded', String(show));
     player.querySelector('[data-rate]').textContent = speed.value + '×';
     toggle.setAttribute('aria-label', 'Voice and speed, ' + speed.value + '×');
+    refreshLine();
   }
 
   function clearLine() {
@@ -116,15 +111,20 @@ export function setupSpeech(stream, slug, loadAdjacent) {
     highlighted = null;
   }
 
-  function follow(paragraph = cursor.paragraphs[cursor.paragraph], offset = cursor.offset) {
+  function follow(paragraph = cursor.paragraph === -1 ? cursor.heading : cursor.paragraphs[cursor.paragraph], offset = cursor.offset) {
     if (!paragraph) return;
-    const { top, height } = lineAt(paragraph, offset);
     highlightedOffset = offset;
     if (paragraph !== highlighted) {
       clearLine();
       highlighted = paragraph;
       paragraph.classList.add('speaking');
     }
+    if (paragraph === cursor.heading) {
+      const top = header.getBoundingClientRect().bottom;
+      scrollBy(0, cursor.node.getBoundingClientRect().top - top - 24);
+      return;
+    }
+    const { top, height } = lineAt(paragraph, offset);
     paragraph.style.setProperty('--spoken-top', top + 'px');
     const y = paragraph.getBoundingClientRect().top + top;
     const above = header.getBoundingClientRect().bottom;
@@ -140,6 +140,8 @@ export function setupSpeech(stream, slug, loadAdjacent) {
   let running;
   let seeking;
   let utterance;
+  let estimateTimer;
+  const wordDurations = new Map();
   let lastSaved;
   let continuing = false;
   let finished = false;
@@ -154,15 +156,16 @@ export function setupSpeech(stream, slug, loadAdjacent) {
   function buttons(message) {
     const focused = document.activeElement;
     play.hidden = Boolean(running);
-    play.title = finished ? 'Play again' : continuing ? 'Resume listening' : 'Play';
+    const atEnd = cursor && cursor.paragraph === cursor.paragraphs.length;
+    play.title = finished ? 'Play again' : atEnd ? 'Play next chapter' : continuing ? 'Resume listening' : 'Play';
     play.setAttribute('aria-label', play.title);
     pause.hidden = !running;
     play.disabled = Boolean(seeking);
-    previous.disabled = Boolean(seeking) || !cursor || (cursor.paragraph === 0 && !cursor.node.querySelector('[data-turn="prev"]'));
-    next.disabled = Boolean(seeking) || !cursor || cursor.paragraph >= cursor.paragraphs.length ||
-      (cursor.paragraph === cursor.paragraphs.length - 1 && !cursor.node.querySelector('[data-turn="next"]'));
+    previous.disabled = Boolean(seeking) || !cursor || (cursor.paragraph === -1 && !cursor.node.querySelector('[data-turn="prev"]'));
+    next.disabled = Boolean(seeking) || !cursor || (running && atEnd) ||
+      (cursor.paragraph >= cursor.paragraphs.length - 1 && !cursor.node.querySelector('[data-turn="next"]'));
     if (focused === play || focused === pause) (running ? pause : play).focus({ preventScroll: true });
-    restart.hidden = Boolean(running || seeking) || !(cursor?.paragraph || cursor?.offset);
+    restart.hidden = Boolean(running || seeking) || !cursor || cursor.paragraph === -1;
     const prior = !running && state().books[slug]?.listening;
     resumeLink.hidden = Boolean(running) || !prior || prior.chapter === cursor?.chapter;
     if (!resumeLink.hidden) {
@@ -172,15 +175,18 @@ export function setupSpeech(stream, slug, loadAdjacent) {
   }
 
   function save() {
-    const { chapter, paragraph, offset } = cursor;
-    if (lastSaved?.chapter === chapter && lastSaved.paragraph === paragraph && lastSaved.offset === offset) return true;
-    const position = { chapter, paragraph, offset, at: Date.now() };
+    const { chapter, offset } = cursor;
+    const paragraph = Math.max(0, cursor.paragraph);
+    const heading = cursor.paragraph === -1;
+    if (lastSaved?.chapter === chapter && lastSaved.paragraph === paragraph && lastSaved.offset === offset && lastSaved.heading === heading) return true;
+    const position = { chapter, paragraph, offset, heading, at: Date.now() };
     const stored = changeBook(slug, book => { book.listening = position; });
     if (stored) lastSaved = position;
     return stored;
   }
 
   function interrupt() {
+    clearTimeout(estimateTimer);
     seeking?.abort();
     seeking = null;
     running?.abort();
@@ -199,15 +205,23 @@ export function setupSpeech(stream, slug, loadAdjacent) {
     else clearLine();
   }
 
-  function setChapter(node, paragraph = 0, offset = 0) {
+  // -1 represents the heading internally. Keep saved paragraph indices
+  // zero-based so existing listening positions still point to the same text.
+  function setChapter(node, paragraph = -1, offset = 0) {
     const paragraphs = [...node.querySelectorAll('[data-paragraph]')];
-    const index = Number.isInteger(paragraph) && paragraph >= 0 && paragraph <= paragraphs.length ? paragraph : 0;
+    const index = Number.isInteger(paragraph) && paragraph >= 0 && paragraph <= paragraphs.length ? paragraph : -1;
     const start = Number.isInteger(offset) && offset > 0 && offset < (paragraphs[index]?.textContent.length || 0) ? offset : 0;
     const chapter = Number(node.dataset.number);
-    cursor = { node, chapter, label: node.dataset.label || 'Chapter ' + count(chapter), paragraphs, paragraph: index, offset: start };
+    const label = node.dataset.label || 'Chapter ' + count(chapter);
+    const heading = node.querySelector('.chapter-heading');
+    const title = node.dataset.title;
+    const intro = !title || title === label ? label : label + '. ' + title;
+    cursor = { node, chapter, label, heading, intro, paragraphs, paragraph: index, offset: start };
   }
 
   function position() {
+    if (cursor.paragraph === -1) return cursor.label + ' · Title';
+    if (cursor.paragraph === cursor.paragraphs.length) return 'End of ' + cursor.label;
     return cursor.label + ' · Paragraph ' + (cursor.paragraph + 1) + '/' + cursor.paragraphs.length;
   }
 
@@ -216,7 +230,7 @@ export function setupSpeech(stream, slug, loadAdjacent) {
     interrupt();
     if (playing) running = new AbortController();
     const target = cursor.paragraph + step;
-    if (target < 0 || target >= cursor.paragraphs.length) {
+    if (target < -1 || target >= cursor.paragraphs.length) {
       const direction = step < 0 ? 'prev' : 'next';
       const request = new AbortController();
       seeking = request;
@@ -248,10 +262,14 @@ export function setupSpeech(stream, slug, loadAdjacent) {
     }
   }
 
-  async function speak(signal) {
+  async function speak(signal, advance = false) {
     save();
     if (cursor.paragraph === cursor.paragraphs.length) {
       clearLine();
+      if (!advance && !autoplay.checked && cursor.node.querySelector('[data-turn="next"]')) {
+        halt('End of ' + cursor.label + ' · Press play for the next chapter.');
+        return;
+      }
       buttons('Loading the next chapter…');
       let next;
       try {
@@ -276,37 +294,63 @@ export function setupSpeech(stream, slug, loadAdjacent) {
       return speak(signal);
     }
 
-    // Keep the previous position visible until the next line starts.
+    // Keep the previous position visible until the voice starts.
     buttons(highlighted ? status.textContent : position());
-    const paragraph = cursor.paragraphs[cursor.paragraph];
-    const text = paragraph.textContent;
+    const title = cursor.paragraph === -1;
+    const text = title ? cursor.intro : cursor.paragraphs[cursor.paragraph].textContent;
     const start = cursor.offset;
-    const end = lineEnd(paragraph, text, start);
-    const current = new SpeechSynthesisUtterance(text.slice(start, end));
+    const end = title ? text.length : speechEnd(text, start);
+    // Preserve string offsets for word events while removing hard wraps.
+    const current = new SpeechSynthesisUtterance(text.slice(start, end).replace(/[\r\n]/g, ' '));
     current.voice = voices.find(item => item.voiceURI === voice.value) || null;
     current.lang = current.voice?.lang || 'en';
     current.rate = Number(speed.value) || 1;
     utterance = current;
-    // Do not advance the marker while a voice is still buffering the line.
-    let started = false;
-    function showLine() {
-      if (utterance !== current || started) return;
-      started = true;
+    // Some voices only report start/end. Estimate the visual position
+    // between those events, learning the selected voice's pace as it plays.
+    // Reported word positions always take priority over the estimate.
+    const key = voice.value + ':' + current.rate;
+    const words = title ? [] : Array.from(current.text.matchAll(/\S+/g));
+    const ms = wordDurations.get(key) ?? 340 / current.rate;
+    let startedAt;
+    let lastBoundary = -1;
+    function estimate() {
+      if (utterance !== current || lastBoundary > 0) return;
+      const elapsed = performance.now() - startedAt;
+      const index = Math.min(words.length - 1, Math.floor(elapsed / ms));
+      if (index > 0) {
+        cursor.offset = start + words[index].index;
+        follow();
+      }
+      if (index + 1 < words.length) estimateTimer = setTimeout(estimate, (index + 1) * ms - elapsed);
+    }
+    function begin() {
+      if (utterance !== current || startedAt !== undefined) return;
+      startedAt = performance.now();
       if (status.textContent !== position()) buttons(position());
       follow();
+      if (words.length > 1) estimateTimer = setTimeout(estimate, ms);
     }
-    current.onstart = showLine;
+    current.onstart = begin;
     current.onboundary = event => {
-      if (utterance !== current || !Number.isInteger(event.charIndex) || event.charIndex < 0) return;
+      if (utterance !== current || !Number.isInteger(event.charIndex) || event.charIndex <= lastBoundary) return;
+      begin();
+      if (title || event.name === 'sentence') return;
       const offset = start + event.charIndex;
-      if (offset < cursor.offset || offset >= end) return;
+      if (offset >= end) return;
+      lastBoundary = event.charIndex;
+      if (lastBoundary > 0) clearTimeout(estimateTimer);
       cursor.offset = offset;
-      if (!started) showLine();
-      else if (offset !== highlightedOffset) follow();
+      if (offset !== highlightedOffset) follow();
       if (Date.now() - (lastSaved?.at || 0) > 2000) save();
     };
     current.onend = () => {
       if (utterance !== current) return;
+      clearTimeout(estimateTimer);
+      if (startedAt !== undefined && words.length >= 8) {
+        const observed = (performance.now() - startedAt) / words.length;
+        if (observed > ms * .5 && observed < ms * 2) wordDurations.set(key, ms * .6 + observed * .4);
+      }
       utterance = null;
       cursor.offset = end;
       if (end === text.length) {
@@ -332,7 +376,7 @@ export function setupSpeech(stream, slug, loadAdjacent) {
     expand(false);
     running = new AbortController();
     continuing = true;
-    speak(running.signal);
+    speak(running.signal, true);
   }
 
   function open(node) {
@@ -346,10 +390,10 @@ export function setupSpeech(stream, slug, loadAdjacent) {
     continuing = saved?.chapter === Number(node.dataset.number);
     finished = false;
     lastSaved = null;
-    const above = header.getBoundingClientRect().bottom;
-    const visible = Array.from(node.querySelectorAll('[data-paragraph]')).findIndex(p => p.getBoundingClientRect().bottom > above + 20);
-    setChapter(node, continuing ? saved.paragraph : Math.max(0, visible), continuing ? saved.offset : 0);
+    if (continuing && !saved.heading) setChapter(node, saved.paragraph, saved.offset);
+    else setChapter(node);
     loadVoices();
+    autoplay.checked = state().settings.autoplay === true;
     speed.value = String(state().settings.rate);
     if (!speed.value) speed.value = '1';
     player.hidden = false;
@@ -374,6 +418,7 @@ export function setupSpeech(stream, slug, loadAdjacent) {
   next.addEventListener('click', () => skip(1));
   stop.addEventListener('click', close);
   toggle.addEventListener('click', () => expand(options.hidden));
+  autoplay.addEventListener('change', () => { change(s => { s.settings.autoplay = autoplay.checked; }); });
   restart.addEventListener('click', () => {
     setChapter(cursor.node);
     start();
@@ -386,7 +431,7 @@ export function setupSpeech(stream, slug, loadAdjacent) {
     }
     if (!utterance) return;
     // An active utterance keeps its initial rate. Reissue from the last
-    // spoken word, or from the line start if the voice has no word events.
+    // spoken word, or the estimated word if the voice has no word events.
     interrupt();
     running = new AbortController();
     speak(running.signal);
