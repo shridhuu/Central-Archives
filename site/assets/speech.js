@@ -1,23 +1,57 @@
 import { change, changeBook, chapterUrl, count, speechRates, state } from './state.js';
 
-// A saved highlight can split a paragraph across several text nodes. Measure
-// the spoken character without changing those nodes or the reader's selection.
-function lineAt(paragraph, offset) {
+const segmenter = typeof Intl.Segmenter === 'function'
+  ? new Intl.Segmenter('en', { granularity: 'sentence' }) : null;
+
+// Use the full paragraph even when playback resumes within a sentence or
+// the speech engine needs several utterances to finish it.
+function sentencesIn(paragraph) {
+  const text = paragraph.textContent.replace(/[\r\n]/g, ' ').trimEnd();
+  const parts = segmenter ? segmenter.segment(text)
+    : text.matchAll(/.+?(?:[.!?…]+["'”’)]*(?=\s|$)|[。！？]+[”’」』]*|$)\s*/gu);
+  const sentences = [];
+  let start = 0;
+  for (const part of parts) {
+    const segment = part.segment ?? part[0];
+    const trimmed = segment.trimEnd();
+    const end = part.index + trimmed.length;
+    if (end < text.length && /\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St)\.$/i.test(trimmed)) continue;
+    sentences.push({ start, end });
+    start = part.index + segment.length;
+  }
+  return sentences;
+}
+
+// Personal highlights can split the sentence across several text nodes.
+// Leave those nodes and the reader's own text selection untouched.
+function textRange(paragraph, start, end) {
   const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+  const range = new Range();
+  let offset = 0;
   while (walker.nextNode()) {
     const node = walker.currentNode;
-    if (offset >= node.length) {
-      offset -= node.length;
-      continue;
+    const limit = offset + node.length;
+    if (start >= offset && start < limit) range.setStart(node, start - offset);
+    if (end <= limit) {
+      range.setEnd(node, end - offset);
+      return range;
     }
-    const range = new Range();
-    range.setStart(node, offset);
-    range.setEnd(node, offset + 1);
-    const rect = range.getBoundingClientRect();
-    const height = parseFloat(getComputedStyle(paragraph).lineHeight);
-    const y = rect.top + rect.height / 2 - paragraph.getBoundingClientRect().top;
-    return { top: Math.floor(y / height) * height, height };
+    offset = limit;
   }
+}
+
+const nativeHighlight = Boolean(window.CSS?.highlights && window.Highlight);
+
+function paintSentence(paragraph, range) {
+  if (nativeHighlight) {
+    CSS.highlights.set('spoken-sentence', new Highlight(range));
+    return;
+  }
+  // Older browsers can paint the same fragments behind the text.
+  const box = paragraph.getBoundingClientRect();
+  const backgrounds = Array.from(range.getClientRects(), rect =>
+    `linear-gradient(var(--spoken-fill), var(--spoken-fill)) ${rect.left - box.left}px ${rect.top - box.top}px / ${rect.width}px ${rect.height}px no-repeat`);
+  paragraph.style.background = backgrounds.join(', ');
 }
 
 // Keep normal paragraphs intact. Bound long utterances for speech engines
@@ -96,18 +130,31 @@ export function setupSpeech(stream, slug, loadAdjacent) {
   const options = player.querySelector('#speech-options');
   let highlighted;
   let highlightedOffset;
+  let sentences;
+  let activeSentence;
+  let activeRange;
+  const annotations = new MutationObserver(() => {
+    // Saving or deleting a note rebuilds the paragraph's text nodes.
+    activeRange = null;
+    refreshHighlight();
+  });
 
   function expand(show) {
     options.hidden = !show;
     toggle.setAttribute('aria-expanded', String(show));
     player.querySelector('[data-rate]').textContent = speed.value + '×';
     toggle.setAttribute('aria-label', 'Voice and speed, ' + speed.value + '×');
-    refreshLine();
+    refreshHighlight();
   }
 
-  function clearLine() {
-    highlighted?.style.removeProperty('--spoken-top');
+  function clearHighlight() {
+    annotations.disconnect();
+    if (nativeHighlight) CSS.highlights.delete('spoken-sentence');
+    else highlighted?.style.removeProperty('background');
     highlighted?.classList.remove('speaking');
+    activeSentence = null;
+    activeRange = null;
+    sentences = null;
     highlighted = null;
   }
 
@@ -115,23 +162,35 @@ export function setupSpeech(stream, slug, loadAdjacent) {
     if (!paragraph) return;
     highlightedOffset = offset;
     if (paragraph !== highlighted) {
-      clearLine();
+      clearHighlight();
       highlighted = paragraph;
       paragraph.classList.add('speaking');
+      if (paragraph !== cursor.heading) {
+        sentences = sentencesIn(paragraph);
+        annotations.observe(paragraph, { childList: true });
+      }
     }
     if (paragraph === cursor.heading) {
       const top = header.getBoundingClientRect().bottom;
       scrollBy(0, cursor.node.getBoundingClientRect().top - top - 24);
       return;
     }
-    const { top, height } = lineAt(paragraph, offset);
-    paragraph.style.setProperty('--spoken-top', top + 'px');
-    const y = paragraph.getBoundingClientRect().top + top;
+    const sentence = sentences.findLast(item => item.start <= offset);
+    if (!sentence) return;
+    if (activeSentence !== sentence || !activeRange) {
+      activeSentence = sentence;
+      activeRange = textRange(paragraph, sentence.start, sentence.end);
+      paintSentence(paragraph, activeRange);
+    }
     const above = header.getBoundingClientRect().bottom;
     const space = innerHeight - above;
-    const margin = Math.min(space * .16, 2 * height);
-    if (y < above + margin || y + height > innerHeight - margin) {
-      scrollBy(0, y - above - (space - height) * .32);
+    let rect = activeRange.getBoundingClientRect();
+    // Keep the whole sentence in view. For a sentence taller than the
+    // viewport, scroll with the spoken word while keeping the same highlight.
+    if (rect.height > space) rect = textRange(paragraph, offset, offset + 1).getBoundingClientRect();
+    const margin = Math.min(36, (space - rect.height) * .2);
+    if (rect.top < above + margin || rect.bottom > innerHeight - margin) {
+      scrollBy(0, rect.top - above - (space - rect.height) * .32);
     }
   }
 
@@ -202,7 +261,7 @@ export function setupSpeech(stream, slug, loadAdjacent) {
     interrupt();
     buttons(saved ? message : message + ' This browser could not save your position.');
     if (paused && highlighted) follow();
-    else clearLine();
+    else clearHighlight();
   }
 
   // -1 represents the heading internally. Keep saved paragraph indices
@@ -253,7 +312,7 @@ export function setupSpeech(stream, slug, loadAdjacent) {
     finished = false;
     continuing = true;
     if (playing) {
-      clearLine();
+      clearHighlight();
       speak(running.signal);
     } else {
       const saved = save();
@@ -265,7 +324,7 @@ export function setupSpeech(stream, slug, loadAdjacent) {
   async function speak(signal, advance = false) {
     save();
     if (cursor.paragraph === cursor.paragraphs.length) {
-      clearLine();
+      clearHighlight();
       if (!advance && !autoplay.checked && cursor.node.querySelector('[data-turn="next"]')) {
         halt('End of ' + cursor.label + ' · Press play for the next chapter.');
         return;
@@ -313,10 +372,11 @@ export function setupSpeech(stream, slug, loadAdjacent) {
     const words = title ? [] : Array.from(current.text.matchAll(/\S+/g));
     const ms = wordDurations.get(key) ?? 340 / current.rate;
     let startedAt;
+    let estimateOrigin;
     let lastBoundary = -1;
     function estimate() {
       if (utterance !== current || lastBoundary > 0) return;
-      const elapsed = performance.now() - startedAt;
+      const elapsed = performance.now() - estimateOrigin;
       const index = Math.min(words.length - 1, Math.floor(elapsed / ms));
       if (index > 0) {
         cursor.offset = start + words[index].index;
@@ -327,6 +387,7 @@ export function setupSpeech(stream, slug, loadAdjacent) {
     function begin() {
       if (utterance !== current || startedAt !== undefined) return;
       startedAt = performance.now();
+      estimateOrigin = startedAt;
       if (status.textContent !== position()) buttons(position());
       follow();
       if (words.length > 1) estimateTimer = setTimeout(estimate, ms);
@@ -335,11 +396,19 @@ export function setupSpeech(stream, slug, loadAdjacent) {
     current.onboundary = event => {
       if (utterance !== current || !Number.isInteger(event.charIndex) || event.charIndex <= lastBoundary) return;
       begin();
-      if (title || event.name === 'sentence') return;
-      const offset = start + event.charIndex;
+      if (title) return;
+      let offset = start + event.charIndex;
       if (offset >= end) return;
-      lastBoundary = event.charIndex;
-      if (lastBoundary > 0) clearTimeout(estimateTimer);
+      if (event.name === 'sentence') {
+        // Sentence-only voices can correct our estimated word position.
+        const index = words.findIndex(word => word.index >= event.charIndex);
+        if (index < 0) return;
+        offset = start + words[index].index;
+        estimateOrigin = performance.now() - index * ms;
+      } else {
+        lastBoundary = event.charIndex;
+        if (lastBoundary > 0) clearTimeout(estimateTimer);
+      }
       cursor.offset = offset;
       if (offset !== highlightedOffset) follow();
       if (Date.now() - (lastSaved?.at || 0) > 2000) save();
@@ -441,17 +510,18 @@ export function setupSpeech(stream, slug, loadAdjacent) {
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !player.hidden && !document.querySelector('dialog[open]')) close();
   });
-  function refreshLine() {
+  function refreshHighlight() {
+    if (!nativeHighlight) activeRange = null;
     if (highlighted) follow(highlighted, highlightedOffset);
   }
-  const observer = new ResizeObserver(refreshLine);
+  const observer = new ResizeObserver(refreshHighlight);
   observer.observe(header);
   observer.observe(stream);
-  window.addEventListener('resize', refreshLine);
+  window.addEventListener('resize', refreshHighlight);
   window.addEventListener('pagehide', () => halt('Stopped.'));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && running) save();
-    if (!document.hidden) refreshLine();
+    if (!document.hidden) refreshHighlight();
   });
   synth.addEventListener('voiceschanged', loadVoices);
   return { supported, open };

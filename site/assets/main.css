@@ -446,18 +446,9 @@ main { flex: 1; }
 #speech-options .check-option input { margin: 0; }
 .chapter-heading.speaking { color: var(--accent); }
 #speech-options :is(.button, .text-link) { min-height: 2.75rem; }
-.chapter-text .speaking { position: relative; isolation: isolate; }
-.chapter-text .speaking::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  top: var(--spoken-top);
-  height: 1lh;
-  inset-inline: -.5em;
-  border-inline-start: 3px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 17%, transparent);
-}
+.chapter-text { --spoken-fill: rgba(163, 80, 48, .2); }
+[data-theme="night"] .chapter-text { --spoken-fill: rgba(246, 186, 152, .23); }
+.chapter-text ::highlight(spoken-sentence) { background-color: var(--spoken-fill); }
 @media (max-width: 41rem) {
   .speech-controls { gap: .25rem; }
   [data-speech-options] { padding-inline: .5rem; gap: .35rem; }
