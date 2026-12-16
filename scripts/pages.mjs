@@ -323,13 +323,6 @@ export function chapterPage(novel, chapter, index, translation = '') {
         <div class="dialog-actions"><button type="submit" class="button">Save</button>${action('remove-passage', 'Remove')}${action('close-passage', 'Cancel')}</div>
       </form>
     </dialog>
-    <dialog class="settings" data-speech aria-labelledby="speech-title">
-      <div class="settings-heading"><h2 id="speech-title">Read aloud</h2><form method="dialog"><button class="icon-button" aria-label="Close read aloud">${icon('close')}</button></form></div>
-      <label class="field">Voice<select data-voice><option value="">System default</option></select></label>
-      <label class="field">Speed<select data-speed><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option></select></label>
-      <div class="dialog-actions">${action('play-speech', 'Play')}${action('pause-speech', 'Pause')}${action('stop-speech', 'Stop')}</div>
-      <p class="small-note" data-speech-status role="status"></p>
-    </dialog>
   </main>`;
   return layout({
     root, title: `${caption}${heading !== caption ? `: ${heading}` : ''} · ${novel.title}`,

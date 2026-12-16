@@ -16,7 +16,17 @@ export function setupReader(stream) {
   const tail = document.querySelector('[data-reader-tail]');
   const entries = [];
   const downloads = new Set();
-  const speech = setupSpeech(stream, slug, loadNext);
+  const speech = setupSpeech(stream, slug, async (node, signal) => {
+    const next = await loadNext(node, signal);
+    if (!next || signal.aborted) return null;
+    const entry = await attach(next);
+    if (!signal.aborted) {
+      const top = document.querySelector('.site-header').getBoundingClientRect().bottom;
+      scrollBy(0, entry.node.getBoundingClientRect().top - top);
+      refresh();
+    }
+    return entry.node;
+  });
   const showLanguage = setupBilingual(stream);
   const openListening = speech.supported && location.hash === '#listen';
   const annotations = setupAnnotations(stream, slug, announce);
@@ -158,6 +168,21 @@ export function setupReader(stream) {
     return next;
   }
 
+  // Narration and continuous reading can request the same chapter concurrently.
+  async function attach(next) {
+    const existing = entries.find(entry => entry.number === Number(next.dataset.number));
+    if (existing) return existing;
+    const heading = next.querySelector('h1');
+    const subheading = document.createElement('h2');
+    subheading.className = heading.className;
+    subheading.textContent = heading.textContent;
+    heading.replaceWith(subheading);
+    stream.append(next);
+    const entry = add(next);
+    await showLanguage?.(next);
+    return entry;
+  }
+
   async function appendNext() {
     const last = entries.at(-1);
     if (loading || failed || !last.next) return;
@@ -165,15 +190,7 @@ export function setupReader(stream) {
     tail.textContent = 'Loading next chapter…';
     try {
       const next = await loadNext(last.node);
-      if (!continuous || !next || stream.contains(next)) return;
-      const heading = next.querySelector('h1');
-      const subheading = document.createElement('h2');
-      subheading.className = heading.className;
-      subheading.textContent = heading.textContent;
-      heading.replaceWith(subheading);
-      stream.append(next);
-      add(next);
-      showLanguage?.(next);
+      if (continuous && next) await attach(next);
     } catch {
       if (continuous) {
         failed = true;
@@ -241,7 +258,7 @@ export function setupReader(stream) {
   });
 
   window.addEventListener('scroll', () => {
-    if (ready && !trackingReading && Math.abs(scrollY - previousScroll) > 1 && !document.querySelector('[data-speech][open]')) {
+    if (ready && !trackingReading && Math.abs(scrollY - previousScroll) > 1 && !document.querySelector('[data-speech]:not([hidden])')) {
       trackingReading = true;
       save(true);
     }
