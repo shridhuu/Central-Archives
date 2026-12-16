@@ -1,15 +1,5 @@
 import { change, changeBook, chapterUrl, count, speechRates, state } from './state.js';
 
-function chunkEnd(text, start) {
-  const limit = 220;
-  if (text.length - start <= limit) return text.length;
-  const sample = text.slice(start, start + limit);
-  const sentence = Array.from(sample.matchAll(/[.!?…]["')\]]*\s+/g)).at(-1);
-  if (sentence?.index >= 100) return start + sentence.index + sentence[0].length;
-  const space = sample.search(/\s+\S*$/);
-  return start + (space >= 100 ? space + 1 : limit);
-}
-
 // A saved highlight can split a paragraph across several text nodes. Measure
 // the spoken character without changing those nodes or the reader's selection.
 function lineAt(paragraph, offset) {
@@ -30,9 +20,11 @@ function lineAt(paragraph, offset) {
   }
 }
 
-// A voice without word events only tells us when the utterance ends. Give it
-// one displayed line at a time until it demonstrates word timing support.
-function lineEnd(paragraph, text, start, end, top) {
+// Word events can be missing or arrive in bursts. Keep each utterance on
+// one rendered line, even for voices which sometimes report word positions.
+function lineEnd(paragraph, text, start) {
+  const { top } = lineAt(paragraph, start);
+  const end = text.length;
   if (lineAt(paragraph, end - 1).top === top) return end;
   let lo = start + 1;
   let hi = end - 1;
@@ -41,8 +33,10 @@ function lineEnd(paragraph, text, start, end, top) {
     if (lineAt(paragraph, mid).top === top) lo = mid + 1;
     else hi = mid;
   }
-  // Avoid splitting a word at a hyphen, a soft wrap or a surrogate pair.
-  while (lo < end && !/\s/.test(text[lo - 1]) && !/\s/.test(text[lo])) lo++;
+  // Keep an ordinary hyphenated word together without pulling a long run
+  // of unspaced text (for instance, Chinese) onto the same line.
+  if (text[lo - 1] === '-') lo += text.slice(lo).match(/^[a-z]+/i)?.[0].length || 0;
+  if (/[\uDC00-\uDFFF]/.test(text[lo])) lo++;
   while (lo < text.length && /\s/.test(text[lo])) lo++;
   return lo;
 }
@@ -57,11 +51,17 @@ function makePlayer(header) {
   player.setAttribute('aria-label', 'Read aloud');
   player.innerHTML = `
     <div class="speech-controls">
+      <button class="icon-button" data-prev-speech aria-label="Previous paragraph" title="Previous paragraph">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 5h2v14H4zm16 0L8 12l12 7z"/></svg>
+      </button>
       <button class="icon-button" data-play-speech aria-label="Play" title="Play">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>
       </button>
       <button class="icon-button" data-pause-speech aria-label="Pause" title="Pause" hidden>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+      </button>
+      <button class="icon-button" data-next-speech aria-label="Next paragraph" title="Next paragraph">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18 5h2v14h-2zM4 5l12 7-12 7z"/></svg>
       </button>
       <p class="small-note" data-speech-status role="status"></p>
       <button class="button button-subtle" data-speech-options aria-controls="speech-options" aria-expanded="true" title="Voice and speed">
@@ -82,7 +82,7 @@ function makePlayer(header) {
   return player;
 }
 
-export function setupSpeech(stream, slug, loadNext) {
+export function setupSpeech(stream, slug, loadAdjacent) {
   const supported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
   if (!supported) return { supported };
   const synth = window.speechSynthesis;
@@ -93,13 +93,15 @@ export function setupSpeech(stream, slug, loadNext) {
   const status = player.querySelector('[data-speech-status]');
   const play = player.querySelector('[data-play-speech]');
   const pause = player.querySelector('[data-pause-speech]');
+  const previous = player.querySelector('[data-prev-speech]');
+  const next = player.querySelector('[data-next-speech]');
   const stop = player.querySelector('[data-stop-speech]');
   const restart = player.querySelector('[data-restart-speech]');
   const resumeLink = player.querySelector('[data-resume-speech]');
   const toggle = player.querySelector('[data-speech-options]');
   const options = player.querySelector('#speech-options');
-  const timedVoices = new Set();
   let highlighted;
+  let highlightedOffset;
 
   function expand(show) {
     options.hidden = !show;
@@ -114,10 +116,10 @@ export function setupSpeech(stream, slug, loadNext) {
     highlighted = null;
   }
 
-  function follow() {
-    const paragraph = cursor.paragraphs[cursor.paragraph];
+  function follow(paragraph = cursor.paragraphs[cursor.paragraph], offset = cursor.offset) {
     if (!paragraph) return;
-    const { top, height } = lineAt(paragraph, cursor.offset);
+    const { top, height } = lineAt(paragraph, offset);
+    highlightedOffset = offset;
     if (paragraph !== highlighted) {
       clearLine();
       highlighted = paragraph;
@@ -131,12 +133,12 @@ export function setupSpeech(stream, slug, loadNext) {
     if (y < above + margin || y + height > innerHeight - margin) {
       scrollBy(0, y - above - (space - height) * .32);
     }
-    return top;
   }
 
   let voices = [];
   let cursor;
   let running;
+  let seeking;
   let utterance;
   let lastSaved;
   let continuing = false;
@@ -155,8 +157,12 @@ export function setupSpeech(stream, slug, loadNext) {
     play.title = finished ? 'Play again' : continuing ? 'Resume listening' : 'Play';
     play.setAttribute('aria-label', play.title);
     pause.hidden = !running;
+    play.disabled = Boolean(seeking);
+    previous.disabled = Boolean(seeking) || !cursor || (cursor.paragraph === 0 && !cursor.node.querySelector('[data-turn="prev"]'));
+    next.disabled = Boolean(seeking) || !cursor || cursor.paragraph >= cursor.paragraphs.length ||
+      (cursor.paragraph === cursor.paragraphs.length - 1 && !cursor.node.querySelector('[data-turn="next"]'));
     if (focused === play || focused === pause) (running ? pause : play).focus({ preventScroll: true });
-    restart.hidden = Boolean(running) || !(cursor?.paragraph || cursor?.offset);
+    restart.hidden = Boolean(running || seeking) || !(cursor?.paragraph || cursor?.offset);
     const prior = !running && state().books[slug]?.listening;
     resumeLink.hidden = Boolean(running) || !prior || prior.chapter === cursor?.chapter;
     if (!resumeLink.hidden) {
@@ -174,14 +180,20 @@ export function setupSpeech(stream, slug, loadNext) {
     return stored;
   }
 
-  function halt(message, paused = false) {
-    const saved = !running || save();
+  function interrupt() {
+    seeking?.abort();
+    seeking = null;
     running?.abort();
     running = null;
     if (utterance) {
       utterance = null;
       synth.cancel();
     }
+  }
+
+  function halt(message, paused = false) {
+    const saved = !running || save();
+    interrupt();
     buttons(saved ? message : message + ' This browser could not save your position.');
     if (paused && highlighted) follow();
     else clearLine();
@@ -199,6 +211,43 @@ export function setupSpeech(stream, slug, loadNext) {
     return cursor.label + ' · Paragraph ' + (cursor.paragraph + 1) + '/' + cursor.paragraphs.length;
   }
 
+  async function skip(step) {
+    const playing = Boolean(running);
+    interrupt();
+    if (playing) running = new AbortController();
+    const target = cursor.paragraph + step;
+    if (target < 0 || target >= cursor.paragraphs.length) {
+      const direction = step < 0 ? 'prev' : 'next';
+      const request = new AbortController();
+      seeking = request;
+      buttons(step < 0 ? 'Loading the previous chapter…' : 'Loading the next chapter…');
+      try {
+        const node = await loadAdjacent(cursor.node, request.signal, direction);
+        if (request.signal.aborted) return;
+        if (!node) throw new Error('Missing chapter.');
+        seeking = null;
+        setChapter(node);
+        if (step < 0) cursor.paragraph = cursor.paragraphs.length - 1;
+      } catch {
+        if (!request.signal.aborted) halt('Could not load that chapter. Try again when you are online.');
+        return;
+      }
+    } else {
+      cursor.paragraph = target;
+      cursor.offset = 0;
+    }
+    finished = false;
+    continuing = true;
+    if (playing) {
+      clearLine();
+      speak(running.signal);
+    } else {
+      const saved = save();
+      buttons('Paused · ' + position() + (saved ? '' : ' · Could not save your position.'));
+      follow();
+    }
+  }
+
   async function speak(signal) {
     save();
     if (cursor.paragraph === cursor.paragraphs.length) {
@@ -206,7 +255,7 @@ export function setupSpeech(stream, slug, loadNext) {
       buttons('Loading the next chapter…');
       let next;
       try {
-        next = await loadNext(cursor.node, signal);
+        next = await loadAdjacent(cursor.node, signal, 'next');
       } catch {
         if (!signal.aborted) halt('Could not load the next chapter. Try again when you are online.');
         return;
@@ -227,26 +276,33 @@ export function setupSpeech(stream, slug, loadNext) {
       return speak(signal);
     }
 
-    buttons(position());
+    // Keep the previous position visible until the next line starts.
+    buttons(highlighted ? status.textContent : position());
     const paragraph = cursor.paragraphs[cursor.paragraph];
     const text = paragraph.textContent;
     const start = cursor.offset;
-    const top = follow();
-    const key = voice.value;
-    const limit = chunkEnd(text, start);
-    const end = timedVoices.has(key) ? limit : lineEnd(paragraph, text, start, limit, top);
+    const end = lineEnd(paragraph, text, start);
     const current = new SpeechSynthesisUtterance(text.slice(start, end));
     current.voice = voices.find(item => item.voiceURI === voice.value) || null;
     current.lang = current.voice?.lang || 'en';
     current.rate = Number(speed.value) || 1;
     utterance = current;
-    current.onboundary = event => {
-      if (utterance !== current || !Number.isInteger(event.charIndex)) return;
-      const offset = start + event.charIndex;
-      if (offset <= cursor.offset || offset >= end) return;
-      if (event.name !== 'sentence') timedVoices.add(key);
-      cursor.offset = offset;
+    // Do not advance the marker while a voice is still buffering the line.
+    let started = false;
+    function showLine() {
+      if (utterance !== current || started) return;
+      started = true;
+      if (status.textContent !== position()) buttons(position());
       follow();
+    }
+    current.onstart = showLine;
+    current.onboundary = event => {
+      if (utterance !== current || !Number.isInteger(event.charIndex) || event.charIndex < 0) return;
+      const offset = start + event.charIndex;
+      if (offset < cursor.offset || offset >= end) return;
+      cursor.offset = offset;
+      if (!started) showLine();
+      else if (offset !== highlightedOffset) follow();
       if (Date.now() - (lastSaved?.at || 0) > 2000) save();
     };
     current.onend = () => {
@@ -270,7 +326,7 @@ export function setupSpeech(stream, slug, loadNext) {
   }
 
   function start() {
-    if (running) return;
+    if (running || seeking) return;
     if (finished) setChapter(cursor.node);
     finished = false;
     expand(false);
@@ -314,6 +370,8 @@ export function setupSpeech(stream, slug, loadNext) {
   });
   play.addEventListener('click', start);
   pause.addEventListener('click', () => halt(highlighted ? 'Paused · ' + position() : 'Paused.', true));
+  previous.addEventListener('click', () => skip(-1));
+  next.addEventListener('click', () => skip(1));
   stop.addEventListener('click', close);
   toggle.addEventListener('click', () => expand(options.hidden));
   restart.addEventListener('click', () => {
@@ -321,21 +379,34 @@ export function setupSpeech(stream, slug, loadNext) {
     start();
     pause.focus({ preventScroll: true });
   });
-  speed.addEventListener('change', () => {
-    change(s => { s.settings.rate = Number(speed.value); });
-    expand(true);
-  });
+  function changePlayback(event) {
+    if (event.target === speed) {
+      change(s => { s.settings.rate = Number(speed.value); });
+      expand(true);
+    }
+    if (!utterance) return;
+    // An active utterance keeps its initial rate. Reissue from the last
+    // spoken word, or from the line start if the voice has no word events.
+    interrupt();
+    running = new AbortController();
+    speak(running.signal);
+  }
+  speed.addEventListener('change', changePlayback);
+  voice.addEventListener('change', changePlayback);
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !player.hidden && !document.querySelector('dialog[open]')) close();
   });
-  const observer = new ResizeObserver(() => { if (highlighted) follow(); });
+  function refreshLine() {
+    if (highlighted) follow(highlighted, highlightedOffset);
+  }
+  const observer = new ResizeObserver(refreshLine);
   observer.observe(header);
   observer.observe(stream);
-  window.addEventListener('resize', () => { if (highlighted) follow(); });
+  window.addEventListener('resize', refreshLine);
   window.addEventListener('pagehide', () => halt('Stopped.'));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && running) save();
-    if (!document.hidden && highlighted) follow();
+    if (!document.hidden) refreshLine();
   });
   synth.addEventListener('voiceschanged', loadVoices);
   return { supported, open };

@@ -16,11 +16,13 @@ export function setupReader(stream) {
   const tail = document.querySelector('[data-reader-tail]');
   const entries = [];
   const downloads = new Set();
-  const speech = setupSpeech(stream, slug, async (node, signal) => {
-    const next = await loadNext(node, signal);
+  const speech = setupSpeech(stream, slug, async (node, signal, direction) => {
+    const next = await loadAdjacent(node, signal, direction);
     if (!next || signal.aborted) return null;
-    const entry = await attach(next);
-    if (!signal.aborted) {
+    const entry = await attach(next, direction === 'prev');
+    // Going back lands on the last paragraph. Let the player scroll there
+    // directly instead of first jumping to the beginning of that chapter.
+    if (!signal.aborted && direction === 'next') {
       const top = document.querySelector('.site-header').getBoundingClientRect().bottom;
       scrollBy(0, entry.node.getBoundingClientRect().top - top);
       refresh();
@@ -59,7 +61,7 @@ export function setupReader(stream) {
     download.hidden = !offlineSupported;
   }
 
-  function add(node) {
+  function add(node, prepend = false) {
     const entry = {
       node,
       number: Number(node.dataset.number),
@@ -67,7 +69,8 @@ export function setupReader(stream) {
       text: node.querySelector('[data-chapter-text]'),
       next: node.querySelector('[data-turn="next"]'),
     };
-    entries.push(entry);
+    if (prepend) entries.unshift(entry);
+    else entries.push(entry);
     node.querySelector('[data-reader-tools]').hidden = false;
     node.querySelector('[data-read-aloud]').hidden = !speech.supported;
     annotations.paint(node);
@@ -93,7 +96,7 @@ export function setupReader(stream) {
   }
 
   function dimensions(entry) {
-    const start = entry === initial ? 0 : Math.max(0, entry.node.offsetTop - 80);
+    const start = entry === entries[0] ? 0 : Math.max(0, entry.node.offsetTop - 80);
     const end = Math.max(start, entry.text.getBoundingClientRect().bottom + scrollY - innerHeight + 36);
     return { start, end };
   }
@@ -133,7 +136,7 @@ export function setupReader(stream) {
   function update() {
     frame = undefined;
     const headerBottom = document.querySelector('.site-header').getBoundingClientRect().bottom;
-    const entry = entries.findLast(item => item.node.getBoundingClientRect().top < headerBottom + 54) || initial;
+    const entry = entries.findLast(item => item.node.getBoundingClientRect().top < headerBottom + 54) || entries[0];
     setActive(entry);
     const ratio = position(active);
     const bottom = active.text.getBoundingClientRect().bottom;
@@ -148,8 +151,8 @@ export function setupReader(stream) {
     if (continuous && tail.getBoundingClientRect().top - innerHeight < 360) appendNext();
   }
 
-  async function loadNext(node, signal) {
-    const href = node.querySelector('[data-turn="next"]')?.getAttribute('href');
+  async function loadAdjacent(node, signal, direction = 'next') {
+    const href = node.querySelector('[data-turn="' + direction + '"]')?.getAttribute('href');
     if (!href) return null;
     const current = chapterUrl(slug, Number(node.dataset.number));
     const url = new URL(href, current);
@@ -169,7 +172,7 @@ export function setupReader(stream) {
   }
 
   // Narration and continuous reading can request the same chapter concurrently.
-  async function attach(next) {
+  async function attach(next, prepend = false) {
     const existing = entries.find(entry => entry.number === Number(next.dataset.number));
     if (existing) return existing;
     const heading = next.querySelector('h1');
@@ -177,8 +180,9 @@ export function setupReader(stream) {
     subheading.className = heading.className;
     subheading.textContent = heading.textContent;
     heading.replaceWith(subheading);
-    stream.append(next);
-    const entry = add(next);
+    if (prepend) stream.prepend(next);
+    else stream.append(next);
+    const entry = add(next, prepend);
     await showLanguage?.(next);
     return entry;
   }
@@ -189,7 +193,7 @@ export function setupReader(stream) {
     loading = true;
     tail.textContent = 'Loading next chapter…';
     try {
-      const next = await loadNext(last.node);
+      const next = await loadAdjacent(last.node);
       if (continuous && next) await attach(next);
     } catch {
       if (continuous) {

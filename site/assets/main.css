@@ -433,6 +433,7 @@ main { flex: 1; }
   padding-block: .55rem;
 }
 .speech-controls button { flex: none; min-height: 2.75rem; }
+.speech-controls .icon-button:disabled { opacity: .35; cursor: default; background: transparent; }
 .speech-controls :is([data-play-speech], [data-pause-speech]) { background: var(--accent); color: var(--accent-ink); }
 .speech-controls :is([data-play-speech], [data-pause-speech]):hover { filter: brightness(.89); }
 [data-speech-status] { flex: 1; margin-inline-start: .4rem; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -459,6 +460,11 @@ main { flex: 1; }
   [data-speech-options] { padding-inline: .5rem; gap: .35rem; }
   [data-speech-status] { line-height: 1.35; font-size: .8rem; text-wrap: balance; }
   #speech-options .field:first-child { flex-basis: 8rem; }
+}
+@media (max-width: 28rem) {
+  .speech-controls { flex-wrap: wrap; gap: .25rem; }
+  [data-speech-options] { margin-inline-start: auto; }
+  [data-speech-status] { order: 1; flex-basis: 100%; margin: 0; text-align: center; }
 }
 @media (max-height: 32rem) {
   .site-header:has(.speech-player:not([hidden])) .header-inner { display: none; }
