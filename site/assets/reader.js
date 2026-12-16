@@ -3,6 +3,7 @@ import { setupAnnotations } from './annotations.js';
 import { setupSpeech } from './speech.js';
 import { setupBilingual } from './bilingual.js';
 import { readChapter } from './chapter-data.js';
+import { setupChapterMenu } from './chapter-menu.js';
 import { offlineChapters, offlineSupported, removeOffline, saveOffline } from './offline.js';
 
 export function setupReader(stream) {
@@ -12,7 +13,7 @@ export function setupReader(stream) {
   const isRead = number => (state().books[slug]?.finished || []).some(chapter => canonical(chapter) === canonical(number));
   const novelTitle = document.querySelector('.reader-main > .back-link').textContent.trim();
   const progress = document.querySelector('[data-progress-bar]');
-  const index = document.querySelector('[data-reader-index]');
+  const menu = setupChapterMenu(slug, canonical);
   const tail = document.querySelector('[data-reader-tail]');
   const entries = [];
   const downloads = new Set();
@@ -71,6 +72,7 @@ export function setupReader(stream) {
     };
     if (prepend) entries.unshift(entry);
     else entries.push(entry);
+    menu.addHeading(node);
     node.querySelector('[data-reader-tools]').hidden = false;
     node.querySelector('[data-read-aloud]').hidden = !speech.supported;
     annotations.paint(node);
@@ -79,6 +81,7 @@ export function setupReader(stream) {
   }
 
   active = add(stream.querySelector('[data-reader-entry]'));
+  menu.setActive(active);
   const initial = active;
   const initialLanguage = showLanguage?.(initial.node);
   const saved = state().spots[slug];
@@ -115,10 +118,8 @@ export function setupReader(stream) {
   function setActive(entry) {
     if (entry === active) return;
     active = entry;
-    const title = entry.node.dataset.label || 'Chapter ' + entry.number;
-    document.title = title + (entry.title === title ? '' : ': ' + entry.title) + ' · ' + novelTitle + ' · Central Archives';
+    document.title = menu.setActive(entry) + ' · ' + novelTitle + ' · Central Archives';
     history.replaceState(history.state, '', chapterUrl(slug, entry.number));
-    index.href = '../#chapter-' + entry.number;
     save(true);
   }
 
@@ -248,7 +249,7 @@ export function setupReader(stream) {
 
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-        document.querySelector('dialog[open]') || event.target.closest('input, textarea, select, [contenteditable]') ||
+        menu.isOpen() || document.querySelector('dialog[open]') || event.target.closest('input, textarea, select, [contenteditable]') ||
         window.getSelection()?.toString()) return;
     const direction = { ArrowLeft: 'prev', ArrowRight: 'next' }[event.key];
     if (!direction) return;

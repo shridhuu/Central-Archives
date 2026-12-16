@@ -5,11 +5,20 @@ import { setupReader } from './reader.js';
 const page = document.documentElement;
 const dialog = document.querySelector('[data-settings]');
 const openSettings = document.querySelector('[data-open-settings]');
+const nightToggle = document.querySelector('[data-night-toggle]');
+let lightTheme = 'paper';
 const reader = document.body.classList.contains('reader-view');
 
 function applyPreferences() {
   const prefs = state().settings;
   page.dataset.theme = prefs.theme;
+  if (nightToggle) {
+    const night = prefs.theme === 'night';
+    if (!night) lightTheme = prefs.theme;
+    nightToggle.setAttribute('aria-pressed', String(night));
+    nightToggle.title = night ? 'Turn off night mode' : 'Turn on night mode';
+    nightToggle.hidden = false;
+  }
   page.dataset.spacing = prefs.spacing;
   page.dataset.width = prefs.width;
   page.classList.toggle('focus-reading', reader && prefs.focus);
@@ -54,6 +63,9 @@ function updateResumeLinks() {
 }
 
 openSettings.hidden = false;
+nightToggle?.addEventListener('click', () => {
+  setPreference('theme', page.dataset.theme === 'night' ? lightTheme : 'night');
+});
 openSettings.addEventListener('click', () => dialog.showModal());
 dialog.addEventListener('click', event => {
   const bounds = dialog.getBoundingClientRect();

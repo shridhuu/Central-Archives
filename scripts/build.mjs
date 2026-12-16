@@ -127,6 +127,8 @@ for (const novel of novels) {
   const folder = join(output, 'novels', novel.slug);
   await mkdir(folder, { recursive: true });
   await writeFile(join(folder, 'index.html'), novelPage(novel));
+  const index = novel.chapters.map(({ number, label, title }) => [number, label, title]);
+  await writeFile(join(folder, 'chapters.json.gz'), gzipSync(JSON.stringify(index)));
   const searchFolder = join(folder, 'search');
   await mkdir(searchFolder);
   const shards = [];

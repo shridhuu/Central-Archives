@@ -508,7 +508,7 @@ export function setupSpeech(stream, slug, loadAdjacent) {
   speed.addEventListener('change', changePlayback);
   voice.addEventListener('change', changePlayback);
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !player.hidden && !document.querySelector('dialog[open]')) close();
+    if (!event.defaultPrevented && event.key === 'Escape' && !player.hidden && !document.querySelector('dialog[open]')) close();
   });
   function refreshHighlight() {
     if (!nativeHighlight) activeRange = null;

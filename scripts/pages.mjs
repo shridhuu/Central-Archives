@@ -46,6 +46,7 @@ const icons = {
   search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/>',
   list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/>',
+  moon: '<path d="M21 13A9.2 9.2 0 0 1 11 3a9 9 0 1 0 10 10Z"/>',
   close: '<path d="m6 6 12 12M6 18 18 6"/>',
 };
 const icon = name => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
@@ -64,7 +65,8 @@ function header(root, reader) {
     ${brand(root)}
     <nav aria-label="Main navigation" class="header-actions">
       ${reader
-        ? `<a class="header-link" data-reader-index href="../#chapter-${reader.chapter.number}">${icon('list')} <span>Chapters</span></a>`
+        ? `<button type="button" class="header-link" data-reader-index aria-label="Chapters">${icon('list')} <span>Chapters</span></button>
+           <button type="button" class="icon-button" data-night-toggle aria-label="Night mode" hidden>${icon('moon')}${icon('sun')}</button>`
         : `<a class="header-link library-link" href="${root}#library">Library</a>
            <a class="header-link" href="${root}my-shelf/">My Shelf</a>
            <a class="header-link" data-global-resume aria-label="Continue reading" hidden><span class="resume-label">Continue reading</span><span class="resume-short-label">Resume</span></a>`}
