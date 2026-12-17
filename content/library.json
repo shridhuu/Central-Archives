@@ -2130,6 +2130,58 @@
       "source": "https://book.qidian.com/info/2162767/",
       "editionNote": "The story ends at chapter 871. The author’s afterword and an alternate translation of the finale follow.",
       "cover": "shen-yin-wang-zuo.webp"
+    },
+    {
+      "slug": "magic-industry-empire",
+      "title": "Magic Industry Empire",
+      "author": "Wan Jian Ba Dian Dang",
+      "authorAliases": [
+        "晚间八点档"
+      ],
+      "genre": "Fantasy",
+      "aliases": [
+        "Mo Fa Gong Ye Di Guo",
+        "魔法工业帝国"
+      ],
+      "description": "On his way to a job interview in Banta City, Xu Yi uses a frost spell to cool himself down. The mechanical engineer in him sees a business opportunity. If he can build a desk fan that runs on magic, even people who have never cast a spell could afford a cooler summer.",
+      "coverAlt": "Large teal Chinese title lettering crosses a green and black illustration, with a circular emblem near the top.",
+      "source": "https://book.qidian.com/info/3192440/",
+      "cover": "magic-industry-empire.webp",
+      "editionNote": "Volume 6 goes from chapter 56 to 59. The author explains in chapter 61 that the numbering skipped ahead and the story continues uninterrupted.",
+      "volumes": [
+        {
+          "start": 1,
+          "label": "Volume 1"
+        },
+        {
+          "start": 141,
+          "label": "Volume 2"
+        },
+        {
+          "start": 333,
+          "label": "Volume 3"
+        },
+        {
+          "start": 502,
+          "label": "Volume 4"
+        },
+        {
+          "start": 661,
+          "label": "Volume 5"
+        },
+        {
+          "start": 830,
+          "label": "Volume 6"
+        },
+        {
+          "start": 1004,
+          "label": "Volume 7"
+        },
+        {
+          "start": 1164,
+          "label": "Volume 8"
+        }
+      ]
     }
   ]
 }
