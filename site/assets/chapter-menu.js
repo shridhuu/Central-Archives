@@ -58,7 +58,8 @@ export function setupChapterMenu(slug, canonical) {
     </div>
     <input type="search" aria-label="Find a chapter by title or number" placeholder="Title or chapter number" autocomplete="off">
     <div class="chapter-menu-list"></div>`;
-  header.append(panel);
+  const main = document.querySelector('.reader-main');
+  const siteHeader = header.parentElement;
   const list = panel.querySelector('.chapter-menu-list');
   const search = panel.querySelector('input');
   const status = panel.querySelector('[role="status"]');
@@ -68,6 +69,26 @@ export function setupChapterMenu(slug, canonical) {
   let rows;
   let loading;
   let selected;
+
+  // Keep the controls in view between the narrator and the page footer.
+  function fitPanel() {
+    if (narrow.matches || !isOpen()) return;
+    const top = siteHeader.offsetHeight;
+    const bottom = Math.min(innerHeight, main.getBoundingClientRect().bottom);
+    panel.style.setProperty('--reader-header-height', top + 'px');
+    panel.style.setProperty('--panel-space', (bottom - top) + 'px');
+  }
+
+  function placePanel() {
+    if (narrow.matches) siteHeader.append(panel);
+    else main.prepend(panel);
+    fitPanel();
+    if (isOpen()) select(!search.value);
+  }
+  narrow.addEventListener('change', placePanel);
+  placePanel();
+  new ResizeObserver(fitPanel).observe(siteHeader);
+  window.addEventListener('resize', fitPanel);
 
   function select(center) {
     selected?.removeAttribute('aria-current');
@@ -128,22 +149,41 @@ export function setupChapterMenu(slug, canonical) {
     }
   }
 
+  function setOpen(open) {
+    // Reflowing a long chapter can move the current passage by several screens.
+    const top = siteHeader.getBoundingClientRect().bottom;
+    const anchor = scrollY > 0 && [...main.querySelectorAll('.chapter-heading, .reader-tools, .chapter-text p, .chapter-navigation')]
+      .find(node => node.getBoundingClientRect().bottom > top);
+    const offset = anchor && anchor.getBoundingClientRect().top - top;
+    panel.hidden = !open;
+    for (const button of document.querySelectorAll('[aria-controls="reader-chapters"]')) {
+      button.setAttribute('aria-expanded', String(open));
+    }
+    if (anchor) {
+      scrollBy(0, anchor.getBoundingClientRect().top - siteHeader.getBoundingClientRect().bottom - offset);
+    }
+    if (open) {
+      fitPanel();
+      window.addEventListener('scroll', fitPanel, { passive: true });
+    } else {
+      window.removeEventListener('scroll', fitPanel);
+    }
+  }
+
   function close(restore = false) {
     if (!isOpen()) return;
-    panel.hidden = true;
-    opener.setAttribute('aria-expanded', 'false');
+    setOpen(false);
     if (restore) opener.focus({ preventScroll: true });
   }
 
   function bind(button) {
     button.setAttribute('aria-controls', panel.id);
-    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-expanded', String(isOpen()));
     button.addEventListener('click', event => {
       event.preventDefault();
-      if (isOpen()) return close(true);
+      if (isOpen()) return close();
       opener = button;
-      button.setAttribute('aria-expanded', 'true');
-      panel.hidden = false;
+      setOpen(true);
       search.value = '';
       if (rows) filter();
       else load();
@@ -173,16 +213,11 @@ export function setupChapterMenu(slug, canonical) {
     }
   });
   document.addEventListener('keydown', event => {
-    if (isOpen() && event.key === 'Escape') {
+    if (isOpen() && event.key === 'Escape' && !document.querySelector('dialog[open]')) {
       event.preventDefault();
       close(true);
     }
   });
-  function dismiss(event) {
-    if (isOpen() && !panel.contains(event.target) && !opener.contains(event.target)) close();
-  }
-  document.addEventListener('pointerdown', dismiss);
-  document.addEventListener('focusin', dismiss);
 
   function addHeading(node) {
     for (const heading of node.querySelectorAll('.chapter-heading :is(h1,h2,.chapter-label)')) {
