@@ -51,7 +51,7 @@ const icons = {
 };
 const icon = name => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 const communityLinks = (prominent = false) =>
-  `<a class="${prominent ? 'button button-outline' : 'text-link'}" href="https://discord.gg/FsVrXBJwmQ">${prominent ? 'Discord' : 'Join Discord'} ${icon('diagonal')}</a>
+  `<a class="${prominent ? 'button button-outline' : 'text-link'}" href="https://discord.gg/nZwpEP78SG">${prominent ? 'Discord' : 'Join Discord'} ${icon('diagonal')}</a>
       <a class="${prominent ? 'button' : 'text-link'}" href="https://shridhuu.github.io/Donations/index.html">Donate ${icon('diagonal')}</a>`;
 const brand = root => `<a class="brand" href="${root}">${icon('mark')}<span>${siteName}</span></a>`;
 const back = (href, label) => `<a class="back-link" href="${href}">${icon('left')} ${label}</a>`;
