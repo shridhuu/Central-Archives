@@ -805,6 +805,7 @@
     {
       "slug": "lord-of-the-mysteries",
       "title": "Lord of the Mysteries",
+      "sequel": "circle-of-inevitability",
       "aliases": ["Lord of Mysteries", "LOTM", "Gui Mi Zhi Zhu", "诡秘之主"],
       "author": "Cuttlefish That Loves Diving",
       "authorAliases": ["爱潜水的乌贼"],
@@ -2336,6 +2337,91 @@
       "editionNote": "The author skipped chapter 60. This edition also lacks chapter 455 and parts 347.3 and 479.2. Available parts are joined under their chapter number.",
       "cover": "unrivaled-tang-sect.webp",
       "source": "https://novelphoenix.net/unrivaled-tang-sect.html"
+    },
+    {
+      "slug": "my-princess-holds-superpowers",
+      "title": "My Princess Holds Superpowers",
+      "author": "Flowers Not Yet Withered",
+      "genre": "Historical fantasy romance",
+      "description": "Two children are born on a rainy night in Dongyue. A midwife leaves the royal residence with a child she must hide, and a country family takes a daughter home. Years later, Ye Jiu has powers of her own and the War King has every intention of marrying her.",
+      "coverAlt": "A woman and a man in dark embroidered robes stand together beneath autumn leaves, with the title in white script.",
+      "editionNote": "The index follows the EPUB’s 1,677 entries. Some later headings use a second numbering sequence that reaches 1,678 at the finale.",
+      "cover": "my-princess-holds-superpowers.webp",
+      "source": "https://freewebnovel.com/novel/my-princess-holds-superpowers"
+    },
+    {
+      "slug": "embers-ad-infinitum",
+      "title": "Embers Ad Infinitum",
+      "author": "Cuttlefish That Loves Diving",
+      "authorAliases": [
+        "爱潜水的乌贼"
+      ],
+      "aliases": [
+        "Chang Ye Yu Huo",
+        "长夜余火"
+      ],
+      "genre": "Post-apocalyptic science fiction",
+      "description": "Shang Jianyao has spent his life underground at Pangu Biology, waiting for the company to assign him a job. His posting takes him into the Ashlands with a team investigating the lost civilization. Somewhere among its ruins, people say, lies a door to a world worth living in.",
+      "coverAlt": "An orange sun burns behind the towers of a ruined city, framed by dark geometric patterns and the silver Chinese title.",
+      "source": "https://www.webnovel.com/book/18555275806275805",
+      "cover": "embers-ad-infinitum.webp",
+      "editionNote": "The supplied edition repeats chapter 862 and omits chapter 913, “Sounds of Pain.” The chapter list follows the publisher’s numbering."
+    },
+    {
+      "slug": "lord-of-end-of-world",
+      "title": "Lord of End of World",
+      "author": "Feng Liu Shu Dai",
+      "authorAliases": [
+        "風流書呆",
+        "风流书呆"
+      ],
+      "aliases": [
+        "末世重生之少主横行"
+      ],
+      "genre": "Post-apocalyptic fantasy",
+      "description": "Gong Lixin escapes an underground palace in ancient China and wakes in the body of a modern teenager. The family around him expects a boy who needs protecting. When the dead begin to rise, the martial arts he brought with him turn that arrangement on its head.",
+      "coverAlt": "White magnolia blossoms frame a dark traditional building under the Chinese title on a purple night sky.",
+      "cover": "lord-of-end-of-world.webp",
+      "source": "https://freewebnovel.com/novel/lord-of-end-of-world"
+    },
+    {
+      "slug": "circle-of-inevitability",
+      "title": "Circle of Inevitability",
+      "author": "Cuttlefish That Loves Diving",
+      "authorAliases": [
+        "爱潜水的乌贼"
+      ],
+      "aliases": [
+        "Lord of Mysteries 2: Circle of Inevitability",
+        "Lord of the Mysteries 2",
+        "COI",
+        "宿命之环"
+      ],
+      "genre": "Dark fantasy",
+      "description": "In the mountain village of Cordu, Lumian Lee likes to spin tall tales for strangers at the tavern. Then his dreams begin to repeat, and the approaching spring festival feels horribly familiar. To protect his sister Aurore, he must work out what is happening to their village.",
+      "coverAlt": "Gothic towers rise through a fiery red haze below the gold title, surrounded by an ornate border.",
+      "cover": "circle-of-inevitability.webp",
+      "source": "https://freewebnovel.com/novel/lord-of-mysteries-2-circle-of-inevitability"
+    },
+    {
+      "slug": "case-file-compendium",
+      "title": "Case File Compendium",
+      "aliases": [
+        "Bing An Ben",
+        "病案本",
+        "BAB"
+      ],
+      "author": "Rou Bao Bu Chi Rou",
+      "authorAliases": [
+        "Meatbun Doesn’t Eat Meat",
+        "肉包不吃肉"
+      ],
+      "genre": "Psychological thriller",
+      "description": "When He Yu returns from abroad, he hopes to win over Xie Xue. Her older brother stands in his way. Xie Qingcheng was once his doctor, and each knows things about the other that neither wants brought to light.",
+      "coverAlt": "Three gold Chinese characters run down a black cover inside a thin rectangular gold frame.",
+      "editionNote": "This machine-translated edition includes all 254 main-story chapters. The 18 extras are absent.",
+      "source": "https://sevenseasentertainment.com/series/case-file-compendium-bing-an-ben-novel/",
+      "cover": "case-file-compendium.webp"
     }
   ]
 }
