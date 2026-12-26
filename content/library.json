@@ -2453,6 +2453,86 @@
       "editionNote": "The EPUB skips chapters 201, 823–900, 911–1,100, 1,296–1,300, and 1,396–1,400. The last included chapter is 1,422.",
       "cover": "tempest-of-the-stellar-war.webp",
       "source": "https://freewebnovel.com/novel/tempest-of-the-stellar-war"
+    },
+    {
+      "slug": "yellow-court-daoist",
+      "title": "Yellow Court Daoist",
+      "author": "Bewitching Hua Wuque",
+      "genre": "Cultivation fantasy",
+      "description": "Lu Qingfeng dies on Earth and wakes in a world of cultivators. A ring lets him enter Primordial, a game built by people from his old world. Inside it, he can risk a lifetime learning a technique and still start over.",
+      "coverAlt": "A seated cultivator in pale robes raises a hand among floating gold discs.",
+      "cover": "yellow-court-daoist.webp",
+      "editionNote": "The supplied edition ends at entry 848, labeled chapter 764 in the text.",
+      "source": "https://freewebnovel.com/novel/yellow-court-daoist"
+    },
+    {
+      "slug": "10000-years-in-a-cultivation-sect",
+      "title": "10,000 Years in a Cultivation Sect: I Obtained a Powerful Technique from the Start",
+      "author": "Li Baijin",
+      "genre": "Cultivation fantasy",
+      "description": "Jiang Ming would happily spend his days tending the land on Chuyang Peak. His cultivation rewards make that a surprisingly good plan. His junior sister, an empress living her second life, has ambitions that reach well beyond their mountain.",
+      "coverAlt": "A young cultivator holds a golden light in his hands as a dark dragon coils behind him.",
+      "cover": "10000-years-in-a-cultivation-sect.webp",
+      "source": "https://www.webnovel.com/book/21934773606590905"
+    },
+    {
+      "slug": "after-defying-the-villains-fate-for-nine-lifetimes",
+      "title": "After Defying the Villain’s Fate for Nine Lifetimes, the Heroines Turn Mad!",
+      "author": "Fu Zai Tuo",
+      "genre": "Cultivation fantasy",
+      "description": "Jiang Chen knows how this novel ends for the sect’s villainous senior disciple. He has spent nine lifetimes trying to prove he can be a decent man. On his tenth attempt he finally agrees to play the villain, just as the women who condemned him begin to remember.",
+      "coverAlt": "A woman in white raises her hand above large gold Chinese lettering against a wintry background.",
+      "cover": "after-defying-the-villains-fate-for-nine-lifetimes.webp",
+      "authorAliases": [
+        "浮在陀"
+      ],
+      "source": "https://freewebnovel.com/novel/after-defying-the-villains-fate-for-nine-lifetimes-the-heroines-turn-mad"
+    },
+    {
+      "slug": "follow-the-path-of-dao-from-infancy",
+      "title": "Follow the Path of Dao from Infancy",
+      "author": "Ancient Xi",
+      "genre": "Cultivation fantasy",
+      "description": "The Li family expects its sons to make their names on the battlefield. Young Li Hao would rather paint, play chess, or spend an afternoon fishing. While his relatives wait for him to take martial training seriously, those quiet pursuits are teaching him a different way to cultivate.",
+      "coverAlt": "A young man in blue robes sits beneath gnarled branches against a violet and orange sky.",
+      "cover": "follow-the-path-of-dao-from-infancy.webp",
+      "editionNote": "The EPUB repeats chapter 676 in place of 677. The next available chapter is 678. This edition ends at entry 1,938.",
+      "source": "https://www.webnovel.com/book/29917267208875805"
+    },
+    {
+      "slug": "my-swordsmanship-has-no-upper-limit",
+      "title": "My Swordsmanship Has No Upper Limit",
+      "author": "Mountain River Ghost God",
+      "genre": "Cultivation fantasy",
+      "description": "The Seven Profound Sect gives its new disciples a reason to fear their first evaluation. A low rating can send them straight to the battlefield. For one young swordsman, the question is how far practice can take him once everyone else thinks a technique has been mastered.",
+      "coverAlt": "A swordsman swings his blade beneath a curling blue dragon, facing a robed figure in a mountain gorge.",
+      "cover": "my-swordsmanship-has-no-upper-limit.webp",
+      "editionNote": "The supplied edition ends at entry 392.",
+      "source": "https://www.webnovel.com/book/35233900008253705"
+    },
+    {
+      "slug": "this-journey-to-the-west-is-so-terrifying",
+      "title": "This Journey to the West Is So Terrifying",
+      "author": "Wan Chuan Mountain Man",
+      "genre": "Cultivation fantasy",
+      "description": "Lin Fang arrives in the world of Journey to the West with a copy of the book itself. He thinks he knows what lies ahead for the pilgrims. Living among the mountain demons gives him a much less reassuring view of their famous journey.",
+      "coverAlt": "An armored monkey warrior holds a long staff against red clouds and a pale green sky.",
+      "cover": "this-journey-to-the-west-is-so-terrifying.webp",
+      "source": "https://freewebnovel.com/novel/this-journey-to-the-west-is-so-terrifying"
+    },
+    {
+      "slug": "unintended-immortality",
+      "title": "Unintended Immortality",
+      "author": "Golden Jasmine Flower",
+      "genre": "Cultivation fantasy",
+      "description": "After twenty years on the mountain, Song You’s master sends him out to see the world. He walks its old roads, shares meals with strangers, and encounters spirits with troubles of their own. Immortality is the last thing he intends to pursue.",
+      "coverAlt": "A traveler in dark green robes stands before misty mountains with a cat perched on his shoulder.",
+      "cover": "unintended-immortality.webp",
+      "authorAliases": [
+        "Golden Jasmine",
+        "金色茉莉花"
+      ],
+      "source": "https://www.wuxiaworld.com/novel/unintended-immortality"
     }
   ]
 }
