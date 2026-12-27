@@ -14,8 +14,8 @@ const output = join(root, 'dist');
 const library = JSON.parse(await readFile(join(content, 'library.json'), 'utf8'));
 
 const slugs = new Set();
-const novels = [];
-for (const novel of library.novels) {
+const novels = library.novels.map(novel => ({ ...novel, related: [] }));
+for (const novel of novels) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(novel.slug) || slugs.has(novel.slug)) {
     throw new Error(`Invalid or duplicate novel slug: ${novel.slug}`);
   }
@@ -27,6 +27,21 @@ for (const novel of library.novels) {
   }
   slugs.add(novel.slug);
   await readFile(join(root, 'site', 'covers', novel.cover));
+}
+const featured = novels.find(novel => novel.slug === library.featured);
+if (!featured) throw new Error('Set featured to a novel slug from content/library.json');
+for (const novel of novels) {
+  if (!novel.sequel) continue;
+  const sequel = novels.find(book => book.slug === novel.sequel);
+  if (!sequel || sequel === novel) throw new Error(`Unknown sequel for ${novel.slug}`);
+  novel.related.push({ slug: sequel.slug, label: `Sequel: ${sequel.title}`, next: true });
+  sequel.related.push({ slug: novel.slug, label: `Previous novel: ${novel.title}` });
+}
+
+await rm(output, { recursive: true, force: true });
+await cp(join(root, 'site'), output, { recursive: true });
+await versionAssets(output);
+for (const novel of novels) {
   const folder = join(content, novel.slug);
   const names = await readdir(folder);
   const files = names.filter(name => /^\d+\.txt$/i.test(name));
@@ -91,23 +106,15 @@ for (const novel of library.novels) {
     !numbers.has(start) || typeof label !== 'string' || !label.trim() || (index > 0 && volumes[index - 1].start >= start))) {
     throw new Error(`Invalid volume start in ${novel.slug}`);
   }
-  novels.push({ ...novel, chapters: ordered, alternatePages, chapterAliases: aliases, titleSource: chapterTitles?.source, volumes, related: [] });
-}
-
-const featured = novels.find(novel => novel.slug === library.featured);
-if (!featured) throw new Error('Set featured to a novel slug from content/library.json');
-for (const novel of novels) {
-  if (!novel.sequel) continue;
-  const sequel = novels.find(book => book.slug === novel.sequel);
-  if (!sequel || sequel === novel) throw new Error(`Unknown sequel for ${novel.slug}`);
-  novel.related.push({ slug: sequel.slug, label: `Sequel: ${sequel.title}`, next: true });
-  sequel.related.push({ slug: novel.slug, label: `Previous novel: ${novel.title}` });
+  novel.chapterAliases = aliases;
+  await writeNovel({ ...novel, chapters: ordered, alternatePages, titleSource: chapterTitles?.source, volumes });
+  // The shared catalog and release history only need chapter numbers and labels.
+  const summary = ({ number, label }) => ({ number, label });
+  novel.chapters = ordered.map(summary);
+  novel.alternatePages = alternatePages.map(([index, chapter]) => [index, summary(chapter)]);
 }
 const releases = archiveReleases(root, novels);
 
-await rm(output, { recursive: true, force: true });
-await cp(join(root, 'site'), output, { recursive: true });
-await versionAssets(output);
 await writeFile(join(output, '.nojekyll'), '');
 await writeFile(join(output, 'index.html'), libraryPage(novels, featured));
 await writeFile(join(output, '404.html'), notFoundPage(process.env.PAGES_BASE_PATH));
@@ -123,7 +130,7 @@ await writeFile(join(output, 'catalog.json'), JSON.stringify(novels.map(({ slug,
     .filter(chapter => chapter.label).map(chapter => [chapter.number, chapter.label])),
 }))));
 
-for (const novel of novels) {
+async function writeNovel(novel) {
   const folder = join(output, 'novels', novel.slug);
   await mkdir(folder, { recursive: true });
   await writeFile(join(folder, 'index.html'), novelPage(novel));
