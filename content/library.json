@@ -2595,6 +2595,90 @@
         "一波神火"
       ],
       "editionNote": "The supplied edition ends at chapter 593, “Secret realms open.”"
+    },
+    {
+      "slug": "shadow-slave",
+      "title": "Shadow Slave",
+      "author": "Guiltythree",
+      "genre": "Dark fantasy",
+      "description": "Sunny spends his last coins on a cup of coffee before the Nightmare Spell takes him. He wakes in chains on a mountain road, with a monster waiting somewhere in the dark. Surviving the trial earns him a power over shadows and a curse that makes his true name dangerous to share.",
+      "coverAlt": "A lone traveler casts a long shadow across a snowy mountain pass beneath a full moon.",
+      "source": "https://www.webnovel.com/book/22196546206090805",
+      "volumes": [
+        {
+          "start": 1,
+          "label": "Volume 1 · Child of Shadows"
+        },
+        {
+          "start": 96,
+          "label": "Volume 2 · Demon of Change"
+        },
+        {
+          "start": 351,
+          "label": "Volume 3 · Prince of Nothing"
+        },
+        {
+          "start": 601,
+          "label": "Volume 4 · Chain Breaker"
+        },
+        {
+          "start": 751,
+          "label": "Volume 5 · Dread Night"
+        },
+        {
+          "start": 1061,
+          "label": "Volume 6 · All the Devils Are Here"
+        },
+        {
+          "start": 1231,
+          "label": "Volume 7 · The Tomb of Ariel"
+        },
+        {
+          "start": 1591,
+          "label": "Volume 8 · Lord of Shadows"
+        },
+        {
+          "start": 1841,
+          "label": "Volume 9 · Throne of War"
+        },
+        {
+          "start": 2261,
+          "label": "Volume 10 · Dark Lord's Dreadful Travelogue"
+        },
+        {
+          "start": 2721,
+          "label": "Volume 11 · The Song of Ariadne"
+        },
+        {
+          "start": 3001,
+          "label": "Volume 12 · Prelude to Apocalypse"
+        },
+        {
+          "start": 3161,
+          "label": "Volume 13 · Ongoing"
+        }
+      ],
+      "editionNote": "Ongoing through chapter 3,253 in Volume 13. Chapter 1,201 contains a formatting interruption in the supplied text.",
+      "cover": "shadow-slave.webp"
+    },
+    {
+      "slug": "i-picked-up-a-grimoire-and-became-a-wizard",
+      "title": "I Picked Up a Grimoire and Became a Wizard",
+      "aliases": [
+        "A Grimoire Changed My Fate",
+        "Pick Up a Grimoire, Become a Mage",
+        "마도서를 줍다 마법사가 되다"
+      ],
+      "author": "Bangguseok Waryong",
+      "authorAliases": [
+        "방구석와룡"
+      ],
+      "genre": "Urban fantasy",
+      "description": "Yohan goes to a secondhand bookstore looking for a cheap textbook. He comes home with an iron-bound grimoire whose lettering changes into Korean as he reads. The book promises its owner an invisible vampire, and Yohan is about to find out what that promise costs.",
+      "coverAlt": "A young man in a silver coat holds a dark book beneath a full moon, with the lights of a city behind him.",
+      "source": "https://www.munpia.com/novel/detail/477135",
+      "editionNote": "This ongoing edition includes chapters 1–158.",
+      "cover": "i-picked-up-a-grimoire-and-became-a-wizard.webp"
     }
   ]
 }
