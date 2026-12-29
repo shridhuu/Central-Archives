@@ -1238,7 +1238,6 @@
       "description": "Seo Eun-hyun and his coworkers are stranded in a world of cultivators. He lives fifty years as an ordinary mortal, then dies and wakes on the day they arrived, with a lifetime of experience and another chance to learn.",
       "coverAlt": "A white-robed figure turns away from a black-clad swordsman, framed by blue and gold brushstrokes.",
       "source": "https://series.naver.com/novel/detail.series?productNo=9807283",
-      "editionNote": "The supplied EPUB skips chapters 211, 340, and 443.",
       "cover": "a-regressors-tale-of-cultivation.webp",
       "volumes": [
         {
@@ -2718,6 +2717,696 @@
       "coverAlt": "A gold four-pointed ornament with a blue gemstone sits beneath the title on a dark green cover.",
       "cover": "absolute-resonance.webp",
       "source": "https://www.wuxiaworld.com/novel/absolute-resonance"
+    },
+    {
+      "slug": "eternal-freedoms-ascension",
+      "title": "Eternal Freedom’s Ascension",
+      "author": "FrozenShiva_01",
+      "genre": "Fantasy",
+      "description": "Kaiser Solace wants to live on his own terms. The more he learns about the forces that govern his world, the harder it becomes to tell what freedom will cost him.",
+      "coverAlt": "A blue-haired warrior in white and gold stands amid rays of light.",
+      "cover": "eternal-freedoms-ascension.webp",
+      "remoteBundles": true,
+      "editionNote": "This edition runs through chapter 275.",
+      "source": "https://freewebnovel.com/novel/eternal-freedoms-ascension"
+    },
+    {
+      "slug": "godly-model-creator",
+      "title": "Godly Model Creator",
+      "author": "−90°",
+      "genre": "Science fiction",
+      "description": "Su Hao can build a model of almost anything he sees. In an age when young fighters are judged by their ability to face beasts, he has to prove that understanding an opponent can be as powerful as a direct attack.",
+      "coverAlt": "A masked fighter in dark armor stands beside white Chinese lettering.",
+      "cover": "godly-model-creator.webp",
+      "remoteBundles": true,
+      "source": "https://freewebnovel.com/novel/godly-model-creator"
+    },
+    {
+      "slug": "hail-the-king",
+      "title": "Hail the King",
+      "author": "Mad Blade During Troubled Times",
+      "genre": "Cultivation fantasy",
+      "description": "Fei wakes as the king of Chambord with enemy soldiers at the gates. His subjects expect very little from their new ruler. A familiar game world offers him a way to train before the city falls.",
+      "coverAlt": "A bearded king in red and gold stands before a castle.",
+      "cover": "hail-the-king.webp",
+      "remoteBundles": true,
+      "aliases": [
+        "国王万岁"
+      ],
+      "authorAliases": [
+        "乱世狂刀",
+        "Mad Blade During Troubled Times"
+      ],
+      "editionNote": "Includes all 1,275 chapters through the finale. Chapters 177 and 334 were mislabeled in the EPUB. Split chapters are joined in reading order.",
+      "source": "https://www.novelupdates.com/series/hail-the-king/"
+    },
+    {
+      "slug": "i-dont-want-to-defy-the-heavens",
+      "title": "I Don’t Want to Defy the Heavens",
+      "author": "Xin Feng",
+      "genre": "Cultivation comedy",
+      "description": "Lin Fan wakes up as the son of a wealthy family and has every intention of enjoying the food and the leisure. Unfortunately, provoking the people around him turns out to be a remarkably effective way to grow stronger.",
+      "coverAlt": "A robed man faces a golden burst of light in the mountains.",
+      "cover": "i-dont-want-to-defy-the-heavens.webp",
+      "remoteBundles": true,
+      "authorAliases": [
+        "新丰"
+      ],
+      "source": "https://novelbuddy.me/titles/qr8Grn2P-i-dont-want-to-defy-the-heavens"
+    },
+    {
+      "slug": "miracle-throne",
+      "title": "Miracle Throne",
+      "author": "Tipsy Wanderer",
+      "genre": "Cultivation fantasy",
+      "description": "Chu Tian knows inventions that lie thirty thousand years in the future. In the past, even his simplest ideas could change how people live. First he has to find someone willing to invest in them.",
+      "coverAlt": "A woman in white holds a sword beside bold black calligraphy.",
+      "cover": "miracle-throne.webp",
+      "remoteBundles": true,
+      "editionNote": "This edition ends at chapter 658, “Plane Opening Era.”",
+      "source": "https://freewebnovel.com/novel/miracle-throne"
+    },
+    {
+      "slug": "naming-technique-of-the-night",
+      "title": "Naming Technique of the Night",
+      "author": "The Speaking Pork Trotter",
+      "genre": "Science fiction",
+      "description": "A countdown appears on Qing Chen’s arm. When it reaches zero, he finds himself in a prison in another world. The next time it starts ticking, he knows he has only a few days to prepare for the trip back.",
+      "coverAlt": "A hooded figure walks through a neon city in pink and violet light.",
+      "cover": "naming-technique-of-the-night.webp",
+      "remoteBundles": true,
+      "aliases": [
+        "Night’s Nomenclature",
+        "夜的命名术"
+      ],
+      "authorAliases": [
+        "会说话的肘子"
+      ],
+      "editionNote": "This edition follows the 1,972 entries in EPUB order. Some chapters span multiple entries. The final entry is labeled chapter 998 in the original text.",
+      "source": "https://freewebnovel.com/novel/naming-technique-of-the-night"
+    },
+    {
+      "slug": "rebirth-of-the-useless-bastard-son",
+      "title": "Rebirth of the Useless Bastard Son",
+      "author": "Zi Se Shen Yuan",
+      "genre": "Cultivation romance",
+      "description": "Li Tianyan wakes up in the body of a young man his family has written off. He finds a new ally in Cheng Qi, the husband his relatives chose for him, and a second chance to cultivate.",
+      "coverAlt": "Two young men in traditional robes stand by a window.",
+      "cover": "rebirth-of-the-useless-bastard-son.webp",
+      "remoteBundles": true,
+      "authorAliases": [
+        "紫色深淵"
+      ],
+      "editionNote": "The EPUB repeats earlier text in parts 45.2 and 108.1. Those parts are missing. This edition reaches chapter 143.",
+      "source": "https://freewebnovel.com/novel/rebirth-of-the-useless-bastard-son"
+    },
+    {
+      "slug": "spare-me-great-lord",
+      "title": "Spare Me, Great Lord!",
+      "author": "The Speaking Pork Trotter",
+      "genre": "Urban fantasy",
+      "description": "Lu Shu and his little sister Lu Xiaoyu have learned to get by on their own. As strange abilities begin to appear across the world, Lu Shu discovers that irritating other people can earn him some very useful rewards.",
+      "coverAlt": "A hooded young man holds a glowing weapon against a blue sky.",
+      "cover": "spare-me-great-lord.webp",
+      "remoteBundles": true,
+      "aliases": [
+        "大王饶命"
+      ],
+      "authorAliases": [
+        "会说话的肘子"
+      ],
+      "editionNote": "This partial edition contains 434 chapters through 1,311. Missing chapters include 56–100, 163–200, 239–300, 332–400, 452–500, 509–600, 615–700, 709–900, 941–1000, 1056–1100, 1153–1200, 1210–1300.",
+      "source": "https://freewebnovel.com/novel/spare-me-great-lord"
+    },
+    {
+      "slug": "tales-of-demons-and-gods",
+      "title": "Tales of Demons and Gods",
+      "author": "Mad Snail",
+      "genre": "Cultivation fantasy",
+      "description": "Nie Li dies fighting the Sage Emperor and wakes up at thirteen, back in a classroom in Glory City. He remembers the disaster that will destroy his home. This time, he has a chance to prepare his friends for it.",
+      "coverAlt": "A purple-haired woman sits amid pale blue and pink clouds.",
+      "cover": "tales-of-demons-and-gods.webp",
+      "remoteBundles": true,
+      "aliases": [
+        "Tales of Demons and Gods",
+        "TDG",
+        "妖神记"
+      ],
+      "editionNote": "The supplied edition reaches chapter 507.",
+      "source": "https://www.wuxiaworld.com/novel/tales-of-demons-and-gods"
+    },
+    {
+      "slug": "battle-through-the-heavens",
+      "title": "Battle Through the Heavens",
+      "author": "Heavenly Silkworm Potato",
+      "genre": "Cultivation fantasy",
+      "description": "Xiao Yan was the pride of his clan until his cultivation began to slip away. When his fiancée comes to break their engagement, he makes her a promise. In three years, he’ll meet her again and settle the matter in a duel.",
+      "coverAlt": "A spear-wielding fighter faces a blue dragon above the Chinese title.",
+      "cover": "battle-through-the-heavens.webp",
+      "remoteBundles": true,
+      "aliases": [
+        "BTTH",
+        "Dou Po Cang Qiong",
+        "斗破苍穹"
+      ],
+      "authorAliases": [
+        "天蚕土豆",
+        "Tian Can Tu Dou",
+        "Li Hu"
+      ],
+      "source": "https://www.wuxiaworld.com/novel/battle-through-the-heavens"
+    },
+    {
+      "slug": "custom-made-demon-king",
+      "title": "Custom Made Demon King",
+      "author": "Dark Old Demon",
+      "genre": "Dark fantasy",
+      "description": "Roy hatches from an egg in the Abyss and finds himself surrounded by hungry young demons. His unusual ability lets him design new powers. Collecting enough souls to pay for them is the hard part.",
+      "coverAlt": "A horned red demon spreads its wings against a blazing sky.",
+      "cover": "custom-made-demon-king.webp",
+      "remoteBundles": true,
+      "source": "https://freewebnovel.com/novel/custom-made-demon-king"
+    },
+    {
+      "slug": "damn-reincarnation",
+      "title": "Damn Reincarnation",
+      "author": "Mokma",
+      "genre": "Fantasy",
+      "description": "Hamel died on the road to the Demon Kings’ stronghold. Three centuries later he opens his eyes as Eugene Lionheart, a descendant of his old rival Vermouth. He wants to know why his companions left their quest unfinished.",
+      "coverAlt": "A silver-haired swordsman in a dark fur cloak stands before a crowd.",
+      "cover": "damn-reincarnation.webp",
+      "remoteBundles": true,
+      "aliases": [
+        "Damn Reincarnation",
+        "빌어먹을 환생"
+      ],
+      "authorAliases": [
+        "Mogma"
+      ],
+      "editionNote": "The main story runs through chapter 625, followed by the author’s note and the translation team’s messages.",
+      "source": "https://www.wuxiaworld.com/novel/damn-reincarnation"
+    },
+    {
+      "slug": "adopting-disaster",
+      "title": "Adopting Disaster",
+      "author": "Bonsai Tree",
+      "genre": "Fantasy",
+      "description": "A player wakes inside a game as one of its villains. When he meets a little girl destined to bring disaster, he decides to give her a home and see whether he can change her future.",
+      "coverAlt": "A white-haired girl stands before a tall figure in violet light.",
+      "cover": "adopting-disaster.webp",
+      "remoteBundles": true,
+      "editionNote": "This edited machine translation includes a prologue and chapters 1–202. Parts 92.1 and 99.1 are missing.",
+      "source": "https://www.novelupdates.com/series/adopting-disaster/"
+    },
+    {
+      "slug": "ascending-the-heavens-as-an-evil-god",
+      "title": "Ascending the Heavens as an Evil God",
+      "author": "Qin Ding",
+      "genre": "Cultivation fantasy",
+      "description": "Gu Nan arrives in a world where the rules of a game he once played have become real. The path to godhood still rewards him for completing sinister missions, and he knows exactly how to exploit it.",
+      "coverAlt": "A pale warrior holds a glowing orb among black blades.",
+      "cover": "ascending-the-heavens-as-an-evil-god.webp",
+      "remoteBundles": true,
+      "editionNote": "This edition ends at chapter 604. Chapters 18, 255, 413, 423, 551, 566 and 579 are missing. The EPUB repeats chapter 594 in place of 605.",
+      "source": "https://www.novelupdates.com/series/ascending-the-heavens-as-an-evil-god/"
+    },
+    {
+      "slug": "chrysalis",
+      "title": "Chrysalis",
+      "author": "RinoZ",
+      "genre": "LitRPG",
+      "description": "Anthony wakes up in a dungeon as an ant. His first problem is finding enough food to survive. Then he discovers the colony, and the tiny creatures around him give him something bigger to fight for.",
+      "coverAlt": "A large ant stands on a yellow flower in a forest.",
+      "cover": "chrysalis.webp",
+      "remoteBundles": true,
+      "editionNote": "This edition ends at chapter 1,457. Chapter 998 is missing.",
+      "source": "https://www.novelupdates.com/series/chrysalis/"
+    },
+    {
+      "slug": "dragon-prince-yuan",
+      "title": "Dragon Prince Yuan",
+      "author": "Heavenly Silkworm Potato",
+      "genre": "Cultivation fantasy",
+      "description": "Zhou Yuan was born with a blessing that should have secured his kingdom’s future. When a rival dynasty steals it, he must find another way to cultivate and protect the people who still believe in him.",
+      "coverAlt": "A lone warrior carries a spear through mist beneath black calligraphy.",
+      "cover": "dragon-prince-yuan.webp",
+      "remoteBundles": true,
+      "aliases": [
+        "Yuan Zun",
+        "元尊"
+      ],
+      "authorAliases": [
+        "天蚕土豆",
+        "Tian Can Tu Dou",
+        "Li Hu"
+      ],
+      "editionNote": "This partial edition ends at chapter 854.",
+      "source": "https://www.wuxiaworld.com/novel/dragon-prince-yuan"
+    },
+    {
+      "slug": "ending-maker",
+      "title": "Ending Maker",
+      "author": "Chwiryong",
+      "genre": "Fantasy romance",
+      "description": "The two highest-ranked players of Legend of Heroes wake up as Jude and Cordelia, a pair of engaged nobles. Both know how badly the game ends. To save their world, they’ll have to work together long enough to rewrite it.",
+      "coverAlt": "A dark-haired man and a pink-haired woman stand together in formal clothes.",
+      "cover": "ending-maker.webp",
+      "remoteBundles": true,
+      "editionNote": "This edited machine translation includes the side stories. Chapter 285 is missing, and ten entries repeat other chapters.",
+      "source": "https://www.novelupdates.com/series/ending-maker/"
+    },
+    {
+      "slug": "genius-doctor-black-belly-miss",
+      "title": "Genius Doctor: Black Belly Miss",
+      "author": "North Night",
+      "genre": "Fantasy romance",
+      "description": "A doctor wakes as Jun Wu Xie, a young noblewoman with a dangerous reputation. Her new family faces enemies at court, and her skills with medicines and poisons give her a way to defend them.",
+      "coverAlt": "Two figures in lavender robes stand among pink blossoms.",
+      "cover": "genius-doctor-black-belly-miss.webp",
+      "remoteBundles": true,
+      "editionNote": "This edition reaches chapter 3,123. The EPUB has placeholders for chapters 2,196, 2,201 and 2,202.",
+      "source": "https://www.novelupdates.com/series/genius-doctor-black-belly-miss/"
+    },
+    {
+      "slug": "greatest-legacy-of-the-magus-universe",
+      "title": "Greatest Legacy of the Magus Universe",
+      "author": "Esenel",
+      "genre": "Fantasy",
+      "description": "Adam’s first encounter with the world of magic leaves him with an extraordinary inheritance. To understand what he has received, he must learn to survive among ambitious apprentices and their masters.",
+      "coverAlt": "A cloaked magus holds a luminous white flower beneath a dark sky.",
+      "cover": "greatest-legacy-of-the-magus-universe.webp",
+      "remoteBundles": true,
+      "editionNote": "The EPUB ends at chapter 1,606 and skips 1120, 1158–1160, 1218, 1253, 1290, 1337, 1340, 1381, 1401, 1404–1405, 1407, 1411, 1440, 1541, 1600.",
+      "source": "https://www.novelupdates.com/series/greatest-legacy-of-the-magus-universe/"
+    },
+    {
+      "slug": "hunter-academy-revenge-of-the-weakest",
+      "title": "Hunter Academy: Revenge of the Weakest",
+      "author": "Darkness_Enjoyer",
+      "genre": "Fantasy",
+      "description": "Astron enters the hunter academy with a weak body and a private reason to become stronger. He knows the world from a game, but the people around him have plans of their own.",
+      "coverAlt": "A moonlit path winds through ruins toward a distant castle.",
+      "cover": "hunter-academy-revenge-of-the-weakest.webp",
+      "remoteBundles": true,
+      "editionNote": "The reader follows the EPUB’s 846 entries, which split the original chapters into shorter parts.",
+      "source": "https://www.novelupdates.com/series/hunter-academy-revenge-of-the-weakest/"
+    },
+    {
+      "slug": "i-am-the-fated-villain",
+      "title": "I Am the Fated Villain",
+      "author": "Fated Villain",
+      "genre": "Cultivation fantasy",
+      "description": "Gu Changge wakes in a fantasy world just as its chosen hero vows to destroy him. He has the influence of a powerful clan and a way to turn the hero’s good fortune against him.",
+      "coverAlt": "A dark-haired man reads a scroll with two companions behind him.",
+      "cover": "i-am-the-fated-villain.webp",
+      "remoteBundles": true,
+      "editionNote": "The EPUB uses several numbering schemes. The reader follows its entry order, with repeated text and a placeholder removed. Some story parts are missing.",
+      "source": "https://www.novelupdates.com/series/i-am-the-fated-villain/"
+    },
+    {
+      "slug": "i-really-am-a-villain",
+      "title": "I Really Am a Villain",
+      "author": "Regretful Lovelife",
+      "genre": "Cultivation fantasy",
+      "description": "Xu Zimo gets a second chance at the life that ended in defeat. With his memories intact and his father’s sect behind him, he knows exactly where to look for the treasures that once made his enemies powerful.",
+      "coverAlt": "Two swordsmen in black and white robes stand in a shadowy hall.",
+      "cover": "i-really-am-a-villain.webp",
+      "remoteBundles": true,
+      "editionNote": "This edition contains 1,794 entries through chapter 1,807. The EPUB repeats earlier text in 16 places, including the last three entries.",
+      "source": "https://www.novelupdates.com/series/i-really-am-a-villain/"
+    },
+    {
+      "slug": "ill-quit-being-a-god",
+      "title": "I’ll Quit Being a God",
+      "author": "July Wine Immortal",
+      "genre": "Cultivation fantasy",
+      "description": "Lu Heng wakes in the body of a white wolf worshipped as a mountain god. He wants to keep to himself, but the villagers who come to him for help have other ideas.",
+      "coverAlt": "A woman in red and black holds a long weapon in a mountain valley.",
+      "cover": "ill-quit-being-a-god.webp",
+      "remoteBundles": true,
+      "editionNote": "This edition joins the split chapters through the finale at 543.",
+      "source": "https://www.novelupdates.com/series/ill-quit-being-a-god/"
+    },
+    {
+      "slug": "infinite-bloodcore",
+      "title": "Infinite Bloodcore",
+      "author": "Gu Zhen Ren",
+      "genre": "Fantasy",
+      "description": "A young knight wakes with little memory of his past on an island where the creatures defy everything he knows. As the survivors search for a way home, he begins to question what he is becoming.",
+      "coverAlt": "A winged creature frames a white-haired figure in red.",
+      "cover": "infinite-bloodcore.webp",
+      "remoteBundles": true,
+      "editionNote": "Book 1 contains 212 chapters. Book 2 starts its numbering over and runs through chapter 81. Some of the translation was machine-assisted.",
+      "source": "https://www.novelupdates.com/series/infinite-bloodcore/",
+      "volumes": [
+        {
+          "start": 1,
+          "label": "Book 1 · The Beast Knight"
+        },
+        {
+          "start": 213,
+          "label": "Book 2 · Redemption of Righteousness"
+        }
+      ]
+    },
+    {
+      "slug": "kingdoms-bloodline",
+      "title": "Kingdom’s Bloodline",
+      "author": "Masterless Sword",
+      "genre": "Political fantasy",
+      "description": "Thales grows up among the beggar children of the capital. When a secret about his birth brings him to the royal court, the instincts that kept him alive on the streets become his best defense.",
+      "coverAlt": "A lone figure faces a vast creature breathing fire.",
+      "cover": "kingdoms-bloodline.webp",
+      "remoteBundles": true,
+      "editionNote": "This edition reaches chapter 686. The EPUB repeats some chapter numbers. The reader follows the original order and omits three repeated entries and a notice about chapter 586.",
+      "source": "https://www.novelupdates.com/series/kingdoms-bloodline/"
+    },
+    {
+      "slug": "martial-arts-master",
+      "title": "Martial Arts Master",
+      "author": "Cuttlefish That Loves Diving",
+      "genre": "Martial arts",
+      "description": "Lou Cheng joins his university’s martial arts club hoping to get closer to a girl he likes. A chance discovery gives him a reason to take training seriously, and soon he’s stepping into the ring himself.",
+      "coverAlt": "A martial artist raises a fist against a pale blue sky.",
+      "cover": "martial-arts-master.webp",
+      "remoteBundles": true,
+      "authorAliases": [
+        "爱潜水的乌贼"
+      ],
+      "source": "https://www.novelupdates.com/series/martial-arts-master/"
+    },
+    {
+      "slug": "my-vampire-system",
+      "title": "My Vampire System",
+      "author": "JKSManga",
+      "genre": "Science fiction",
+      "description": "Quinn has inherited a book that refuses to open. In a world where even schoolchildren are judged by their powers, he hopes it will give him a way to fight back. What it asks for in return is blood.",
+      "coverAlt": "A dark-haired student with glasses looks forward against a red background.",
+      "cover": "my-vampire-system.webp",
+      "remoteBundles": true,
+      "source": "https://www.novelupdates.com/series/my-vampire-system/"
+    },
+    {
+      "slug": "mysteries-of-immortal-puppet-master",
+      "title": "Mysteries of Immortal Puppet Master",
+      "author": "Gu Zhen Ren",
+      "genre": "Cultivation fantasy",
+      "description": "Ning Zhuo inherits a seal that gives him a connection to a hidden palace. To uncover its secrets, he must outwit rival families and learn what a carefully built puppet can do.",
+      "coverAlt": "A robed figure stands above clouds and mountains beside blue calligraphy.",
+      "cover": "mysteries-of-immortal-puppet-master.webp",
+      "remoteBundles": true,
+      "editionNote": "The reader follows the EPUB’s 1,255 entries. Entries 944, 952, 953, 978, 993, 1,026 and 1,052 contain only previews or error messages and have been omitted.",
+      "source": "https://www.novelupdates.com/series/mysteries-of-immortal-puppet-master/"
+    },
+    {
+      "slug": "nine-star-hegemon-body-art",
+      "title": "Nine Star Hegemon Body Art",
+      "author": "Ordinary Magician",
+      "genre": "Cultivation fantasy",
+      "description": "Long Chen is dismissed as a failure until memories of a master alchemist surface in his mind. With an unfamiliar cultivation method and a talent for refining pills, he sets out to uncover who took his birthright.",
+      "coverAlt": "A dark-haired swordsman stands beneath a fiery dragon.",
+      "cover": "nine-star-hegemon-body-art.webp",
+      "remoteBundles": true,
+      "aliases": [
+        "Nine Star Hegemon Body Arts",
+        "NSHBA"
+      ],
+      "editionNote": "This edition runs through chapter 5,738 and includes eleven side stories.",
+      "source": "https://www.wuxiaworld.com/novel/nine-star-hegemon-body-art"
+    },
+    {
+      "slug": "overgeared",
+      "title": "Overgeared",
+      "author": "Park Saenal",
+      "genre": "LitRPG",
+      "description": "Shin Youngwoo is drowning in debt and struggling in the virtual world of Satisfy. When his character Grid discovers a legendary blacksmith’s manual, he finally has a skill other players will pay for.",
+      "coverAlt": "A warrior brandishes a blade amid blue and golden light.",
+      "cover": "overgeared.webp",
+      "remoteBundles": true,
+      "source": "https://www.wuxiaworld.com/novel/overgeared"
+    },
+    {
+      "slug": "paladin-of-the-dead-god",
+      "title": "Paladin of the Dead God",
+      "author": "Chomae",
+      "genre": "Dark fantasy",
+      "description": "Isaac wakes inside a game with the blood of a fallen god in his veins. He sets out to become a paladin in a world where the faith he serves could make him an enemy of every church.",
+      "coverAlt": "An armored knight with a sword stands against a red and ivory background.",
+      "cover": "paladin-of-the-dead-god.webp",
+      "remoteBundles": true,
+      "editionNote": "The EPUB repeats chapter 209 in place of chapter 230. This edition reaches chapter 315.",
+      "source": "https://www.novelupdates.com/series/paladin-of-the-dead-god/"
+    },
+    {
+      "slug": "primordial-star-scripture",
+      "title": "Primordial Star Scripture",
+      "author": "Lu Yao",
+      "genre": "Cultivation fantasy",
+      "description": "Ye Chen begins as a low-ranking disciple of the Qingyun Sect. A mysterious scripture offers him a way to draw on the stars, if he can survive the tests that stand between him and its secrets.",
+      "coverAlt": "A towering red-roofed pavilion glows beneath a dramatic sky.",
+      "cover": "primordial-star-scripture.webp",
+      "remoteBundles": true,
+      "editionNote": "The reader follows the 1,119 entries in the EPUB, which breaks some chapters into parts. The last entry is labeled chapter 1,063 in the text.",
+      "source": "https://www.novelupdates.com/series/primordial-star-scripture/"
+    },
+    {
+      "slug": "rebirth-of-the-strongest-female-emperor",
+      "title": "Rebirth of the Strongest Female Emperor",
+      "author": "North Night",
+      "genre": "Cultivation fantasy",
+      "description": "Ye Qingtang knows what happens when the people closest to her steal her spiritual root. Sent back to her youth, she has a chance to protect her family and claim the power she lost.",
+      "coverAlt": "A woman in pale robes sits beneath red blossoms and Chinese lettering.",
+      "cover": "rebirth-of-the-strongest-female-emperor.webp",
+      "remoteBundles": true,
+      "editionNote": "This edition includes the finale at chapter 2,761. The EPUB skips chapters 277 and 278.",
+      "source": "https://www.novelupdates.com/series/rebirth-of-the-strongest-female-emperor/"
+    },
+    {
+      "slug": "reverend-insanity",
+      "title": "Reverend Insanity",
+      "author": "Gu Zhen Ren",
+      "genre": "Cultivation fantasy",
+      "description": "Cornered after five centuries of cultivation, Fang Yuan uses the Spring Autumn Cicada to return to his youth. He remembers the treasures, betrayals and bargains that shaped his first life. This time he intends to use every one of them.",
+      "coverAlt": "A dark figure stands among misty mountains and drifting green leaves.",
+      "cover": "reverend-insanity.webp",
+      "remoteBundles": true,
+      "aliases": [
+        "Gu Daoist Master",
+        "Master of Gu",
+        "蛊真人"
+      ],
+      "editionNote": "The story ends at chapter 2,334 in this edition.",
+      "source": "https://www.novelupdates.com/series/reverend-insanity/"
+    },
+    {
+      "slug": "alices-adventures-in-wonderland",
+      "title": "Alice’s Adventures in Wonderland",
+      "author": "Lewis Carroll",
+      "genre": "Classic fantasy",
+      "description": "Alice follows a white rabbit down a hole and lands in a world of talking animals, impossible rules and a queen with a very short temper. Getting home will take some quick thinking.",
+      "coverAlt": "Red mushrooms rise above a forest floor beneath the English title.",
+      "cover": "alices-adventures-in-wonderland.webp",
+      "remoteBundles": true,
+      "editionNote": "This abridged edition contains ten chapters, as supplied in the EPUB.",
+      "source": "https://www.gutenberg.org/ebooks/19033"
+    },
+    {
+      "slug": "me-before-you",
+      "title": "Me Before You",
+      "author": "Jojo Moyes",
+      "genre": "Romance",
+      "description": "Louisa Clark needs a job after the café where she works closes. She becomes a companion to Will Traynor, whose life changed after a road accident. As they grow closer, she learns how much he has kept from her.",
+      "coverAlt": "A small silhouette stands in front of a pink hill beneath the title.",
+      "cover": "me-before-you.webp",
+      "remoteBundles": true,
+      "source": "https://www.jojomoyes.com/books/me-before-you/"
+    },
+    {
+      "slug": "the-notebook",
+      "title": "The Notebook",
+      "author": "Nicholas Sparks",
+      "genre": "Romance",
+      "description": "Noah Calhoun has spent years restoring an old house in North Carolina. When Allie returns, the two have a few days to decide what to do about a love neither has managed to forget.",
+      "coverAlt": "A couple’s faces appear above a rowboat on a golden lake.",
+      "cover": "the-notebook.webp",
+      "remoteBundles": true,
+      "source": "https://nicholassparks.com/work/the-notebook/"
+    },
+    {
+      "slug": "white-nights",
+      "title": "White Nights",
+      "author": "Fyodor Dostoevsky",
+      "genre": "Classic fiction",
+      "description": "A lonely dreamer meets Nastenka on a canal bank in Saint Petersburg. Over four nights he listens to her story and helps her wait for someone else, even as he begins to fall in love with her.",
+      "coverAlt": "A solitary figure stands beside a lamppost overlooking a canal.",
+      "cover": "white-nights.webp",
+      "remoteBundles": true,
+      "source": "https://www.gutenberg.org/ebooks/36034"
+    },
+    {
+      "slug": "supreme-magus",
+      "title": "Supreme Magus",
+      "author": "Legion20",
+      "genre": "Fantasy",
+      "description": "Derek McCoy gets a new life as Lith, a child in a poor family in a world of magic. His memories help him study spells on his own, but learning to trust the people who care for him takes longer.",
+      "coverAlt": "A glowing gold magical diagram sits on a black background.",
+      "cover": "supreme-magus.webp",
+      "remoteBundles": true,
+      "editionNote": "This edition includes the author’s opening notes and the story through chapter 3,549. The EPUB splits chapter 627 into six parts.",
+      "source": "https://www.novelupdates.com/series/supreme-magus/"
+    },
+    {
+      "slug": "talisman-emperor",
+      "title": "Talisman Emperor",
+      "author": "Xiao Jinyu",
+      "genre": "Cultivation fantasy",
+      "description": "Chen Xi supports his family by making talismans in Pine Mist City. When a relic opens the way to a forgotten inheritance, his years of patient work with a brush become his greatest asset.",
+      "coverAlt": "A warrior strikes forward with a glowing fist beneath golden lettering.",
+      "cover": "talisman-emperor.webp",
+      "remoteBundles": true,
+      "editionNote": "This partial edition ends at chapter 1,821.",
+      "source": "https://www.wuxiaworld.com/novel/talisman-emperor"
+    },
+    {
+      "slug": "the-conqueror-from-a-dying-kingdom",
+      "title": "The Conqueror from a Dying Kingdom",
+      "author": "Fudeorca",
+      "genre": "Political fantasy",
+      "description": "Yuri is born into a family of bird breeders in a kingdom under threat. He would prefer to work with his father’s birds, but a summons to the capital draws him into the struggle over the succession.",
+      "coverAlt": "Two children with pointed ears look up at pale towers.",
+      "cover": "the-conqueror-from-a-dying-kingdom.webp",
+      "remoteBundles": true,
+      "editionNote": "Volume 1 includes the prologue, four chapters, an interlude, an afterword and five bonus stories.",
+      "source": "https://j-novel.club/series/the-conqueror-from-a-dying-kingdom"
+    },
+    {
+      "slug": "the-runesmith",
+      "title": "The Runesmith",
+      "author": "Kuropon",
+      "genre": "LitRPG",
+      "description": "Roland is reborn into a world of classes and levels with a peculiar gift for finding faults in magic. He turns that talent toward a trade where a single misplaced line can make a weapon dangerous to its owner.",
+      "coverAlt": "A glowing red helmet emerges from a dark background.",
+      "cover": "the-runesmith.webp",
+      "remoteBundles": true,
+      "editionNote": "Includes the opening reference section and chapters 1–504.",
+      "source": "https://www.novelupdates.com/series/the-runesmith/"
+    },
+    {
+      "slug": "the-sage-who-transcended-samsara",
+      "title": "The Sage Who Transcended Samsara",
+      "author": "Cuttlefish That Loves Diving",
+      "genre": "Cultivation fantasy",
+      "description": "Meng Qi wakes in the body of a young monk at Shaolin Temple. His plans to become a wandering swordsman grow more complicated when a mysterious power starts sending him on missions across worlds.",
+      "coverAlt": "Misty peaks and dark Chinese calligraphy fill a white cover.",
+      "cover": "the-sage-who-transcended-samsara.webp",
+      "remoteBundles": true,
+      "authorAliases": [
+        "爱潜水的乌贼"
+      ],
+      "source": "https://www.novelupdates.com/series/the-sage-who-transcended-samsara/"
+    },
+    {
+      "slug": "the-steward-demonic-emperor",
+      "title": "The Steward Demonic Emperor",
+      "author": "Night Owl",
+      "genre": "Cultivation fantasy",
+      "description": "The Demon Emperor Zhuo Yifan dies after a betrayal and wakes as a servant named Zhuo Fan. A dying promise binds him to the struggling Luo family, whose survival now depends on his ruthlessness.",
+      "coverAlt": "A white-haired man holds a blade against a dark violet background.",
+      "cover": "the-steward-demonic-emperor.webp",
+      "remoteBundles": true,
+      "aliases": [
+        "Demonic Emperor",
+        "Magic Emperor"
+      ],
+      "source": "https://www.novelupdates.com/series/the-steward-demonic-emperor/"
+    },
+    {
+      "slug": "throne-of-magical-arcana",
+      "title": "Throne of Magical Arcana",
+      "author": "Cuttlefish That Loves Diving",
+      "genre": "Fantasy",
+      "description": "Lucien wakes in a city where the church burns people for practicing magic. With a library of knowledge from his old life in his head, he begins to investigate what the local sorcerers believe about the world.",
+      "coverAlt": "A lone traveler stands among stone pillars in a foggy city.",
+      "cover": "throne-of-magical-arcana.webp",
+      "remoteBundles": true,
+      "aliases": [
+        "奥术神座"
+      ],
+      "authorAliases": [
+        "爱潜水的乌贼"
+      ],
+      "source": "https://www.novelupdates.com/series/throne-of-magical-arcana/"
+    },
+    {
+      "slug": "timeless-assassin",
+      "title": "Timeless Assassin",
+      "author": "Raj_Shah_7152",
+      "genre": "Science fiction",
+      "description": "Leo wakes on an alien planet with no memory of how he got there. A trial for assassins offers him a chance to learn who he is, if he can survive the other candidates.",
+      "coverAlt": "A hooded assassin sits above a pile of skulls beneath a red banner.",
+      "cover": "timeless-assassin.webp",
+      "remoteBundles": true,
+      "editionNote": "This edition runs through chapter 1,036. Chapter 797 was out of order in the EPUB and has been restored to its place.",
+      "source": "https://www.novelupdates.com/series/timeless-assassin/"
+    },
+    {
+      "slug": "tribulation-of-myriad-races",
+      "title": "Tribulation of Myriad Races",
+      "author": "Eagle Eats Chicken",
+      "genre": "Cultivation fantasy",
+      "description": "Su Yu grows up studying the languages of the races that threaten humanity. When his father returns to the battlefield, Su Yu follows a trail of strange dreams toward a very different kind of military career.",
+      "coverAlt": "A city skyline rises through blue mist above white Chinese lettering.",
+      "cover": "tribulation-of-myriad-races.webp",
+      "remoteBundles": true,
+      "editionNote": "This edition reaches chapter 2,151. It skips chapters 1,746–1,748, 1,818–1,820, 2,026–2,028 and 2,074–2,075.",
+      "source": "https://www.novelupdates.com/series/tribulation-of-myriad-races/"
+    },
+    {
+      "slug": "unparalleled-after-ten-consecutive-draws",
+      "title": "Unparalleled After Ten Consecutive Draws",
+      "author": "Carefree Smile",
+      "genre": "Cultivation fantasy",
+      "description": "Chu Kuangren arrives in a world of cultivation with a lottery that can grant him extraordinary gifts. His first ten draws give him a body and a talent that make staying out of the spotlight almost impossible.",
+      "coverAlt": "A white-robed warrior stands in an ink-wash landscape.",
+      "cover": "unparalleled-after-ten-consecutive-draws.webp",
+      "remoteBundles": true,
+      "source": "https://www.novelupdates.com/series/unparalleled-after-ten-consecutive-draws/"
+    },
+    {
+      "slug": "young-masters-pov-woke-up-as-a-villain-in-a-game-one-day",
+      "title": "Young Master’s PoV: Woke Up as a Villain in a Game One Day",
+      "author": "The_One_Who_Was",
+      "genre": "Fantasy",
+      "description": "A player wakes in the body of a privileged young villain whose fate he remembers all too well. With a catastrophe coming, he has little time to change how the people around him see him.",
+      "coverAlt": "A blond man in gold armor stands amid flames above the title.",
+      "cover": "young-masters-pov-woke-up-as-a-villain-in-a-game-one-day.webp",
+      "remoteBundles": true,
+      "editionNote": "The supplied edition ends at chapter 372, with chapters 370 and 371 missing.",
+      "source": "https://www.novelupdates.com/series/young-masters-pov-woke-up-as-a-villain-in-a-game-one-day/"
+    },
+    {
+      "slug": "necropolis-immortal",
+      "title": "Necropolis Immortal",
+      "author": "Immortal Amidst Snow in July",
+      "genre": "Cultivation fantasy",
+      "description": "A grave robber wakes as Lu Yun, the young governor of Dusk Province. His new kingdom is full of tombs that terrify even immortals. For the first time, his old trade might save a province.",
+      "coverAlt": "A violet glow lights a ruined temple beneath a cloudy sky.",
+      "cover": "necropolis-immortal.webp",
+      "remoteBundles": true,
+      "editionNote": "This edition runs through part 2 of chapter 2,233. The EPUB skips chapters 761, 1,246, 1,281 and 1,377 and repeats the text of chapter 1,549 in place of 1,550.",
+      "source": "https://www.wuxiaworld.com/novel/necropolis-immortal"
+    },
+    {
+      "slug": "the-glorious-evolution",
+      "title": "The Glorious Evolution",
+      "author": "MidGard",
+      "genre": "Post-apocalyptic fantasy",
+      "description": "Levi Larson loses his sight when creatures called Nightcrawlers invade. With his family in danger, he must learn to navigate a world where the darkness itself has become a hunting ground.",
+      "coverAlt": "A hooded figure stands among black birds against a red cityscape.",
+      "cover": "the-glorious-evolution.webp",
+      "remoteBundles": true,
+      "editionNote": "This edition runs through chapter 411. Chapters 217, 243, 259 and 260 are missing.",
+      "source": "https://www.novelupdates.com/series/the-glorious-evolution/"
     }
   ]
 }

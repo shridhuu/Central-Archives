@@ -15,6 +15,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v6
         with:
@@ -25,9 +27,27 @@ jobs:
           package-manager-cache: false
       - uses: actions/configure-pages@v5
         id: pages
+      - name: Prepare the chapter data branch
+        run: |
+          if git ls-remote --exit-code origin refs/heads/codex/reader-bundles; then
+            git fetch --depth=1 origin refs/heads/codex/reader-bundles
+            git worktree add --detach "$RUNNER_TEMP/reader-bundles" FETCH_HEAD
+          else
+            git worktree add --orphan -b codex/reader-bundles "$RUNNER_TEMP/reader-bundles"
+          fi
       - run: npm run build
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          READER_BUNDLE_DIRECTORY: ${{ runner.temp }}/reader-bundles
+          READER_BUNDLE_ORIGIN: https://raw.githubusercontent.com/${{ github.repository }}/codex/reader-bundles/
+      - name: Publish chapter data before the reader
+        working-directory: ${{ runner.temp }}/reader-bundles
+        run: |
+          git add --all
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Publish reader bundles for $GITHUB_SHA"
+            git push origin HEAD:refs/heads/codex/reader-bundles
+          fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

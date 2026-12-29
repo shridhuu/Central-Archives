@@ -1,0 +1,415 @@
+Chapter 96
+
+Runes and Spirits (10)
+
+Reed decided to engrave the runes on his gauntlet and discussed it with Kaitlyn, the chief engineer.
+
+"I just finished researching a magic-responsive glove, and I was about to ask if you wanted to do more research related to the gauntlet."
+
+The unsolved research on "Magic Absorption using Magnesium" was finally resolved.
+
+And Kaitlyn was waiting to apply it to Reed's gauntlet.
+
+Reed explained to her about the runes.
+
+"Here are the Heal, Mana Shield, and Haste runes in order. Engrave them all in the places I tell you."
+
+"Understood. But then, won't one rune be left? What is that character?"
+
+"That's the problem."
+
+Explosion is basically a magic that activates about 10cm away when it is triggered and causes a large explosion towards the front.
+
+However, the Explosion rune was slightly different from what the wizards used.
+
+Unlike magic that can cause an explosion at any time, the rune only activates when there is a shock.
+
+It couldn't be used as a beam weapon by placing it on the palm of the hand.
+
+'Rather, should I call it a self-destructing item?'
+
+No matter how much Mana is injected, it's impossible for Magnesium, which is stronger than steel, to absorb all the instantaneous damage.
+
+If it was put on a Magnesium gauntlet, it would only be useful when aiming for a close-quarters battle.
+
+"How about making it a throwing object?"
+
+Reed suggested.
+
+"A throwing object?"
+
+"Like embedding the rune in a bead or a coin."
+
+"A bead or a coin..."
+
+Upon hearing that, Kaitlyn shifted her gaze somewhere and stared blankly into the air.
+
+It was a good sign.
+
+It meant that her "Eccentric Inventor" trait had manifested.
+
+After a while, she turned her head sharply and looked at Reed.
+
+Her black pupils were twinkling.
+
+"How about a card?"
+
+"A card?"
+
+"Beads are not very portable, and coins are not very good for throwing. If both need to recognize the rune, then something wide and thin is needed. In that case, a card is perfect."
+
+Reed nodded in agreement at Kaitlyn's words.
+
+He thought that a coin would be better, but if it was made as thin and wide as a card, it would be easier to recognize the rune.
+
+There wouldn't be any problem with practicing throwing anyway, so changing it to a card wouldn't matter.
+
+"Let's go with a card."
+
+"Understood."
+
+The Explosion rune was used as a throwing object, utilizing all the runes.
+
+Chief Engineer Kaitlyn immediately started working on Reed's request and began the production.
+
+The production time didn't take long.
+
+Magnesium Magic Gauntlet Mk.Ⅲ
+
+Type: Equipment Item
+
+A gauntlet made using Magnesium.
+
+Unlike regular gauntlets, it is equipped with a magic crystal orb to assist in casting magic.
+
+When charged, it is harder than a steel gauntlet.
+
+(Equipment)
+
+Durability: 75/75
+
+Attack Power: 13~17
+
+Defense Power: 40~48
+
+"Creation Lv. 3": A flawless work of craftsmanship.
+
+"Magic Engineering Lv. 4": Charge Rate: 50%, Duration: 60 hours
+
+"Magic Lv. 4": Equipping a "Colorless Magic Crystal" grants the following effects:
+
+-The power of the manifested magic increases by 80%.
+
+-Mana regeneration ability increases by 50%.
+
+"Magic Lv. 4": Grants the effect of "Magic Absorption". It absorbs the magic that comes into contact with the hand up to a certain threshold.
+
+"Magic Engineering Lv. 4": 'Runes' are engraved: Runes of "Heal", "Mana Shield", and "Haste".
+
+Runes are fundamentally activated by looking at the rune while drawing up mana.
+
+Therefore, the direction of the engraving was changed according to the purpose of the rune.
+
+The rune of Heal was engraved on the palm, the rune of Mana Shield on the wrist, and the rune of Haste on the back of the hand.
+
+"The magic charge is not working properly."
+
+"It's because all the places where the magic gathered for the magic-responsive glove are on the magic stone side, so if it gets overcharged, it explodes."
+
+"How much mana capacity does it have?"
+
+"Since it's about 10,000, you should think of it as around 5,000 for half."
+
+He thought about inserting more crystals, but he didn't ask.
+
+She had struggled many times for the efficiency of the magic stone, so she would know that using only one would be dangerous.
+
+'In the end, I'm the one who uses it, and I have to manage it.'
+
+Reed wanted to use this responsive glove as his strategic means.
+
+It's like a pseudo "Mana Drain", sucking up all the mana that wizards have and gaining an advantage in mana.
+
+However, if it overcharges even a little, the magic stone will explode, making the gauntlet unusable.
+
+Since it can't be released, it was inevitable to be cautious.
+
+'Then, I'll try to keep the charge rate at a maximum of 10%... and make the most of this magic-responsive glove.'
+
+If it's 12 hours, it wouldn't be too difficult to manage as long as he stays alert.
+
+Reed thought so and put on the gauntlet.
+
+* * *
+
+Dream big tl dot com
+
+[Original Source – dreambigtl . com]
+
+* * *
+
+Now it was time to research how to use ordinary magic and rune magic simultaneously.
+
+Switching between human magic, which requires mana to be drawn up and calculated, and rune magic, which simply requires thinking, is quite complicated since their properties are different.
+
+'It has to become a realm of reaction.'
+
+Instead of seeing, reading, and thinking, he had to recall it as soon as he saw it, like Pavlov's dog drooling at the sound of a bell.
+
+[T/N: A classical conditioning experiment where food was provided to a dog after a bell sound and soon it associated the sound of a bell with the upcoming food]
+
+'What would be a good way to do that?'
+
+In his struggle, Reed finally found one solution.
+
+Like pressing a shortcut key, he used memories from reality that didn't exist in this world, as if it were a game.
+
+Chinese characters.
+
+Reed thought of it like Chinese characters.
+
+Chinese characters are ideograms that convey a meaning through a single character.
+
+The character for Haste's rune is '速 (speed)'.
+
+The character for Explosion's rune is '爆 (explosion)'.
+
+The character for Mana Shield's rune is '防 (defense)'.
+
+The character for Heal's rune is '復 (recovery)'.
+
+Thinking of the runes as Chinese characters and associating them one by one, the magic combination became much easier.
+
+All he had to do was adjust it so that he could do it automatically through repeated practice and mastery.
+
+'I've never fought anyone who uses runes before... I have the advantage in terms of information warfare.'
+
+Reed was convinced of that.
+
+Finally, he felt that he had a means that only he could use.
+
+Dolores entered the office of the Silence Tower.
+
+She carefully closed the door, tiptoed over, and asked Reed, who was sitting.
+
+"Why did you call me, Oppa?"
+
+"I called you for business. Please refrain from calling me oppa."
+
+"We're alone, can't I call you that? You're so picky."
+
+Reed recalled the time when he was at the Cliff Rock Tribe.
+
+When he thought about the times when Dolores and he were both compromising, he felt that it would be enough to interfere with both of their work.
+
+So, for each other's sake, he wanted to keep as much distance as possible in their conversations during work.
+
+Unlike Reed, Dolores didn't have the slightest desire to do so.
+
+Anyway, Reed tried his best to maintain his distance from her during business matters.
+
+"It's about the rune characters we talked about last time."
+
+"Ah, the runes. We agreed to have four each."
+
+Dolores nodded her head.
+
+"How valuable do you think runes are?"
+
+At that question, Dolores tilted her head.
+
+"Well, I think the fact that we can see the runes directly is valuable in itself."
+
+"Is that so?"
+
+"Besides, it's a language that no one has seen or deciphered, so as a wizard, it's an exciting thing. I think that alone is worth enough."
+
+"Really?"
+
+As Reed made a strange expression as if he had accomplished something, Dolores finally realized what he meant.
+
+"Don't tell me... you deciphered it?"
+
+"Yes, I deciphered it."
+
+"All of it?"
+
+"Yes."
+
+Dolores' mouth opened wide in surprise.
+
+It was unbelievable that he had succeeded in deciphering the characters that no one knew.
+
+"How?"
+
+"I asked the spirits for help since it's the language of the spirits."
+
+"Just getting help wouldn't make magic easy... Are the features the same principle as regular magic?"
+
+"The nature itself is different. This is the magic of fools."
+
+"Fool... magic?"
+
+"Yes."
+
+Dolores couldn't help but be puzzled by the combination of the two contradictory words.
+
+"Show me the magic using runes."
+
+Reed stood up from his seat and showed his hand with the Magnesium gauntlet.
+
+Reed was seen gathering mana.
+
+And then.
+
+"Huh?"
+
+Dolores widened her eyes as she saw the wind wrapped around Reed's body.
+
+'I couldn't see him trying to cast a spell or use magic at all...'
+
+Even if he was casting a high-speed spell, he needed habits like concentrating or a preparatory action.
+
+She didn't notice that Reed was going to use magic even while using Haste.
+
+'It's an instant activation.'
+
+Just with that, Dolores felt a sense of awe.
+
+"Runes are more amazing than I thought. But..."
+
+Dolores tilted her head.
+
+"Why is it the magic of fools?"
+
+"It's a bit difficult to explain, but..."
+
+Reed tried his best to explain what he had experienced so that Dolores could follow.
+
+However, Dolores couldn't act according to Reed's instructions.
+
+In the first place, what Reed wanted was to abandon common sense.
+
+But for Dolores, abandoning her common sense was the most difficult thing, and almost all wizards would be the same.
+
+"It's really hard. Are you sure you're teaching me well? It looks like you're teasing me..."
+
+"I called you here for work, why would I tease you?"
+
+"Even if it's true... it's really difficult."
+
+Dolores had a troubled face.
+
+She knew the principles of the runes, but it was frustrating that she couldn't actually use them.
+
+"Even a genius can't do this."
+
+He inadvertently muttered, but it had already reached Dolores' ears.
+
+She narrowed her eyes and glared at Reed.
+
+"You look happy? Are you happy that I can't even grasp this?"
+
+"I was just a little surprised, there's no ill intent."
+
+"Just wait and see. I'll learn it all too. I'll flatten your nose oppa."
+
+"Provocations aren't good. And don't call me oppa right now. I'm serious."
+
+"I don't like it. What are you going to do?"
+
+He couldn't understand why the quick-witted tower master acted like a child in front of him.
+
+"Then I'll call you in a roundabout way."
+
+"Go ahead, try it! Then I'll call you even more intimately."
+
+"How?"
+
+"That... so..."
+
+Rolling her eyes, Dolores tried to squeeze out words and looked up adorably.
+
+"...Oppang?"
+
+[T/N: "오빵" (pronounced as oppang) is a Korean term that refers to a type of sweet bread or pastry. It is a popular snack in South Korea and is often enjoyed by both children and adults.]
+
+"Pfft."
+
+It was a magical word that made the listener feel embarrassed.
+
+Dolores, who actually said it, seemed to be embarrassed as well, as she bit her lips and avoided eye contact.
+
+She realized that she had crossed the line.
+
+Reed looked down at her with the most composed expression he could muster.
+
+"If you're going to do it, keep going."
+
+"...I'll restrain myself."
+
+Dolores acknowledged her rampage and restrained herself.
+
+Reed tried his best to shake off the shock of the word 'Oppang' as he looked at her.
+
+"Anyway, I gave you the information, so now it's time for me to receive it."
+
+"Wait, was that the original purpose?"
+
+"Where in the world do wizards just give things away? We have to trade."
+
+"Well, I don't really want to trade since I feel like I received something useless as a tower master. Who gives away unwrapped information in an information trade? It's the tower master's fault for revealing its value."
+
+Yes, it was a wrong move.
+
+However.
+
+"I just don't want to deceive the people I care about."
+
+"..."
+
+Dolores' body stiffened.
+
+The word 'care' seemed to tickle her whole body.
+
+She looked up at Reed, biting her lower lip hard to suppress a burst of laughter.
+
+"You're really cunning. Talking about business and all, then suddenly coming in like this... What do you want?"
+
+"We need to strengthen the defense spells in our tower. I'd like you to share the spells used in your tower."
+
+"Why? Did someone trespass?"
+
+Yes, the Spirit King did.
+
+"As you know, we're not focusing on defense magic as we're immersed in magical engineering. Although we're allies, the Hupper territory has offensive wizards, and among the wizards of the towers we can trust, we have to..."
+
+"Then, ask the tower master of the Greenwood Tower... No."
+
+Dolores started to speak but then hung her head.
+
+She was making rational remarks but suddenly remembered the things she had done, and her emotions boiled up.
+
+Her face looked like a cat that had its fish stolen.
+
+"You've made a wise choice. You can count on me."
+
+"Is that so?"
+
+"I'll let you know what spells we use in our tower. That's the end of our trade."
+
+"Let's do that."
+
+As a price, Reed gave up four runes.
+
+It didn't matter.
+
+He had to give them up anyway, and in return, he obtained spells to strengthen the tower's defense, so he thought the price was enough.
+
+"Now that the business is over, can you call me Oppang?"
+
+"I won't."
+
+Her expression was even sharper than when she was asked to call him in a roundabout way.
+
+Reed was happy to have one more thing to tease her about.

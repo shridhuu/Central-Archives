@@ -1,0 +1,18 @@
+{
+  "order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "labels": {
+    "1": "First night",
+    "2": "Second night",
+    "3": "Nastenka's history",
+    "4": "Third night",
+    "5": "Fourth night",
+    "6": "Morning"
+  }
+}

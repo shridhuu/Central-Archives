@@ -11,6 +11,11 @@ import { versionAssets } from './assets.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const content = join(root, 'content');
 const output = join(root, 'dist');
+const bundleDirectory = process.env.READER_BUNDLE_DIRECTORY;
+const bundleOrigin = process.env.READER_BUNDLE_ORIGIN;
+if (Boolean(bundleDirectory) !== Boolean(bundleOrigin)) {
+  throw new Error('Set both the reader bundle directory and origin for remote chapter storage.');
+}
 const library = JSON.parse(await readFile(join(content, 'library.json'), 'utf8'));
 
 const slugs = new Set();
@@ -138,6 +143,9 @@ async function writeNovel(novel) {
   await writeFile(join(folder, 'chapters.json.gz'), gzipSync(JSON.stringify(index)));
   const searchFolder = join(folder, 'search');
   await mkdir(searchFolder);
+  const remote = bundleDirectory && novel.remoteBundles;
+  const storage = remote ? join(bundleDirectory, novel.slug) : searchFolder;
+  if (remote) await mkdir(storage, { recursive: true });
   const shards = [];
   async function writeBundle(entries, id) {
     const records = entries.map(([index, chapter]) => [
@@ -147,13 +155,14 @@ async function writeNovel(novel) {
     ]);
     const compressed = gzipSync(JSON.stringify(records));
     const suffix = createHash('sha256').update(compressed).digest('hex').slice(0, 12);
-    const name = `${id}.json.gz`;
-    const file = name + '?v=' + suffix;
-    await writeFile(join(searchFolder, name), compressed);
+    // Keep older URLs readable while a new version of the site is deploying.
+    const name = remote ? `${id}-${suffix}.json.gz` : `${id}.json.gz`;
+    const file = remote ? new URL(`${novel.slug}/${name}`, bundleOrigin).href : name + '?v=' + suffix;
+    await writeFile(join(storage, name), compressed);
     await Promise.all(entries.map(async ([index, chapter]) => {
       const chapterFolder = join(folder, `chapter-${chapter.number}`);
       await mkdir(chapterFolder, { recursive: true });
-      await writeFile(join(chapterFolder, 'index.html'), chapterShell(novel, chapter, index, file));
+      await writeFile(join(chapterFolder, 'index.html'), chapterShell(novel, chapter, index, remote ? file : '../search/' + file));
     }));
     return { file, chapters: records.map(([number]) => number) };
   }

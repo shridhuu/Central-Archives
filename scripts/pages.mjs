@@ -349,7 +349,7 @@ ${pageMetadata({ title, description: chapterDescription(novel, chapter), path: r
 <link rel="stylesheet" href="../../../assets/main.css${assetQuery}">
 ${favicons('../../../')}
 ${adjacent(previous, 'prev')}${adjacent(next, 'next')}
-<meta name="chapter-bundle" content="../search/${escape(bundle)}" data-number="${chapter.number}">
+<meta name="chapter-bundle" content="${escape(bundle)}" data-number="${chapter.number}">
 <script type="module" src="../../../assets/chapter-loader.js${assetQuery}"></script>
 </head><body><main class="wrap"><p><a href="../#chapters">${escape(novel.title)}</a></p><h1>${escape(heading)}</h1>
 <p data-chapter-loading role="status"></p><noscript><p>Enable JavaScript to open this chapter.</p></noscript></main></body></html>`;
