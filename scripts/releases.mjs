@@ -21,13 +21,15 @@ export function archiveReleases(root, novels) {
     if (!sha || !Number.isFinite(Date.parse(date))) continue;
     const batches = new Map();
     for (const file of files) {
-      const match = file.match(/^content\/([a-z0-9-]+)\/(\d+)\.txt$/i);
+      const match = file.match(/^content\/([a-z0-9-]+)\/(?:(\d+)\.txt|chapters\.json\.gz)$/i);
       if (!match || seen.has(file)) continue;
       const [, slug, number] = match;
-      if (!books.get(slug)?.numbers.has(Number(number))) continue;
+      const book = books.get(slug);
+      if (!book || (number && !book.numbers.has(Number(number)))) continue;
       seen.add(file);
       if (!batches.has(slug)) batches.set(slug, []);
-      batches.get(slug).push(Number(number));
+      if (number) batches.get(slug).push(Number(number));
+      else batches.set(slug, [...book.numbers]);
     }
     for (const [slug, chapters] of batches) {
       const { novel } = books.get(slug);

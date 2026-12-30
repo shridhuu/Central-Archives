@@ -1,7 +1,7 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gzipSync } from 'node:zlib';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { chapterPage, chapterShell, libraryPage, novelPage, notFoundPage, shelfPage, siteUrl, updatesPage } from './pages.mjs';
 import { chapterNumber, parseChapter, volumeStarts } from './content.mjs';
@@ -57,13 +57,30 @@ for (const novel of novels) {
     : null;
   const numbers = new Set();
   const chapters = [];
-  for (const name of files) {
-    const number = chapterNumber(name);
+  function addChapter(number, name, bytes, label) {
     if (!Number.isSafeInteger(number) || number < 0 || numbers.has(number)) {
       throw new Error(`Invalid or duplicate chapter number in ${novel.slug}/${name}`);
     }
     numbers.add(number);
-    const chapter = parseChapter(await readFile(join(folder, name)), number, `${novel.slug}/${name}`);
+    const chapter = parseChapter(bytes, number, `${novel.slug}/${name}`);
+    if (label) chapter.label = label;
+    chapters.push(chapter);
+    return chapter;
+  }
+  // Keep large imports together while using the same parser as individual chapter files.
+  if (names.includes('chapters.json.gz')) {
+    const source = gunzipSync(await readFile(join(folder, 'chapters.json.gz')));
+    const entries = JSON.parse(source.toString('utf8'));
+    for (const [number, label, text] of entries) {
+      if (typeof text !== 'string' || (label !== null && (typeof label !== 'string' || !label.trim()))) {
+        throw new Error(`Invalid packed chapter ${number} in ${novel.slug}`);
+      }
+      const chapter = addChapter(number, 'chapters.json.gz', Buffer.from(text), label);
+      if (chapter.headingNumber !== number) throw new Error(`Wrong heading in ${novel.slug} chapter ${number}`);
+    }
+  }
+  for (const name of files) {
+    const chapter = addChapter(chapterNumber(name), name, await readFile(join(folder, name)));
     const translated = name.replace(/\.txt$/i, '.json');
     if (translations.delete(translated)) {
       const { heading, passages } = JSON.parse(await readFile(join(folder, 'bilingual', translated), 'utf8'));
@@ -72,10 +89,9 @@ for (const novel of novels) {
         passages: passages.map(([before, text, pinyin]) => [Math.max(0, before - chapter.credits.length), text, pinyin]),
       };
     }
-    chapters.push(chapter);
   }
   if (translations.size) throw new Error(`Unmatched chapter translations in ${folder}`);
-  if (!chapters.length) throw new Error(`No numbered chapter files in ${folder}`);
+  if (!chapters.length) throw new Error(`No chapters in ${folder}`);
   const byNumber = new Map(chapters.map(chapter => [chapter.number, chapter]));
   if (chapterTitles) {
     for (const [number, title] of Object.entries(chapterTitles.titles ?? {})) {
