@@ -34,7 +34,11 @@ export function setupLibrary(grid) {
   const search = document.querySelector('#library-search');
   const controls = get(document, 'library-controls');
   const [sort, author, genre, filter] = controls.querySelectorAll('select');
-  const books = Array.from(grid.children, (node, index) => ({ node, index, ...node.dataset, keywords: normalized(node.dataset.libraryBook) }));
+  const books = Array.from(grid.children, (node, index) => ({
+    node, index, ...node.dataset,
+    genres: (node.dataset.genres ?? node.dataset.genre).split('|'),
+    keywords: normalized(node.dataset.libraryBook),
+  }));
   const bySlug = new Map(books.map(book => [book.book, book]));
   const titleOrder = (a, b) => sortText.compare(a.title, b.title);
   const continuation = get(document, 'continue-list');
@@ -53,7 +57,7 @@ export function setupLibrary(grid) {
     let visible = 0;
     for (const book of books.sort(orders[sort.value] || ((a, b) => a.index - b.index))) {
       const matches = terms.every(term => book.keywords.includes(term)) && (!author.value || book.author === author.value) &&
-        (!genre.value || book.genre === genre.value) && (!filter.value || statusOf(s, book.book) === filter.value);
+        (!genre.value || book.genres.includes(genre.value)) && (!filter.value || statusOf(s, book.book) === filter.value);
       if (matches) visible++;
       book.node.hidden = !matches;
       grid.append(book.node);

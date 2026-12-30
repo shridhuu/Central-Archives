@@ -30,6 +30,10 @@ for (const novel of novels) {
   if (typeof novel.coverAlt !== 'string' || !novel.coverAlt.trim()) {
     throw new Error(`Missing cover description for ${novel.slug}`);
   }
+  if (!Array.isArray(novel.genres) || !novel.genres.length || new Set(novel.genres).size !== novel.genres.length ||
+      novel.genres.some(genre => typeof genre !== 'string' || !genre || genre !== genre.trim() || genre.includes('|'))) {
+    throw new Error(`Invalid genres for ${novel.slug}`);
+  }
   slugs.add(novel.slug);
   await readFile(join(root, 'site', 'covers', novel.cover));
 }

@@ -134,7 +134,7 @@ function layout({ root, title, description, socialDescription, path = '', image 
 </html>`;
 }
 
-const stats = novel => `<p class="book-meta">${escape(novel.genre)} <span aria-hidden="true">·</span> ${number(novel.chapters.length)} chapters</p>`;
+const stats = (novel, limit) => `<p class="book-meta">${escape(novel.genres.slice(0, limit).join(' / '))} <span aria-hidden="true">·</span> ${number(novel.chapters.length)} ${novel.chapters.length === 1 ? 'chapter' : 'chapters'}</p>`;
 const search = (id, label, placeholder) =>
   `<label class="search" hidden>${icon('search')}<span class="sr-only">${label}</span><input id="${id}" type="search" placeholder="${placeholder}" autocomplete="off"></label>`;
 const select = (setting, label, options) => `<label class="field">${label}<select data-setting="${setting}">
@@ -145,6 +145,11 @@ const filter = (name, label, options) => select(name, label, options);
 const action = (name, label) => `<button type="button" class="button button-subtle" data-${name}>${label}</button>`;
 
 export function libraryPage(novels, featured) {
+  const genreCounts = new Map();
+  for (const novel of novels) {
+    for (const genre of novel.genres) genreCounts.set(genre, (genreCounts.get(genre) ?? 0) + 1);
+  }
+  const genres = [...genreCounts.keys()].sort().map(genre => [genre, `${genre} (${number(genreCounts.get(genre))})`]);
   const root = './';
   const main = `<main id="main" class="wrap">
     <div class="library-intro">
@@ -174,16 +179,16 @@ export function libraryPage(novels, featured) {
       <div class="filter-row" data-library-controls hidden>
         ${filter('sort', 'Sort by', [['archive','Archive order'],['az','Title A–Z'],['za','Title Z–A'],['added','Recently added'],['read','Last read'],['length','Most chapters']])}
         ${filter('author', 'Author', [['','All authors'], ...[...new Set(novels.map(book => book.author))].sort().map(author => [author, author])])}
-        ${filter('genre', 'Genre', [['','All genres'], ...[...new Set(novels.map(book => book.genre))].sort().map(genre => [genre, genre])])}
+        ${filter('genre', 'Genre', [['','All genres'], ...genres])}
         ${filter('status', 'Reading status', [['','All statuses'], ...shelfOptions.slice(1)])}
       </div>
       <div class="shelf-grid" data-library-grid>
-        ${novels.map(novel => `<article class="shelf-book" data-book="${novel.slug}" data-title="${escape(novel.title)}" data-author="${escape(novel.author)}" data-genre="${escape(novel.genre)}" data-count="${novel.chapters.length}" data-added="${novel.added || 0}" data-library-book="${escape([novel.title, novel.author, novel.genre, ...(novel.aliases ?? []), ...(novel.authorAliases ?? [])].join(' '))}">
+        ${novels.map(novel => `<article class="shelf-book" data-book="${novel.slug}" data-title="${escape(novel.title)}" data-author="${escape(novel.author)}" data-genres="${escape(novel.genres.join('|'))}" data-count="${novel.chapters.length}" data-added="${novel.added || 0}" data-library-book="${escape([novel.title, novel.author, ...novel.genres, ...(novel.tags ?? []), ...(novel.aliases ?? []), ...(novel.authorAliases ?? [])].join(' '))}">
           <a class="shelf-cover" href="${route(novel)}" aria-label="View ${escape(novel.title)}">${cover(root, novel, true)}</a>
           <div class="shelf-copy">
             <h3><a href="${route(novel)}">${escape(novel.title)}</a></h3>
             <p class="book-author">${escape(novel.author)}</p>
-            ${stats(novel)}
+            ${stats(novel, 2)}
             <a class="text-link" href="${route(novel)}">View chapters ${icon('right')}</a>
           </div>
         </article>`).join('')}
@@ -262,7 +267,7 @@ export function novelPage(novel) {
   </main>`;
   return layout({
     root, title: novel.title, description: novel.description, path: route(novel), image: coverImage(novel), type: 'book',
-    socialDescription: `${novel.author} · ${novel.genre}. ${opening.segment.trim()}`,
+    socialDescription: `${novel.author} · ${novel.genres[0]}. ${opening.segment.trim()}`,
     view: 'novel-view', main,
   });
 }

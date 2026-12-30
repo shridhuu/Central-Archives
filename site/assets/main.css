@@ -158,7 +158,7 @@ main { flex: 1; }
 .shelf-book { display: grid; grid-template-columns: clamp(5rem, 10vw, 8rem) 1fr; align-items: start; gap: clamp(.9rem, 2vw, 1.75rem); padding: .8rem 0; }
 .shelf-cover { display: block; width: fit-content; }
 .shelf-cover img { max-height: 11.5rem; }
-.shelf-copy { align-self: center; }
+.shelf-copy { align-self: center; min-width: 0; overflow-wrap: anywhere; }
 .book-meta { margin-top: .4rem; color: var(--soft); font-size: .875rem; }
 .book-meta span { margin-inline: .25rem; }
 .shelf-copy h3 { font-size: clamp(1.36rem, 2.55vw, 2rem); line-height: 1.15; letter-spacing: -.045em; }
@@ -423,8 +423,8 @@ main { flex: 1; }
   .feature-art img { max-height: 12.25rem; }
   .section-heading { align-items: start; flex-direction: column; margin-bottom: 1rem; }
   .shelf .search { width: 100%; padding-inline: .65rem; }
-  .shelf-grid { grid-template-columns: 1fr; gap: 0; }
-  .shelf-book { grid-template-columns: 5.25rem 1fr; }
+  .shelf-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .shelf-book { grid-template-columns: 5.25rem minmax(0, 1fr); }
   .shelf-copy h3 { font-size: 1.55rem; }
   .novel-masthead { grid-template-columns: 1fr; gap: 1.35rem; }
   .novel-cover { padding: 1.1rem; }
@@ -606,6 +606,8 @@ main { flex: 1; }
 @media (max-width: 41rem) {
   .continue-section .section-heading { flex-direction: row; align-items: baseline; }
   .filter-row .field { flex: 1 1 8rem; }
+  [data-library-controls] .field:has([data-setting="genre"]) { flex-basis: 10.5rem; }
+  [data-library-controls] select { padding-inline: .4rem; }
   .personal-collections { grid-template-columns: 1fr; }
   .personal-book { grid-template-columns: 3.1rem minmax(0, 1fr); gap: .45rem .75rem; }
   .personal-book .shelf-actions { display: flex; grid-column: 2; }
